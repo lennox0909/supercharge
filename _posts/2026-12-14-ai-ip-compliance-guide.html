@@ -1,0 +1,287 @@
+---
+layout: guide
+wide_guide: true
+title: AI Agent、Vibe Coding 與逆向工程智財合規導覽
+en_title: AI Agent, Vibe Coding & Reverse Engineering — IP Compliance Interactive Guide
+date: 2026-12-14 17:45:00 +0800
+topic: engineering
+topic_label: 工程 Engineering
+stage: evergreen
+summary: 系統拆解 AI 代理與 Vibe Coding 在台灣、美國、歐盟、日本與中國五大法域面臨的六大智財紅線，整合 8 起指標判決案例、工具商 IP 賠償陷阱分析與四階段 12 項 SDLC 避險檢核表。
+tags: [ai-agent, vibe-coding, ip-compliance, copyright, interactive-guide]
+extra_css: /assets/css/ip-compliance-guide.css
+extra_js: /assets/js/ip-compliance-guide.js
+---
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+
+<div id="ip-compliance-root" style="display:flex;flex-direction:column;gap:2.75rem;">
+
+  <nav class="ip-jumpbar" aria-label="章節快速導覽">
+    <a href="#section-paradigm">01 技術典範與盲區</a>
+    <a href="#section-cases">02 各國指標案例</a>
+    <a href="#section-laws">03 五大法域對照</a>
+    <a href="#section-stakeholders">04 公私部門與賠償陷阱</a>
+    <a href="#section-checklist">05 實戰避險檢核</a>
+  </nav>
+
+  <section class="ip-overview" aria-labelledby="ip-thesis">
+    <h2 id="ip-thesis" class="ip-overview__title">
+      沒有逐字複製原始碼，為何依然會被告侵權、甚至喪失自身著作權？
+    </h2>
+    <p class="ip-overview__lead">
+      隨著 AI Agent 結合 MCP 協定自主操作反編譯器、Vibe Coding 快速生成全端 UI/UX，開發團隊正面臨前所未有的「雙面夾殺」：在<strong>侵權端</strong>，法律防線已從程式碼擴張至 GUI 設計專利、商業外觀、服務條款違約與不公平競爭；在<strong>權利端</strong>，台灣智慧局、美國著作權局與最高法院均堅守「純 AI 產出不受著作權保護」紅線。本互動導覽協助團隊系統性拆解風險並建立防禦架構。
+    </p>
+
+    <div class="ip-metrics">
+      <div class="ip-metric">
+        <div class="ip-metric__label">逆向工程門檻崩盤</div>
+        <div class="ip-metric__value tabular">10 分鐘 / $1.73</div>
+        <p class="ip-metric__note">UK AISI 測試 GPT-5.5 完成人類專家需 12 小時之逆向任務，傳統乾淨室隔離失靈。</p>
+      </div>
+      <div class="ip-metric">
+        <div class="ip-metric__label">外洩移植執法力度</div>
+        <div class="ip-metric__value ip-metric__value--ochre tabular">3,007 個 Forks</div>
+        <p class="ip-metric__note">GTA 6「Leonida」採自備檔案（BYOF）仍遭 Take-Two 以 DMCA 連同分支庫全數下架。</p>
+      </div>
+      <div class="ip-metric">
+        <div class="ip-metric__label">GUI 設計專利擴張</div>
+        <div class="ip-metric__value ip-metric__value--green">台灣 2026 修法</div>
+        <p class="ip-metric__note">擬制 GUI 為「物品」解除實體載具限制；歐盟新規更正式納入過場與動態動畫保護。</p>
+      </div>
+      <div class="ip-metric">
+        <div class="ip-metric__label">委外開發連坐風險</div>
+        <div class="ip-metric__value ip-metric__value--warn tabular">賠償 NT$ 692 萬</div>
+        <p class="ip-metric__note">台灣智商法院 112 民著上 14 號判決：企業未盡查證義務即委外抄襲觸控 UI，依民法連坐賠償。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1 -->
+  <section id="section-paradigm" class="ip-section">
+    <div class="ip-section__head">
+      <div>
+        <h2 class="ip-section__title">
+          <span class="ip-section__num">01</span>
+          <span>技術典範轉移與法律盲區：為何 AI「乾淨室」不再安全？</span>
+        </h2>
+        <p class="ip-section__desc">
+          AI 代理與 MCP 工具壓縮逆向工程時間與成本，導致傳統「雙團隊隔離」舉證機制瓦解；透過下方可切換圖表對比 AI 逆向效率衝擊與早期重製軟體背後的架構技術債。
+        </p>
+      </div>
+    </div>
+
+    <div class="ip-grid-12">
+      <div class="ip-card">
+        <div class="ip-card__head">
+          <div>
+            <h3 class="ip-card__title">AI 逆向工程效率衝擊 vs. 早期重製軟體品質落差</h3>
+            <p class="ip-card__sub">點擊切換檢視「逆向耗時與成本壓縮」或「SIG 掃描 ArtCraft 7 款應用架構評分」</p>
+          </div>
+          <div class="ip-pills">
+            <button type="button" data-chart-mode="re" class="ip-pill is-active" aria-pressed="true">逆向耗時對比</button>
+            <button type="button" data-chart-mode="sig" class="ip-pill" aria-pressed="false">ArtCraft 品質評分</button>
+          </div>
+        </div>
+        <div class="ip-chart-wrap">
+          <canvas id="paradigmChart"></canvas>
+        </div>
+        <p id="paradigmChartNote" class="ip-chart-note"></p>
+      </div>
+
+      <div class="ip-card">
+        <h3 class="ip-card__title" style="margin-bottom:0.85rem;">AI 時代乾淨室開發的三大結構性盲區</h3>
+        <div class="ip-stack">
+          <div class="ip-blindspot ip-blindspot--ochre">
+            <div class="ip-blindspot__title">1. 舉證角色混同（Single-Operator Contamination）</div>
+            <p class="ip-blindspot__body">
+              傳統乾淨室由「污染團隊」寫規格、律師審查後交「乾淨團隊」開發。Vibe Coding 常由同一人觀察競品、下提示詞並審查產出，無法向法院證明對原軟體的記憶未滲透進架構設計。
+            </p>
+          </div>
+          <div class="ip-blindspot ip-blindspot--green">
+            <div class="ip-blindspot__title">2. 訓練語料的不可見污染（Hidden Weight Access）</div>
+            <p class="ip-blindspot__body">
+              即便開啟空白儲存庫並下令 AI「不得參考特定程式碼」，若底層大模型預訓練時已吸收公開程式庫，模型權重本身仍可能繞過提示詞限制，引發法律上「接觸（Access）」與衍生著作爭議。
+            </p>
+          </div>
+          <div class="ip-blindspot ip-blindspot--warn">
+            <div class="ip-blindspot__title">3. 乾淨室防線不及於「專利、契約與外觀」</div>
+            <p class="ip-blindspot__body">
+              乾淨室僅能抗辯著作權之程式碼重製；對於<strong>軟體服務條款（ToS）違約</strong>、不受獨立創作免責保護的<strong>GUI 設計專利與工作流程專利</strong>，以及令人混淆來源的<strong>商業外觀（Trade Dress）</strong>，乾淨室完全無效。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section id="section-cases" class="ip-section">
+    <div class="ip-section__head">
+      <div>
+        <h2 class="ip-section__title">
+          <span class="ip-section__num">02</span>
+          <span>近年各國指標案例深度剖析（2024–2026）</span>
+        </h2>
+        <p class="ip-section__desc">
+          彙整全球與台灣最具代表性的 8 起司法判決與平台執法事件。依議題篩選並點選任一案件，在右側面板檢視完整事實、核心法理爭點與避險啟示。
+        </p>
+      </div>
+      <div class="ip-pills" id="caseFilters">
+        <button type="button" data-filter="all" class="ip-pill is-active" aria-pressed="true">全部案例 (8)</button>
+        <button type="button" data-filter="ai-oss" class="ip-pill" aria-pressed="false">AI 重製與開源</button>
+        <button type="button" data-filter="game-dmca" class="ip-pill" aria-pressed="false">遊戲與外洩執法</button>
+        <button type="button" data-filter="training" class="ip-pill" aria-pressed="false">訓練、記憶化與輸出</button>
+        <button type="button" data-filter="taiwan" class="ip-pill" aria-pressed="false">台灣本土判決</button>
+      </div>
+    </div>
+
+    <div class="ip-grid-12">
+      <div id="caseGrid" class="ip-case-grid"></div>
+      <div id="caseDetailPanel" class="ip-case-detail"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section id="section-laws" class="ip-section">
+    <div class="ip-section__head">
+      <div>
+        <h2 class="ip-section__title">
+          <span class="ip-section__num">03</span>
+          <span>台灣法制與國際法制深度對照：六大法律紅線與屬地主義</span>
+        </h2>
+        <p class="ip-section__desc">
+          依台灣《涉外民事法律適用法》第 42 條與 TRIPS 協定，智慧財產權嚴格遵循「屬地主義」。切換下方五大主要市場法域，對照各地針對 AI 創作適格性、GUI 專利、逆向契約、爬蟲與 AI 專法的最新規範。
+        </p>
+      </div>
+    </div>
+
+    <div class="ip-card">
+      <div class="ip-card__head" style="padding-bottom:0.9rem;border-bottom:1px solid var(--rule);">
+        <div class="ip-pills" id="jurisdictionTabs">
+          <button type="button" data-jur="tw" class="ip-pill is-active" aria-pressed="true">TW 台灣</button>
+          <button type="button" data-jur="us" class="ip-pill" aria-pressed="false">US 美國</button>
+          <button type="button" data-jur="eu" class="ip-pill" aria-pressed="false">EU 歐盟與德國</button>
+          <button type="button" data-jur="jp" class="ip-pill" aria-pressed="false">JP 日本</button>
+          <button type="button" data-jur="cn" class="ip-pill" aria-pressed="false">CN 中國大陸</button>
+        </div>
+        <span class="ip-card__sub">基準時點：2026 年底最新立法與司法動態</span>
+      </div>
+      <div id="jurisdictionContent" class="ip-grid-3"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section id="section-stakeholders" class="ip-section">
+    <div class="ip-section__head">
+      <div>
+        <h2 class="ip-section__title">
+          <span class="ip-section__num">04</span>
+          <span>政府機關 vs. 私人企業：角色治理與工具商 IP 賠償真相</span>
+        </h2>
+        <p class="ip-section__desc">
+          不同組織角色在採購、開發與權利防禦上面臨截然不同的法定責任與商業風險。切換左側角色卡片檢視治理重心，並透過右側圖表拆解主流 AI 編碼工具商「IP 賠償保護傘」的隱藏條件與失效黑洞。
+        </p>
+      </div>
+    </div>
+
+    <div class="ip-grid-2">
+      <div class="ip-card">
+        <div class="ip-pills" id="roleTabs" style="margin-bottom:1rem;">
+          <button type="button" data-role="gov" class="ip-pill is-active" aria-pressed="true">政府機關（採購與監理）</button>
+          <button type="button" data-role="buyer" class="ip-pill" aria-pressed="false">私人企業（技術買方/新創）</button>
+          <button type="button" data-role="vendor" class="ip-pill" aria-pressed="false">軟體原廠（SaaS 權利人）</button>
+        </div>
+        <div id="roleDetailBox"></div>
+        <div class="ip-role-foot">
+          <span>核心原則：責任不可外包，資產權源必須可驗證</span>
+          <strong>AIBOM / SBOM 標準化趨勢</strong>
+        </div>
+      </div>
+
+      <div class="ip-card">
+        <h3 class="ip-card__title">AI 編碼工具商「IP 賠償保護傘」實務有效度評估</h3>
+        <p class="ip-card__sub" style="margin-bottom:1rem;">依據 2026 年下半年主流供應商（Microsoft / OpenAI / Anthropic / Google / AWS）商業條款結構分析</p>
+        <div class="ip-chart-wrap">
+          <canvas id="indemnityChart"></canvas>
+        </div>
+        <div class="ip-trap-grid">
+          <div class="ip-blindspot ip-blindspot--warn">
+            <div class="ip-blindspot__title">修改即失效悖論</div>
+            <p class="ip-blindspot__body">OpenAI、Google 與 Anthropic 條款普遍限縮於「未經修改的輸出」，但工程上線與取得人類著作權均必須大幅修改，導致賠償傘大幅縮水。</p>
+          </div>
+          <div class="ip-blindspot ip-blindspot--ochre">
+            <div class="ip-blindspot__title">模型路由黑洞</div>
+            <p class="ip-blindspot__body">AWS Bedrock 僅賠償 Amazon 自家 Nova 模型，託管之 Anthropic/Meta 模型須回歸原商條款；個人消費版與 Beta 功能全數不賠。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5 -->
+  <section id="section-checklist" class="ip-section">
+    <div class="ip-section__head">
+      <div>
+        <h2 class="ip-section__title">
+          <span class="ip-section__num">05</span>
+          <span>實戰避險作業手冊：四階段 SDLC 互動檢核表</span>
+        </h2>
+        <p class="ip-section__desc">
+          勾選團隊目前已落實的控制項目，即時計算專案的智財合規防禦就緒度，並於下方速查四大高風險商業場景之契約防火牆配置。
+        </p>
+      </div>
+      <div class="ip-readiness-box">
+        <div>
+          <div class="ip-readiness-label">合規防禦就緒度</div>
+          <div id="readinessScore" class="ip-readiness-score tabular">0 / 12 項已落實 (0%)</div>
+        </div>
+        <button id="resetChecklistBtn" type="button" class="ip-reset-btn">重置</button>
+      </div>
+    </div>
+
+    <div id="checklistGrid" class="ip-grid-2"></div>
+
+    <div class="ip-card">
+      <h3 class="ip-card__title" style="margin-bottom:0.85rem;">四大高風險商業場景之契約防火牆速查</h3>
+      <div class="ip-table-wrap">
+        <table class="ip-table">
+          <thead>
+            <tr>
+              <th>合規對象與場景</th>
+              <th>關鍵法律風險點</th>
+              <th>必備契約條款與內控作為</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>委外開發 / 自由接案者</td>
+              <td>台灣民法第 189 條定作人選任指示過失連坐（112 民著上 14 號案）；純 AI 產出無法移轉著作財產權。</td>
+              <td>契約強制揭露 AI 工具使用範圍、約定人類實質創作義務與歷程交付、要求智財未侵權擔保與賠償，且發包方須執行實質查核驗收。</td>
+            </tr>
+            <tr>
+              <td>公部門標案承商</td>
+              <td>工程會契約範本第 16 條無條件智財擔保、禁陸製資通訊與 DeepSeek 條款、投標書雷同觸發採購法第 50 條調查。</td>
+              <td>建立專屬白名單工具環境、隔離公部門專案資料、投標與履約文件保留人工撰寫軌跡，並依機關指引適當揭露 AI 輔助情形。</td>
+            </tr>
+            <tr>
+              <td>開源 / AI 衍生工具導入</td>
+              <td>如 ArtCraft 等早期開源重製工具之未定論乾淨室風險與商用賠償轉嫁。</td>
+              <td>嚴格區分「內部測試／可回滾批次流程」與「對外交付產品」；完整保留 Apache/MIT 授權聲明、禁用原廠商標暗示背書。</td>
+            </tr>
+            <tr>
+              <td>跨境發行（歐/韓/中/美）</td>
+              <td>歐盟 AI 法第 50 條域外效力、韓國 2026 AI 基本法第 31 條、中國內容標示規範、各國屬地主義。</td>
+              <td>含 AI 生成圖像、影音或合成互動介面之服務，須內建機器可讀 Metadata 標記與人工生成揭露；定期查核供應商模型路由與賠償上限。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="ip-disclaimer">
+      資料基準：截至 2026 年 12 月之台灣、美國、歐盟、德國、英國、日本、韓國與中國最新立法與司法實務。僅供法律風險管理與合規架構參考，具體個案請諮詢專業智慧財產律師。
+    </p>
+  </section>
+
+</div>
