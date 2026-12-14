@@ -885,7 +885,8 @@
 }
 
 @media (max-width: 560px) {
-  .four-col-grid {
+  .four-col-grid,
+  .choice-grid {
     grid-template-columns: 1fr;
   }
 }
