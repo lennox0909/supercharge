@@ -58,10 +58,11 @@
 
 .guide-overview__lead {
   margin: 0 0 1.4rem;
-  max-width: 66ch;
   font-size: 1rem;
-  line-height: 1.82;
+  line-height: 1.85;
   color: var(--ink-secondary);
+  overflow-wrap: break-word;
+  line-break: strict;
 }
 
 .guide-metrics {
