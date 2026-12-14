@@ -46,45 +46,12 @@
     return match ? match[1] : "";
   }
 
-  function showToast(msg) {
-    const toast = document.getElementById("guide-toast");
-    if (!toast) return;
-    toast.textContent = msg;
-    toast.classList.add("is-visible");
-    window.clearTimeout(toast._timer);
-    toast._timer = window.setTimeout(() => {
-      toast.classList.remove("is-visible");
-    }, 2600);
-  }
-
-  function getLocalOverride(key) {
-    try {
-      return localStorage.getItem(`supercharge_yt_${articleKey}_${key}`);
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function setLocalOverride(key, value) {
-    try {
-      if (value) {
-        localStorage.setItem(`supercharge_yt_${articleKey}_${key}`, value);
-      } else {
-        localStorage.removeItem(`supercharge_yt_${articleKey}_${key}`);
-      }
-    } catch (e) {
-      // Ignore storage errors in private browsing
-    }
-  }
-
   function renderYouTubeCard(container, catalog) {
     const key = container.dataset.videoKey;
     const meta = (catalog && catalog[key]) || FALLBACK_VIDEOS[key];
     if (!meta) return;
 
-    const configId = extractYouTubeId(meta.url || meta.videoId || "");
-    const localRaw = getLocalOverride(key);
-    const activeId = localRaw !== null ? extractYouTubeId(localRaw) : configId;
+    const activeId = extractYouTubeId(meta.url || meta.videoId || "");
 
     const playerHtml = activeId
       ? `<div class="yt-frame">
@@ -100,7 +67,7 @@
            </div>
            <div class="yt-placeholder__title">${meta.title}</div>
            <p class="yt-placeholder__hint">
-             尚未於根目錄 <code>youtube-videos.json</code> 設定 <code>${articleKey}.${key}.url</code>。填入 YouTube 網址或 11 碼影片 ID 後即可自動嵌入播放。
+             尚未於根目錄 <code>youtube-videos.json</code> 設定 <code>${articleKey}.${key}.url</code>。
            </p>
          </div>`;
 
@@ -115,48 +82,9 @@
             <div class="yt-card__sub">${meta.subtitle}</div>
           </div>
         </div>
-        <button type="button" class="yt-card__toggle">${activeId ? "本機測試更換" : "本機預覽連結"}</button>
       </div>
       ${playerHtml}
-      <div class="yt-edit-bar" hidden>
-        <input type="text" class="yt-input" value="${activeId ? "https://youtu.be/" + activeId : ""}"
-          placeholder="貼上 YouTube 網址（例如 https://youtu.be/xxxxx）或 11 碼影片 ID 進行本機預覽">
-        <button type="button" class="yt-save-btn">套用預覽</button>
-      </div>
     `;
-
-    const toggleBtn = container.querySelector(".yt-card__toggle");
-    const editBar = container.querySelector(".yt-edit-bar");
-    const inputEl = container.querySelector(".yt-input");
-    const saveBtn = container.querySelector(".yt-save-btn");
-
-    toggleBtn.addEventListener("click", () => {
-      editBar.hidden = !editBar.hidden;
-      if (!editBar.hidden) inputEl.focus();
-    });
-
-    const applyPreview = () => {
-      const raw = inputEl.value.trim();
-      if (!raw) {
-        setLocalOverride(key, "");
-        renderYouTubeCard(container, catalog);
-        showToast("已恢復使用 youtube-videos.json 設定");
-        return;
-      }
-      const parsed = extractYouTubeId(raw);
-      if (!parsed) {
-        showToast("無法辨識 YouTube 網址或影片 ID，請檢查格式");
-        return;
-      }
-      setLocalOverride(key, parsed);
-      renderYouTubeCard(container, catalog);
-      showToast("已套用本機預覽（永久設定請寫入根目錄 youtube-videos.json）");
-    };
-
-    saveBtn.addEventListener("click", applyPreview);
-    inputEl.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") applyPreview();
-    });
   }
 
   // Load centralized root youtube-videos.json
