@@ -1,0 +1,65 @@
+---
+layout: default
+---
+
+<article class="reading-page">
+  <header class="article-header">
+    <div class="shell article-header__inner">
+      <nav class="breadcrumb" aria-label="導覽路徑">
+        <a href="{{ '/' | relative_url }}">總覽 Index</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ '/essays/' | relative_url }}">文章 Essays</a>
+      </nav>
+      <h1 class="article-header__title">{{ page.title }}</h1>
+      {% if page.en_title %}
+      <p class="article-header__en">{{ page.en_title }}</p>
+      {% endif %}
+      {% if page.summary %}
+      <p class="article-header__summary">{{ page.summary }}</p>
+      {% endif %}
+      <div class="article-meta">
+        <time class="tabular" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+        {% if page.topic_label %}
+        <span class="meta-sep" aria-hidden="true">/</span>
+        <span>{{ page.topic_label }}</span>
+        {% endif %}
+        <span class="meta-sep" aria-hidden="true">/</span>
+        <span class="stage-inline">
+          {% case page.stage %}
+            {% when 'seed' %}發芽 Seed
+            {% when 'budding' %}成長 Budding
+            {% else %}常青 Evergreen
+          {% endcase %}
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell reading-grid">
+    <div class="prose" id="article-content">
+      {{ content }}
+    </div>
+
+    <aside class="toc-rail" aria-label="本文目錄">
+      <div class="toc-box" id="toc-container" hidden>
+        <h2 class="toc-box__title">目錄 Contents</h2>
+        <ol class="toc-list" id="toc-list"></ol>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="shell post-pager" aria-label="前後文章">
+    <div class="post-pager__item">
+      {% if page.previous %}
+      <span class="post-pager__label">上一篇 Previous</span>
+      <a href="{{ page.previous.url | relative_url }}">{{ page.previous.title }}</a>
+      {% endif %}
+    </div>
+    <div class="post-pager__item post-pager__item--next">
+      {% if page.next %}
+      <span class="post-pager__label">下一篇 Next</span>
+      <a href="{{ page.next.url | relative_url }}">{{ page.next.title }}</a>
+      {% endif %}
+    </div>
+  </nav>
+</article>

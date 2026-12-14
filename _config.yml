@@ -1,23 +1,55 @@
 title: Supercharge
+subtitle: Supercharge your mind
 description: >-
-  Supercharge your mind.
+  個人思維與知識分享數位花園：系統思考、心智模型、學習方法與工程實踐。
 baseurl: "/supercharge"
 url: "https://lennox0909.github.io"
+lang: zh-Hant
 
-# Build settings
-theme: minima
 plugins:
   - jekyll-feed
+
+collections:
+  models:
+    output: true
+    permalink: /models/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      stage: "evergreen"
+  - scope:
+      path: ""
+      type: "models"
+    values:
+      layout: "model"
+      stage: "evergreen"
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "page"
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
 
 exclude:
   - .agents/
   - .codex/
   - .github/
+  - .impeccable/
   - .sass-cache/
   - .jekyll-cache/
+  - DESIGN.md
   - gemfiles/
   - Gemfile
   - Gemfile.lock
+  - PRODUCT.md
   - README.md
   - skills-lock.json
   - vendor/

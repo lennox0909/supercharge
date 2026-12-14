@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "world": "East Asian Modernist Book Jacket",
+  "seed": "seed:ef4d72254f7af49f",
+  "mode": "read",
+  "tokens": {
+    "colors": {
+      "indigoCloth": "#162447",
+      "indigoDeep": "#0F1A34",
+      "paper": "#FAFAF8",
+      "paperSubtle": "#F1F3F7",
+      "ink": "#172033",
+      "inkSecondary": "#43506B",
+      "ochre": "#B45309",
+      "ochreLight": "#F59E0B",
+      "rule": "#DCE1EB"
+    },
+    "typography": {
+      "display": "Source Serif 4, Noto Serif TC, serif",
+      "body": "Source Sans 3, Noto Sans TC, sans-serif",
+      "mono": "JetBrains Mono, monospace",
+      "measure": "66ch"
+    }
+  }
+}
