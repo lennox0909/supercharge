@@ -1,0 +1,20 @@
+title: Supercharge
+description: >-
+  Supercharge your mind.
+baseurl: "/supercharge"
+url: "https://lennox0909.github.io"
+
+# Build settings
+theme: minima
+plugins:
+  - jekyll-feed
+
+exclude:
+  - .github/
+  - .sass-cache/
+  - .jekyll-cache/
+  - gemfiles/
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor/
