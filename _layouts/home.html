@@ -1,0 +1,154 @@
+---
+layout: default
+---
+
+<section class="jacket-band" aria-labelledby="home-heading">
+  <div class="shell jacket-band__grid">
+    <div class="jacket-band__copy">
+      <h1 id="home-heading" class="jacket-band__title">
+        把複雜問題拆解成可重複使用的思考工具
+      </h1>
+      <p class="jacket-band__lead">
+        這裡是 <strong>Supercharge</strong> 的數位花園——收錄面向知識工作者與工程師的心智模型（Mental Models）、系統思維筆記與長篇實踐文章，以繁體中文為主、保留關鍵英文術語，方便深度閱讀與隨時回查。
+      </p>
+      <div class="jacket-band__actions">
+        <a class="btn-primary" href="#garden-index">瀏覽知識索引 Browse Index</a>
+        <a class="btn-ghost" href="{{ '/models/' | relative_url }}">心智模型手冊 Models</a>
+      </div>
+    </div>
+
+    <aside class="jacket-folio" aria-label="本冊索引摘要">
+      <div class="jacket-folio__header">
+        <span>館藏目錄</span>
+        <span class="tabular">Edition 2026</span>
+      </div>
+      <dl class="jacket-folio__list">
+        <div class="jacket-folio__row">
+          <dt>心智模型 Mental Models</dt>
+          <dd class="tabular">{{ site.models | size }} 篇</dd>
+        </div>
+        <div class="jacket-folio__row">
+          <dt>長篇文章 Essays</dt>
+          <dd class="tabular">{{ site.posts | size }} 篇</dd>
+        </div>
+        <div class="jacket-folio__row">
+          <dt>閱讀語言 Language</dt>
+          <dd>繁體中文 / EN</dd>
+        </div>
+      </dl>
+      <p class="jacket-folio__note">
+        每篇筆記標註成熟度：<strong>常青 Evergreen</strong> 代表反覆驗證的核心框架，<strong>成長 Budding</strong> 與 <strong>發芽 Seed</strong> 持續修訂中。
+      </p>
+    </aside>
+  </div>
+</section>
+
+<section id="garden-index" class="garden-section" aria-labelledby="index-heading">
+  <div class="shell">
+    <div class="section-head">
+      <div>
+        <h2 id="index-heading" class="section-head__title">知識花園索引 Digital Garden</h2>
+        <p class="section-head__desc">依類型、主題或關鍵字即時篩選文章與心智模型（按 <kbd>/</kbd> 快速搜尋）。</p>
+      </div>
+      <div class="garden-search">
+        <label class="sr-only" for="garden-search-input">搜尋文章與心智模型</label>
+        <svg class="garden-search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-3.5-3.5"/>
+        </svg>
+        <input id="garden-search-input" type="search" placeholder="搜尋標題、英文術語或主題…" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="filter-bar" role="toolbar" aria-label="篩選條件">
+      <div class="filter-group" data-filter-group="kind">
+        <button type="button" class="filter-pill is-active" data-filter-value="all" aria-pressed="true">全部 All</button>
+        <button type="button" class="filter-pill" data-filter-value="model" aria-pressed="false">心智模型 Models</button>
+        <button type="button" class="filter-pill" data-filter-value="essay" aria-pressed="false">文章 Essays</button>
+      </div>
+      <div class="filter-group" data-filter-group="topic">
+        <button type="button" class="filter-pill is-active" data-filter-value="all" aria-pressed="true">所有主題</button>
+        <button type="button" class="filter-pill" data-filter-value="thinking" aria-pressed="false">思維 Thinking</button>
+        <button type="button" class="filter-pill" data-filter-value="systems" aria-pressed="false">系統 Systems</button>
+        <button type="button" class="filter-pill" data-filter-value="learning" aria-pressed="false">學習 Learning</button>
+        <button type="button" class="filter-pill" data-filter-value="engineering" aria-pressed="false">工程 Engineering</button>
+      </div>
+    </div>
+
+    <p class="filter-status" id="garden-status" aria-live="polite"></p>
+
+    <div class="catalog-list" id="garden-list">
+      {% assign sorted_models = site.models | sort: 'order' %}
+      {% for item in sorted_models %}
+      <article class="catalog-entry"
+        data-kind="model"
+        data-topic="{{ item.topic | downcase | default: 'thinking' }}"
+        data-stage="{{ item.stage | downcase | default: 'evergreen' }}"
+        data-search="{{ item.title }} {{ item.en_title }} {{ item.summary }} {{ item.topic }} {{ item.tags | join: ' ' }}">
+        <div class="catalog-entry__meta">
+          <span class="entry-kind entry-kind--model">心智模型</span>
+          <span class="stage-badge stage-badge--{{ item.stage | default: 'evergreen' }}">
+            {% case item.stage %}
+              {% when 'seed' %}發芽 Seed
+              {% when 'budding' %}成長 Budding
+              {% else %}常青 Evergreen
+            {% endcase %}
+          </span>
+          {% if item.topic_label %}
+          <span class="entry-topic">{{ item.topic_label }}</span>
+          {% endif %}
+        </div>
+        <div class="catalog-entry__body">
+          <h3 class="catalog-entry__title">
+            <a href="{{ item.url | relative_url }}">{{ item.title }}{% if item.en_title %} <span class="en-sub">{{ item.en_title }}</span>{% endif %}</a>
+          </h3>
+          {% if item.summary %}
+          <p class="catalog-entry__summary">{{ item.summary }}</p>
+          {% endif %}
+        </div>
+        <div class="catalog-entry__date tabular">
+          {{ item.updated | default: '2026-12' }}
+        </div>
+      </article>
+      {% endfor %}
+
+      {% for post in site.posts %}
+      <article class="catalog-entry"
+        data-kind="essay"
+        data-topic="{{ post.topic | downcase | default: 'thinking' }}"
+        data-stage="{{ post.stage | downcase | default: 'evergreen' }}"
+        data-search="{{ post.title }} {{ post.en_title }} {{ post.summary }} {{ post.topic }} {{ post.tags | join: ' ' }}">
+        <div class="catalog-entry__meta">
+          <span class="entry-kind entry-kind--essay">文章</span>
+          <span class="stage-badge stage-badge--{{ post.stage | default: 'evergreen' }}">
+            {% case post.stage %}
+              {% when 'seed' %}發芽 Seed
+              {% when 'budding' %}成長 Budding
+              {% else %}常青 Evergreen
+            {% endcase %}
+          </span>
+          {% if post.topic_label %}
+          <span class="entry-topic">{{ post.topic_label }}</span>
+          {% endif %}
+        </div>
+        <div class="catalog-entry__body">
+          <h3 class="catalog-entry__title">
+            <a href="{{ post.url | relative_url }}">{{ post.title }}{% if post.en_title %} <span class="en-sub">{{ post.en_title }}</span>{% endif %}</a>
+          </h3>
+          {% if post.summary %}
+          <p class="catalog-entry__summary">{{ post.summary }}</p>
+          {% endif %}
+        </div>
+        <div class="catalog-entry__date tabular">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="empty-state" id="garden-empty" hidden>
+      <p>找不到符合條件的筆記或文章。</p>
+      <button type="button" class="btn-reset" id="garden-reset">清除篩選條件 Reset filters</button>
+    </div>
+  </div>
+</section>

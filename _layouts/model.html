@@ -1,0 +1,67 @@
+---
+layout: default
+---
+
+<article class="reading-page">
+  <header class="article-header">
+    <div class="shell article-header__inner">
+      <nav class="breadcrumb" aria-label="導覽路徑">
+        <a href="{{ '/' | relative_url }}">總覽 Index</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ '/models/' | relative_url }}">心智模型 Models</a>
+      </nav>
+      <h1 class="article-header__title">{{ page.title }}</h1>
+      {% if page.en_title %}
+      <p class="article-header__en">{{ page.en_title }}</p>
+      {% endif %}
+      {% if page.summary %}
+      <p class="article-header__summary">{{ page.summary }}</p>
+      {% endif %}
+      <div class="article-meta">
+        <span>心智模型 Mental Model</span>
+        {% if page.topic_label %}
+        <span class="meta-sep" aria-hidden="true">/</span>
+        <span>{{ page.topic_label }}</span>
+        {% endif %}
+        <span class="meta-sep" aria-hidden="true">/</span>
+        <span class="stage-inline">
+          {% case page.stage %}
+            {% when 'seed' %}發芽 Seed
+            {% when 'budding' %}成長 Budding
+            {% else %}常青 Evergreen
+          {% endcase %}
+        </span>
+        {% if page.updated %}
+        <span class="meta-sep" aria-hidden="true">/</span>
+        <span class="tabular">更新 {{ page.updated }}</span>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <div class="shell reading-grid">
+    <div class="prose" id="article-content">
+      {{ content }}
+    </div>
+
+    <aside class="toc-rail" aria-label="本文目錄與相關模型">
+      <div class="toc-box" id="toc-container" hidden>
+        <h2 class="toc-box__title">目錄 Contents</h2>
+        <ol class="toc-list" id="toc-list"></ol>
+      </div>
+      <div class="related-box">
+        <h2 class="toc-box__title">其他心智模型</h2>
+        <ul class="related-list">
+          {% assign other_models = site.models | sort: 'order' %}
+          {% for m in other_models %}
+            {% if m.url != page.url %}
+            <li>
+              <a href="{{ m.url | relative_url }}">{{ m.title }}</a>
+            </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</article>

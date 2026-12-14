@@ -1,10 +1,36 @@
 ---
-layout: post
-title: "Welcome to Supercharge"
+title: 建立個人數位花園：從線性筆記到可複用心智模型
+en_title: Building a Digital Garden for Reusable Mental Models
 date: 2026-12-14 08:00:00 +0800
-categories: general
+topic: learning
+topic_label: 學習 Learning
+stage: evergreen
+summary: 為什麼大多數人的筆記寫完就再也沒打開？探討如何用數位花園與成熟度分級，把零散輸入轉化為可複用的思考資產。
+tags: [digital-garden, knowledge-management, writing]
 ---
 
-Welcome! This site is built with [Jekyll](https://jekyllrb.com/) and deployed automatically to GitHub Pages via GitHub Actions.
+多數知識工作者都有類似的經驗：資料夾裡存了上百篇書摘、會議筆記與技術備忘，但真正面臨棘手決策時，腦袋裡卻調用不出來。問題通常不在於「記得不夠多」，而在於筆記是按**時間順序**堆放，而不是按**思考結構**組織。
 
-To add new posts, create a Markdown file in the `_posts` directory following the `YYYY-MM-DD-title.md` naming convention.
+## 部落格與數位花園的差別
+
+傳統部落格像是一條時間河流：文章發表後就隨著日期往下沉，讀者預期每一篇都是「定稿」。這種心理壓力讓人遲遲不敢動筆，最後不是完美主義卡關，就是寫完後再也不回頭更新。
+
+**數位花園（Digital Garden）**把寫作重新定義為長期耕耘的空間：
+
+- **非線性索引**：以主題、問題與心智模型作為入口，而不是只看發布日期。
+- **允許半成品公開迭代**：透過「發芽 Seed → 成長 Budding → 常青 Evergreen」標記成熟度，降低啟動阻力。
+- **為未來的自己而寫**：每一篇筆記都以「半年後遇到同類問題時，能否在兩分鐘內看懂並套用」為標準。
+
+## 把輸入轉化為思考資產的三個原則
+
+### 1. 用自己的語言重述概念
+
+複製貼上原文只會製造「我懂了」的錯覺。強制用繁體中文搭配核心英文術語寫下 **30 秒能講清楚的摘要**，才能暴露理解上的模糊地帶。
+
+### 2. 補上真實情境與反例
+
+沒有使用邊界的原則很容易變成空洞口號。每整理一個心智模型，至少附帶一個自己親身遇過的工程或工作案例，並明確寫出「什麼時候不該用這個模型」。
+
+### 3. 讓發布流程接近零摩擦
+
+如果每次更新筆記都要經過繁複的設定，系統很快就會荒廢。本站採用純 Markdown 搭配 Jekyll 與 GitHub Actions，寫完後一個 `git push` 就能自動建置並部署到 GitHub Pages，把精力留給思考本身。
