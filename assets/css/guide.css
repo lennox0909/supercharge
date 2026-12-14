@@ -233,25 +233,6 @@
   line-height: 1.45;
 }
 
-.yt-card__toggle {
-  appearance: none;
-  background: var(--paper-subtle);
-  border: 1px solid var(--rule-strong);
-  color: var(--ink-secondary);
-  font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 0.34rem 0.72rem;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  transition: border-color 140ms var(--ease-out-expo), color 140ms var(--ease-out-expo);
-}
-
-.yt-card__toggle:hover {
-  border-color: var(--indigo-cloth);
-  color: var(--indigo-cloth);
-}
-
 .yt-frame {
   position: relative;
   width: 100%;
@@ -319,45 +300,6 @@
   background: var(--indigo-deep);
   padding: 0.08rem 0.35rem;
   border-radius: var(--radius-sm);
-}
-
-.yt-edit-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.85rem;
-}
-
-.yt-edit-bar[hidden] {
-  display: none;
-}
-
-.yt-input {
-  flex: 1 1 240px;
-  padding: 0.5rem 0.8rem;
-  font-family: var(--font-body);
-  font-size: 0.84rem;
-  color: var(--ink);
-  background: var(--paper);
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-sm);
-}
-
-.yt-save-btn {
-  appearance: none;
-  padding: 0.5rem 1rem;
-  background-color: var(--indigo-cloth);
-  color: var(--indigo-text);
-  border: 0;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-body);
-  font-size: 0.84rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.yt-save-btn:hover {
-  background-color: var(--ochre);
 }
 
 /* Interactive Stepper / Selector Grid */
@@ -936,30 +878,6 @@
 .glossary-row__zh {
   font-weight: 600;
   color: var(--ink);
-}
-
-/* Toast */
-.guide-toast {
-  position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
-  z-index: 210;
-  padding: 0.65rem 1rem;
-  border-radius: var(--radius-sm);
-  background-color: var(--indigo-cloth);
-  color: var(--indigo-text);
-  border: 1px solid var(--ochre-light);
-  font-size: 0.82rem;
-  font-weight: 600;
-  opacity: 0;
-  transform: translateY(14px);
-  pointer-events: none;
-  transition: opacity 200ms var(--ease-out-expo), transform 200ms var(--ease-out-expo);
-}
-
-.guide-toast.is-visible {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 /* Responsive */
