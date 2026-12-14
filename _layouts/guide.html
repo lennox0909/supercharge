@@ -39,6 +39,11 @@ layout: default
     </div>
   </header>
 
+  {% if page.wide_guide %}
+  <div class="shell guide-wide" id="article-content">
+    {{ content }}
+  </div>
+  {% else %}
   <div class="shell guide-grid">
     <div class="guide-column" id="article-content">
       {{ content }}
@@ -63,6 +68,7 @@ layout: default
       {% endif %}
     </aside>
   </div>
+  {% endif %}
 
   <nav class="shell post-pager" aria-label="前後文章">
     <div class="post-pager__item">

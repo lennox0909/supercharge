@@ -1,0 +1,139 @@
+---
+layout: guide
+wide_guide: true
+title: Google OR-Tools CP-SAT 演算法一步步圖解
+en_title: Google OR-Tools CP-SAT Solver — Interactive 8-Step Walkthrough
+date: 2026-12-14 17:00:00 +0800
+topic: engineering
+topic_label: 工程 Engineering
+stage: evergreen
+summary: 透過具體的整數最佳化範例與 8 步驟動態 SVG 圖解，拆解 Google OR-Tools CP-SAT 結合 Presolve、Order Encoding、LCG 惰性子句生成、CDCL 衝突學習、LP 鬆弛與多核心平行投資組合的內部運作機制。
+tags: [cp-sat, or-tools, optimization, sat, interactive-guide]
+extra_css: /assets/css/cpsat-guide.css
+extra_js: /assets/js/cpsat-guide.js
+---
+
+<section class="cpsat-intro" aria-labelledby="cpsat-why">
+  <h2 id="cpsat-why" class="cpsat-intro__title">為什麼 CP-SAT 能橫掃國際最佳化競賽？</h2>
+  <p class="cpsat-intro__body">
+    傳統約束規劃（CP, Constraint Programming）擅長表達高階規則但不擅長從錯誤中學習；SAT（Boolean Satisfiability，布林可滿足性）求解器極擅長衝突學習（CDCL, Conflict-Driven Clause Learning）但只能處理 0/1 布林變數。<strong>CP-SAT（Constraint Programming - SAT）</strong> 將兩者與 <strong>LP（Linear Programming）線性鬆弛</strong>、<strong>多核心平行搜尋</strong>融為一體。以下透過一個具體的小問題，分 8 步拆解它內部的每一個關鍵決策。
+  </p>
+</section>
+
+<section id="interactive-lab" aria-label="CP-SAT 求解流程模擬器">
+  <div class="cpsat-toolbar">
+    <div class="cpsat-toolbar__top">
+      <div>
+        <h3 class="cpsat-toolbar__title">CP-SAT 求解流程模擬器</h3>
+        <p class="cpsat-toolbar__hint">
+          點擊步驟膠囊或使用鍵盤 <kbd>←</kbd> / <kbd>→</kbd> 方向鍵切換演算法步驟。
+        </p>
+      </div>
+      <div class="cpsat-controls">
+        <button id="btn-prev" type="button" class="cpsat-btn">上一步</button>
+        <button id="btn-next" type="button" class="cpsat-btn cpsat-btn--primary">下一步</button>
+        <button id="btn-autoplay" type="button" class="cpsat-btn cpsat-btn--auto">
+          <span id="autoplay-text">自動播放</span>
+        </button>
+        <button id="btn-reset" type="button" class="cpsat-btn" title="回到第 1 步">重置</button>
+      </div>
+    </div>
+    <div id="stepper-container" class="cpsat-stepper" role="tablist" aria-label="演算法步驟"></div>
+  </div>
+
+  <div class="cpsat-grid" style="margin-top:1.25rem;">
+    <!-- 左欄：文字解說 + 數學模型狀態 -->
+    <div class="cpsat-col">
+      <div class="cpsat-card">
+        <div class="cpsat-card__head">
+          <span id="step-badge" class="cpsat-badge tabular">Step 1 / 8</span>
+          <span id="step-module-tag" class="cpsat-module-tag">Presolve 預處理</span>
+        </div>
+        <h4 id="step-title" class="cpsat-step-heading"></h4>
+        <div id="step-desc" class="cpsat-step-desc"></div>
+        <div class="cpsat-insight">
+          <div class="cpsat-insight__label">核心原理重點</div>
+          <p id="step-insight" class="cpsat-insight__text"></p>
+        </div>
+      </div>
+
+      <div class="cpsat-card">
+        <div class="cpsat-card__head">
+          <h5 class="cpsat-card__title">範例最佳化模型狀態</h5>
+          <span class="cpsat-stage-head__sub">x, y, z ∈ {0,1,2,3,4}</span>
+        </div>
+        <div class="cpsat-objective">
+          <div>
+            <div class="cpsat-objective__label">目標函式 (Objective)</div>
+            <div class="cpsat-objective__expr">Maximize  x + z</div>
+          </div>
+          <div id="objective-badge" class="cpsat-status-pill cpsat-status-pill--idle">上界估計 ≤ 8</div>
+        </div>
+        <div id="constraints-list" class="cpsat-constraints"></div>
+      </div>
+    </div>
+
+    <!-- 右欄：變數可行域 + SVG 畫布 + SAT 子句庫日誌 -->
+    <div class="cpsat-col">
+      <div class="cpsat-card">
+        <div class="cpsat-card__head">
+          <h5 class="cpsat-card__title">變數可行域 (Variable Domains)</h5>
+          <div class="cpsat-legend">
+            <span class="cpsat-legend__item"><span class="cpsat-legend__dot" style="background:#FFFFFF;border:1px solid #253864;"></span>可行</span>
+            <span class="cpsat-legend__item"><span class="cpsat-legend__dot" style="background:#F59E0B;"></span>分支決策</span>
+            <span class="cpsat-legend__item"><span class="cpsat-legend__dot" style="background:#14533C;"></span>傳播確定</span>
+            <span class="cpsat-legend__item"><span class="cpsat-legend__dot" style="background:#B91C1C;"></span>衝突</span>
+            <span class="cpsat-legend__item"><span class="cpsat-legend__dot" style="background:#FAFAF8;border:1px solid #DCE1EB;"></span>已剪枝</span>
+          </div>
+        </div>
+        <div id="domains-container" class="cpsat-domains"></div>
+      </div>
+
+      <div class="cpsat-card cpsat-card--flush">
+        <div class="cpsat-stage-head">
+          <h5 id="visual-stage-title" class="cpsat-card__title">演算法內部運作圖解</h5>
+          <span id="visual-stage-subtitle" class="cpsat-stage-head__sub">Decision Level: 0</span>
+        </div>
+        <div id="svg-stage" class="cpsat-svg-stage"></div>
+      </div>
+
+      <div class="cpsat-log-card">
+        <div class="cpsat-log-card__head">
+          <h5 class="cpsat-log-card__title">SAT 學習子句庫與引擎日誌 (Clause DB &amp; Trace)</h5>
+          <span id="clause-count-badge" class="cpsat-log-card__count tabular">Learned Clauses: 0</span>
+        </div>
+        <div id="solver-log" class="cpsat-log-lines"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="architecture-compare" class="cpsat-arch" aria-labelledby="arch-heading">
+  <div class="cpsat-arch__head">
+    <h2 id="arch-heading">CP-SAT 與傳統求解器的核心差異</h2>
+    <p>為何 Google 選擇以 SAT 引擎為核心，而非單純使用傳統 CP 或 MIP（混合整數規劃）。</p>
+  </div>
+
+  <div class="cpsat-arch-grid">
+    <article class="cpsat-arch-card">
+      <h3 class="cpsat-arch-card__title">惰性子句生成 (LCG)</h3>
+      <p class="cpsat-arch-card__body">
+        如果把 <code>AllDifferent</code> 或排程 <code>NoOverlap</code> 預先轉成布林子句，數量會爆炸。CP-SAT 只在傳播器真的推導出結論或發生衝突時，才「按需」吐出對應的布林解釋子句。
+      </p>
+    </article>
+
+    <article class="cpsat-arch-card">
+      <h3 class="cpsat-arch-card__title">CDCL 衝突學習與回跳</h3>
+      <p class="cpsat-arch-card__body">
+        傳統深度優先搜尋（DFS）遇到死路只能退回上一層，容易反覆踩進同一個坑。CDCL 會分析蘊含圖找出真正元兇，寫成永久有效的<strong>學習子句</strong>並直接跨層回跳（Backjump），大幅壓縮搜尋樹。
+      </p>
+    </article>
+
+    <article class="cpsat-arch-card">
+      <h3 class="cpsat-arch-card__title">LP 鬆弛 + 多核心投資組合</h3>
+      <p class="cpsat-arch-card__body">
+        純 SAT 不擅長算總和與最佳化邊界。CP-SAT 在背景跑線性鬆弛（LP）取得緊緻上界，同時開啟多個執行緒並行執行 LNS（大鄰域搜尋）、核心搜尋與啟發式策略，彼此即時共享成果。
+      </p>
+    </article>
+  </div>
+</section>
