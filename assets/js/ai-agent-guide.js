@@ -67,7 +67,7 @@
            </div>
            <div class="yt-placeholder__title">${meta.title}</div>
            <p class="yt-placeholder__hint">
-             尚未於根目錄 <code>youtube-videos.json</code> 設定 <code>${articleKey}.${key}.url</code>。
+             本節解說影片尚未上架。
            </p>
          </div>`;
 

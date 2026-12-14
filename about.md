@@ -21,7 +21,3 @@ permalink: /about/
 | **常青 Evergreen** | 經過多次驗證與改寫的核心筆記 | 可直接作為決策與工作參考 |
 | **成長 Budding** | 架構已成型，持續補充案例與反例 | 適合延伸思考與比對自身經驗 |
 | **發芽 Seed** | 剛記錄下來的觀察與初步假設 | 作為靈感起點，後續可能大幅改動 |
-
-## 網站建置方式
-
-本站使用 Jekyll 靜態網站產生器建置，透過 GitHub Actions 自動部署於 GitHub Pages。新增文章只需在 `_posts/` 或 `_models/` 加入 Markdown 檔案並推送至 `main` 分支即可上線。
