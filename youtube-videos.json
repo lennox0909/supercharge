@@ -1,0 +1,29 @@
+{
+  "ai-agent-architecture-guide": {
+    "sec1": {
+      "title": "01｜揭開 2026 AI 代理架構堆疊的神秘面紗",
+      "subtitle": "涵蓋代理核心迴圈、交錯思維鏈、受限解碼、多層記憶與四大開放協定",
+      "url": "https://youtu.be/GzwV3X6ycE4"
+    },
+    "sec2": {
+      "title": "02｜企業級 AI Agent 的底層解剖學",
+      "subtitle": "深度拆解 Agent Harness、MCP 無狀態核心、Skill 三層揭露與 Plugin 安全鉤子",
+      "url": "https://youtu.be/P4QPmuLsx4M"
+    },
+    "sec3": {
+      "title": "03｜架構師的藍圖：建置原生 AI 代理系統",
+      "subtitle": "Electron vs Tauri、stdio 子行程治理、macOS/Windows 安全防線與行動端 25 秒限制",
+      "url": "https://youtu.be/oghnrAGbFoQ"
+    },
+    "sec4": {
+      "title": "04｜建置生產級 AI Agent Web 應用程式",
+      "subtitle": "AG-UI 雙向串流、Temporal/Durable Objects 持久執行、微虛擬機沙盒與 OWASP 防禦",
+      "url": "https://youtu.be/Kmlqc6NJJys"
+    },
+    "sec5": {
+      "title": "05｜結構百獸圖：導航 AI Agent 平台生態",
+      "subtitle": "OpenCode、Google Antigravity、Hermes Agent 與 n8n 架構剖析與分層落地策略",
+      "url": "https://youtu.be/xiC2Kefvaps"
+    }
+  }
+}

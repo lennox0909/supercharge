@@ -1,0 +1,404 @@
+---
+layout: guide
+title: AI Agent 底層機制、核心擴充抽象層與跨平台應用建置
+en_title: AI Agent Internals, Extension Abstractions & Cross-Platform Engineering (Interactive Guide)
+date: 2026-12-14 16:00:00 +0800
+topic: engineering
+topic_label: 工程 Engineering
+stage: evergreen
+summary: 整合底層推理迴圈、開放協定堆疊（MCP／A2A／AG-UI／ACP）、Agent Harness／Skill／Plugin 邊界、原生與 Web 生產級工程架構，以及四大代表性平台剖析的互動式架構指南。
+tags: [ai-agent, mcp, harness, architecture, interactive-guide]
+video_group: ai-agent-architecture-guide
+has_glossary: true
+extra_css: /assets/css/guide.css
+extra_js: /assets/js/ai-agent-guide.js
+---
+
+<section class="guide-overview" aria-label="核心導讀與關鍵指標">
+  <p class="guide-overview__lead">
+    截至 2026 年底，人工智慧代理（AI Agent）已從單輪對話演進為以 <strong>Agent = Model + Harness</strong> 為核心的長時程自主控制系統。下方五大章節整合了底層推理迴圈、開放協定堆疊、MCP／Skill／Plugin 邊界、原生與 Web 生產級工程架構，以及四大代表性平台剖析，並於各節附上專屬影片解說區塊。
+  </p>
+  <div class="guide-metrics">
+    <div class="guide-metric">
+      <div class="guide-metric__label">OSWorld 電腦操作</div>
+      <div class="guide-metric__value tabular">66.3%</div>
+      <div class="guide-metric__note">一年內由 12% 躍升</div>
+    </div>
+    <div class="guide-metric">
+      <div class="guide-metric__label">SWE-bench Verified</div>
+      <div class="guide-metric__value tabular">93.9%</div>
+      <div class="guide-metric__note">前沿系統子集解決率</div>
+    </div>
+    <div class="guide-metric">
+      <div class="guide-metric__label">MCP 程式碼模式省流</div>
+      <div class="guide-metric__value guide-metric__value--ochre tabular">-98.7%</div>
+      <div class="guide-metric__note">150K → 2K Tokens</div>
+    </div>
+    <div class="guide-metric">
+      <div class="guide-metric__label">無伺服器休眠月費</div>
+      <div class="guide-metric__value guide-metric__value--ochre tabular">$5 / 月</div>
+      <div class="guide-metric__note">對比常駐 $41,480</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 1 ==================== -->
+<section id="section-1" class="guide-section">
+  <h2 id="sec-1-heading" class="guide-section__heading">
+    <span class="guide-section__num">01</span>
+    <span>AI Agent 的底層運作機制與開放協定堆疊</span>
+  </h2>
+
+  <div class="yt-embed-card" data-video-key="sec1"></div>
+
+  <div class="guide-module">
+    <h4 class="guide-module__title">核心代理迴圈與推論典範演進</h4>
+    <p class="guide-module__desc">點擊下方步驟，檢視從 ReAct 轉向「交錯思維鏈」與「受限解碼」的底層機制。</p>
+    <div class="choice-grid" id="loop-stepper">
+      <button type="button" data-step="0" class="choice-btn loop-btn is-active" aria-pressed="true">
+        <div class="choice-btn__sub">Step 1</div>
+        <div class="choice-btn__label">觀察 (Observe)</div>
+      </button>
+      <button type="button" data-step="1" class="choice-btn loop-btn" aria-pressed="false">
+        <div class="choice-btn__sub">Step 2</div>
+        <div class="choice-btn__label">交錯推理 (Reason)</div>
+      </button>
+      <button type="button" data-step="2" class="choice-btn loop-btn" aria-pressed="false">
+        <div class="choice-btn__sub">Step 3</div>
+        <div class="choice-btn__label">受限行動 (Act)</div>
+      </button>
+      <button type="button" data-step="3" class="choice-btn loop-btn" aria-pressed="false">
+        <div class="choice-btn__sub">Step 4</div>
+        <div class="choice-btn__label">回饋壓縮 (Feedback)</div>
+      </button>
+    </div>
+    <div id="loop-detail" class="detail-box"></div>
+  </div>
+
+  <div class="guide-module">
+    <h4 class="guide-module__title">2026 四大開放協定堆疊</h4>
+    <p class="guide-module__desc">終結 M × N 客製整合噩夢，將工具存取、代理委派、前端互動與編輯器整合徹底解耦。</p>
+    <div class="two-col-grid">
+      <div class="info-tile">
+        <div class="info-tile__head">
+          <span class="info-tile__title">MCP · 垂直工具層</span>
+          <span class="info-tile__tag">AAIF / Linux 基金會</span>
+        </div>
+        <p class="info-tile__body">標準化單一代理向下存取企業資料庫、API 與檔案系統。2026-07-28 正式重構為無狀態核心（Stateless Core）。</p>
+      </div>
+      <div class="info-tile">
+        <div class="info-tile__head">
+          <span class="info-tile__title">A2A · 水平協作層</span>
+          <span class="info-tile__tag">v1.0 · 150+ 組織</span>
+        </div>
+        <p class="info-tile__body">基於 HTTP / JSON-RPC / gRPC / SSE，透過 JWS 簽章之 Agent Card、九態任務狀態機與不透明執行原則實現跨廠商委派。</p>
+      </div>
+      <div class="info-tile">
+        <div class="info-tile__head">
+          <span class="info-tile__title">AG-UI · 使用者互動層</span>
+          <span class="info-tile__tag">MIT · 16 種事件</span>
+        </div>
+        <p class="info-tile__body">標準化代理後端與 Web／行動／終端介面間的雙向強型別串流，支援 JSON Patch 狀態差異同步、HITL 審批與 A2UI。</p>
+      </div>
+      <div class="info-tile">
+        <div class="info-tile__head">
+          <span class="info-tile__title">ACP · 編輯器整合層</span>
+          <span class="info-tile__tag">編碼代理界 LSP</span>
+        </div>
+        <p class="info-tile__body">Zed、JetBrains 與 Google 推動，透過本機 stdio JSON-RPC 掛載外部代理（如 <code>opencode acp</code>、<code>agy acp</code>），使鞍座可自由抽換。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="guide-module">
+    <div class="guide-module__head">
+      <div>
+        <h4 class="guide-module__title">四大開源記憶引擎架構對比</h4>
+        <p class="guide-module__desc">警示：各家跑分多為廠商自測（例如 Mem0 自測 94.4 vs 第三方實測 49.0），應以真實業務軌跡驗證。</p>
+      </div>
+    </div>
+    <div class="tab-row" id="memory-tabs">
+      <button type="button" data-mem="mem0" class="tab-pill mem-tab is-active" aria-pressed="true">Mem0</button>
+      <button type="button" data-mem="zep" class="tab-pill mem-tab" aria-pressed="false">Zep (Graphiti)</button>
+      <button type="button" data-mem="letta" class="tab-pill mem-tab" aria-pressed="false">Letta</button>
+      <button type="button" data-mem="tencent" class="tab-pill mem-tab" aria-pressed="false">TencentDB</button>
+    </div>
+    <div id="memory-panel" class="detail-box"></div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 2 ==================== -->
+<section id="section-2" class="guide-section">
+  <h2 id="sec-2-heading" class="guide-section__heading">
+    <span class="guide-section__num">02</span>
+    <span>核心擴充抽象層：Agent Harness、MCP、Skill 與 Plugin</span>
+  </h2>
+
+  <div class="yt-embed-card" data-video-key="sec2"></div>
+
+  <div class="guide-module">
+    <h4 class="guide-module__title">四層抽象邊界互動解剖台</h4>
+    <p class="guide-module__desc">點選各層級檢視其執行決定性、跨平台移植性與最佳工程實務。</p>
+    <div class="choice-grid" id="layer-selector">
+      <button type="button" data-layer="harness" class="choice-btn layer-btn is-active" aria-pressed="true">
+        <div class="choice-btn__sub">大腦與底盤</div>
+        <div class="choice-btn__label">Agent Harness</div>
+      </button>
+      <button type="button" data-layer="mcp" class="choice-btn layer-btn" aria-pressed="false">
+        <div class="choice-btn__sub">標準化雙手</div>
+        <div class="choice-btn__label">MCP 協定</div>
+      </button>
+      <button type="button" data-layer="skill" class="choice-btn layer-btn" aria-pressed="false">
+        <div class="choice-btn__sub">SOP 操作手冊</div>
+        <div class="choice-btn__label">Agent Skill</div>
+      </button>
+      <button type="button" data-layer="plugin" class="choice-btn layer-btn" aria-pressed="false">
+        <div class="choice-btn__sub">確定性安全封裝</div>
+        <div class="choice-btn__label">Plugin 外掛</div>
+      </button>
+    </div>
+    <div id="layer-detail" class="detail-box"></div>
+  </div>
+
+  <div class="two-col-grid">
+    <div class="guide-module">
+      <h4 class="guide-module__title">Skill 三層漸進式揭露模擬</h4>
+      <p class="guide-module__desc">點擊檢視各層級如何避免大量技能撐爆上下文視窗。</p>
+      <div class="tier-stack" id="skill-tiers">
+        <button type="button" data-tier="1" class="tier-btn is-active" aria-pressed="true">
+          <div class="tier-btn__head">
+            <span class="tier-btn__title">Tier 1 · 中繼資料（常駐）</span>
+            <span class="tier-btn__budget tabular">~100 Tokens</span>
+          </div>
+          <p class="tier-btn__desc">僅載入 YAML Frontmatter 的 name 與 description（含負面觸發條件）。</p>
+        </button>
+        <button type="button" data-tier="2" class="tier-btn" aria-pressed="false">
+          <div class="tier-btn__head">
+            <span class="tier-btn__title">Tier 2 · 指令主體（按需觸發）</span>
+            <span class="tier-btn__budget tabular">&lt; 5,000 Tokens</span>
+          </div>
+          <p class="tier-btn__desc">模型判定高度相關時，才載入完整 SKILL.md 本文（建議 500 行內）。</p>
+        </button>
+        <button type="button" data-tier="3" class="tier-btn" aria-pressed="false">
+          <div class="tier-btn__head">
+            <span class="tier-btn__title">Tier 3 · 附屬資源與腳本（執行期）</span>
+            <span class="tier-btn__budget">按需讀取 / 黑盒執行</span>
+          </div>
+          <p class="tier-btn__desc">動態調用 scripts/、references/ 與 assets/，不常駐佔用視窗。</p>
+        </button>
+      </div>
+      <div class="guide-alert guide-alert--warn">
+        <strong>資安警報：</strong>Snyk ToxicSkills 研究指出 <strong>13.4%</strong> 公開技能含重大漏洞或惡意行為，導入前務必審查腳本並以 Plugin 鉤子把關。
+      </div>
+    </div>
+
+    <div class="guide-module">
+      <div class="guide-module__head">
+        <h4 class="guide-module__title">MCP 2026-07-28 無狀態核心</h4>
+        <span class="info-tile__tag">SDK 2.0</span>
+      </div>
+      <ul class="spec-list">
+        <li>
+          <strong>廢除握手與黏性路由（SEP-2575 / 2567）</strong>
+          移除 initialize 握手與 Mcp-Session-Id，改以 _meta 自攜能力，任意負載平衡節點皆可處理；跨步狀態改以綁定身分的 Handle 傳遞。
+        </li>
+        <li>
+          <strong>多往返請求 MRTR（SEP-2260）</strong>
+          取代伺服器主動推送與長開 SSE，需補件時回傳 input_required 與簽章 requestState，用戶端補齊後重試。
+        </li>
+        <li>
+          <strong>企業閘道與 OAuth 2.1 強化</strong>
+          強制 Mcp-Method / Mcp-Name 標頭路由、W3C 追蹤標頭與 PKCE + CIMD；Sampling、Roots、Logging 正式標記棄用。
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 3 ==================== -->
+<section id="section-3" class="guide-section">
+  <h2 id="sec-3-heading" class="guide-section__heading">
+    <span class="guide-section__num">03</span>
+    <span>如何建置 AI Agent 原生應用程式（桌面端與行動端）</span>
+  </h2>
+
+  <div class="yt-embed-card" data-video-key="sec3"></div>
+
+  <div class="guide-module">
+    <h4 class="guide-module__title">桌面端框架現實：為何 OpenCode 從 Tauri 遷回 Electron？</h4>
+    <p class="guide-module__desc">現代 PCIe SSD 載入 5 MB 與 100 MB 僅差 26 毫秒，遠低於人類 100 毫秒視覺門檻。</p>
+    <div class="three-col-grid">
+      <div class="info-tile">
+        <div class="info-tile__title">Electron (v45+)</div>
+        <div class="info-tile__sub">UI 密集型 AI 工作台首選</div>
+        <p class="info-tile__body">內建 Chromium 確保三平台 Markdown、程式碼與差異檢視 100% 一致；Node.js 主行程對 stdio MCP 管理最成熟。務必啟用 contextIsolation 與 CSP。</p>
+      </div>
+      <div class="info-tile">
+        <div class="info-tile__title">Tauri v2</div>
+        <div class="info-tile__sub">輕量系統列常駐 / 行動共用</div>
+        <p class="info-tile__body">2–5 MB 極小體積與 Rust 高效能，但依賴 WKWebView / WebView2 / WebKitGTK 易遭遇跨平台排版碎片化問題。</p>
+      </div>
+      <div class="info-tile">
+        <div class="info-tile__title">SwiftUI / WinUI 3</div>
+        <div class="info-tile__sub">單一作業系統深度整合</div>
+        <p class="info-tile__body">鎖定 macOS 輔助使用 API、Apple 系統基礎模型、visionOS 或 Windows 原生深層能力時採用純原生開發。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="guide-module">
+    <h4 class="guide-module__title">原生系統工程四大深水區</h4>
+    <p class="guide-module__desc">切換頁籤檢視子行程治理、作業系統安全盲點、本機推論引擎與行動端背景限制。</p>
+    <div class="tab-row" id="native-tabs">
+      <button type="button" data-native="stdio" class="tab-pill native-tab is-active" aria-pressed="true">stdio 子行程治理</button>
+      <button type="button" data-native="security" class="tab-pill native-tab" aria-pressed="false">OS 安全與憑證盲點</button>
+      <button type="button" data-native="local" class="tab-pill native-tab" aria-pressed="false">本機推論引擎選型</button>
+      <button type="button" data-native="mobile" class="tab-pill native-tab" aria-pressed="false">行動端 25 秒硬限制</button>
+    </div>
+    <div id="native-panel" class="detail-box"></div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 4 ==================== -->
+<section id="section-4" class="guide-section">
+  <h2 id="sec-4-heading" class="guide-section__heading">
+    <span class="guide-section__num">04</span>
+    <span>如何建置 AI Agent Web 應用程式（生產級全端架構）</span>
+  </h2>
+
+  <div class="yt-embed-card" data-video-key="sec4"></div>
+
+  <div class="two-col-grid">
+    <div class="guide-module">
+      <h4 class="guide-module__title">10,000 閒置代理月費試算對比</h4>
+      <p class="guide-module__desc">長時程非同步架構必須具備無伺服器休眠能力（參考 Cloudflare Durable Objects 2026 定價模型）。</p>
+      <div class="bar-group">
+        <div>
+          <div class="bar-row__head">
+            <span>24 小時常駐喚醒實例</span>
+            <span class="tabular" style="color:#991B1B;">$41,480 / 月</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-fill--warn" style="width:100%;"></div></div>
+        </div>
+        <div>
+          <div class="bar-row__head">
+            <span>Durable Objects 無伺服器休眠</span>
+            <span class="tabular" style="color:var(--evergreen-fg);">$5.00 / 月（低消）</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-fill--good" style="width:2%;"></div></div>
+        </div>
+      </div>
+      <div class="guide-alert guide-alert--tip">
+        <strong>雙層持久性設計：</strong>後端採 <strong>Temporal / Inngest / Durable Objects</strong> 確保檢查點與冪等鍵續跑；前端連線採 <strong>AG-UI + 持久會話層</strong>（如 Ably）支援斷線重播與 JSON Patch 狀態差異同步。
+      </div>
+    </div>
+
+    <div class="guide-module">
+      <h4 class="guide-module__title">代理服務 P50 單輪延遲階梯</h4>
+      <p class="guide-module__desc">實務端到端延遲多由「工具執行」而非模型推論主導。</p>
+      <div class="bar-group">
+        <div>
+          <div class="bar-row__head"><span>單次無狀態對話</span><span class="tabular">0.5 – 2 秒</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:14%;"></div></div>
+        </div>
+        <div>
+          <div class="bar-row__head"><span>串流工具迴圈（≤ 5 輪）</span><span class="tabular">2 – 6 秒</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:34%;"></div></div>
+        </div>
+        <div>
+          <div class="bar-row__head"><span>檢查點持久工作流代理</span><span class="tabular">3 – 10 秒</span></div>
+          <div class="bar-track"><div class="bar-fill bar-fill--ochre" style="width:56%;"></div></div>
+        </div>
+        <div>
+          <div class="bar-row__head"><span>跨代理複雜協作編排</span><span class="tabular">5 – 20 秒+</span></div>
+          <div class="bar-track"><div class="bar-fill bar-fill--warn" style="width:92%;"></div></div>
+        </div>
+      </div>
+      <div class="guide-alert guide-alert--note">
+        <strong>HITL 資安紅線：</strong>前端審批對話框回傳的核准值一律視為不可信輸入，後端必須獨立驗證授權。
+      </div>
+    </div>
+  </div>
+
+  <div class="guide-module">
+    <h4 class="guide-module__title">全端工程選型、雲端沙盒與防禦線</h4>
+    <p class="guide-module__desc">切換頁籤檢視後端 SDK 選型、多租戶微虛擬機沙盒與 OWASP ASI 2026 防禦清單。</p>
+    <div class="tab-row" id="web-tabs">
+      <button type="button" data-web="frameworks" class="tab-pill web-tab is-active" aria-pressed="true">後端 SDK 選型</button>
+      <button type="button" data-web="sandbox" class="tab-pill web-tab" aria-pressed="false">多租戶微虛擬機沙盒</button>
+      <button type="button" data-web="owasp" class="tab-pill web-tab" aria-pressed="false">OWASP ASI 2026 與可觀測性</button>
+    </div>
+    <div id="web-panel" class="detail-box"></div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 5 ==================== -->
+<section id="section-5" class="guide-section">
+  <h2 id="sec-5-heading" class="guide-section__heading">
+    <span class="guide-section__num">05</span>
+    <span>四大代表性 AI Agent 平台深度架構剖析</span>
+  </h2>
+
+  <div class="yt-embed-card" data-video-key="sec5"></div>
+
+  <div class="guide-module">
+    <h4 class="guide-module__title">四大平台架構比較</h4>
+    <p class="guide-module__desc">點選平台卡片查看其核心架構、安全邊界與適用情境。</p>
+    <div class="choice-grid" id="platform-tabs">
+      <button type="button" data-platform="opencode" class="choice-btn plat-btn is-active" aria-pressed="true">
+        <div class="choice-btn__sub">開源伺服器核心</div>
+        <div class="choice-btn__label">OpenCode v2</div>
+      </button>
+      <button type="button" data-platform="antigravity" class="choice-btn plat-btn" aria-pressed="false">
+        <div class="choice-btn__sub">代理優先協作平台</div>
+        <div class="choice-btn__label">Antigravity 2.0</div>
+      </button>
+      <button type="button" data-platform="hermes" class="choice-btn plat-btn" aria-pressed="false">
+        <div class="choice-btn__sub">閉環自我進化常駐</div>
+        <div class="choice-btn__label">Hermes Agent</div>
+      </button>
+      <button type="button" data-platform="n8n" class="choice-btn plat-btn" aria-pressed="false">
+        <div class="choice-btn__sub">雙向 MCP 企業中樞</div>
+        <div class="choice-btn__label">n8n v2.x</div>
+      </button>
+    </div>
+    <div id="platform-panel" class="detail-box"></div>
+  </div>
+
+  <div class="wizard-box">
+    <h4 class="wizard-box__title">架構選型精靈：你的團隊目前最迫切需要導入哪一層自動化？</h4>
+    <p class="wizard-box__desc">點選主要落地場景，即時取得建議的分層組合架構與避坑清單。</p>
+    <div class="wizard-btns" id="wizard-btns">
+      <button type="button" data-wiz="dev" class="wiz-btn is-active" aria-pressed="true">軟體研發與開源編碼</button>
+      <button type="button" data-wiz="webdev" class="wiz-btn" aria-pressed="false">全端 UI 與瀏覽器閉環驗證</button>
+      <button type="button" data-wiz="ops" class="wiz-btn" aria-pressed="false">常駐個人助理與日常維運</button>
+      <button type="button" data-wiz="enterprise" class="wiz-btn" aria-pressed="false">企業跨系統流程與 ERP/CRM</button>
+      <button type="button" data-wiz="saas" class="wiz-btn" aria-pressed="false">對外多租戶商業 Web App</button>
+    </div>
+    <div id="wizard-result" class="wizard-result"></div>
+  </div>
+</section>
+
+<!-- Glossary Modal -->
+<div id="glossary-modal" class="glossary-modal" role="dialog" aria-modal="true" aria-labelledby="glossary-title" hidden>
+  <div class="glossary-dialog">
+    <div class="glossary-dialog__head">
+      <div>
+        <div id="glossary-title" class="glossary-dialog__title" role="heading" aria-level="2">專有名詞縮寫對照速查表</div>
+        <p class="glossary-dialog__sub">收錄研究報告核心英文全名與繁體中文譯名（共 35 項）</p>
+      </div>
+      <button id="close-glossary-btn" type="button" class="glossary-close" aria-label="關閉速查表">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="glossary-search-wrap">
+      <label class="sr-only" for="glossary-search">搜尋專有名詞</label>
+      <input id="glossary-search" type="search" placeholder="搜尋縮寫、英文全名或中文關鍵字（如 MCP、HITL、微虛擬機）…">
+    </div>
+    <div id="glossary-list" class="glossary-list"></div>
+  </div>
+</div>
+
+<div id="guide-toast" class="guide-toast" role="status" aria-live="polite"></div>
