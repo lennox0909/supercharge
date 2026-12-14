@@ -10,6 +10,8 @@ plugins:
   - jekyll-feed
 
 exclude:
+  - .agents/
+  - .codex/
   - .github/
   - .sass-cache/
   - .jekyll-cache/
@@ -17,4 +19,5 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
+  - skills-lock.json
   - vendor/
