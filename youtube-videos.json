@@ -92,5 +92,62 @@
       "subtitle": "Xcode Command Line Tools、Apple Silicon 工具鏈、VS Code 設定與編譯加速",
       "url": "https://youtu.be/ZBxxl-y4gNM"
     }
+  },
+  "power-electronics-guide": {
+    "sec0": {
+      "title": "00｜隱形引擎：電力電子學完全解析",
+      "subtitle": "強電與弱電的界線、能量轉換核心與 24 小時生活圈中的電力電子應用",
+      "url": "https://youtu.be/OkaPbqGyVv4"
+    },
+    "sec1": {
+      "title": "01｜電力電子學基礎：從物理到 Python",
+      "subtitle": "直流與交流、電壓電流、有效值與功率因數的物理觀念與 Python 模擬",
+      "url": "https://youtu.be/lpaGRfGO_sk"
+    },
+    "sec2": {
+      "title": "02｜電路基礎：無形的能量彈簧",
+      "subtitle": "線圈（電感）與電容的充放電、阻抗特性與濾波能量緩衝機制",
+      "url": "https://youtu.be/oP-6yHRlOoA"
+    },
+    "sec3": {
+      "title": "03｜電力電子學基礎：從物理到 Python",
+      "subtitle": "開關模式電源、工作因數、續流二極體、平滑濾波與 DC-DC 電力轉換",
+      "url": "https://youtu.be/JcEhpXlj_oc"
+    },
+    "sec4": {
+      "title": "04｜功率元件：運作機制、切換行為與熱設計架構",
+      "subtitle": "二極體、MOSFET、IGBT、SiC／GaN 寬能隙元件的切換特性與散熱設計",
+      "url": "https://youtu.be/Fg3tAftrE2A"
+    },
+    "sec5": {
+      "title": "05｜逆變器的神奇魔術",
+      "subtitle": "H 橋拓撲、SPWM 正弦脈寬調變、三相逆變器與諧波抑制原理",
+      "url": "https://youtu.be/RkMGSlrne2s"
+    },
+    "sec6": {
+      "title": "06｜電力電子與馬達驅動：隱形能源革命",
+      "subtitle": "V/f 變頻控制、向量控制（FOC）、再生煞車與高效率馬達驅動系統",
+      "url": "https://youtu.be/gA-EIMr04Dw"
+    },
+    "sec7": {
+      "title": "07｜無形革命：驅動智慧家庭的動力",
+      "subtitle": "變頻冷氣、IH 電磁爐、LED 照明、無線充電與家用儲能中的電力電子",
+      "url": "https://youtu.be/ChZoiZdIU08"
+    },
+    "sec8": {
+      "title": "08｜隱形引擎：交通工具中的電力電子學",
+      "subtitle": "電動車牽引逆變器、快充架構、鐵道牽引變流器與航空電氣化技術",
+      "url": "https://youtu.be/-kiQkXyJ1B8"
+    },
+    "sec9": {
+      "title": "09｜智慧電網中的電力電子技術",
+      "subtitle": "再生能源併網、HVDC 高壓直流輸電、儲能雙向變流器與微電網調頻",
+      "url": "https://youtu.be/ufZZbPSI7BQ"
+    },
+    "sec10": {
+      "title": "10｜技術指南總覽：製造業電力電子學",
+      "subtitle": "工業機器人伺服驅動、感應加熱、不斷電系統（UPS）與工廠節能改造",
+      "url": "https://youtu.be/l_zVKHCK62M"
+    }
   }
 }
