@@ -149,5 +149,37 @@
       "subtitle": "工業機器人伺服驅動、感應加熱、不斷電系統（UPS）與工廠節能改造",
       "url": "https://youtu.be/l_zVKHCK62M"
     }
+  },
+  "illustrated-ai-2018-guide": {
+    "sec1": {
+      "title": "01｜解密人工智慧：從生物模仿到機器學習",
+      "subtitle": "2018 年視角下的運算十年律、強弱 AI 分類、人腦辨識機制與 AI 基礎演進",
+      "url": "https://youtu.be/tsadjrTh__U"
+    },
+    "sec2": {
+      "title": "02｜AI 的覺醒：從規則到直覺",
+      "subtitle": "類神經網路的崛起、深度學習突破、AlphaGo 價值與策略網路的經典回顧",
+      "url": "https://youtu.be/yCLyK4sp2H8"
+    },
+    "sec3": {
+      "title": "03｜從運算器到數位大腦：解密 AI",
+      "subtitle": "感知器、多層類神經網路、卷積與循環架構及反向傳播的結構剖析",
+      "url": "https://youtu.be/3MZ9-BZo5QQ"
+    },
+    "sec4": {
+      "title": "04｜揭開認知系統與 IBM Watson 的神秘面紗",
+      "subtitle": "2018 年具代表性的認知運算架構、自然語言處理管線與早期 AI 聊天機器人",
+      "url": "https://youtu.be/oZ9LpGWKH04"
+    },
+    "sec5": {
+      "title": "05｜解密 AI 運算：從雲端 API 到矽晶片",
+      "subtitle": "2018 年代的雲端 AI 服務、GPU／TPU 專用加速器與邊緣推論硬體布局",
+      "url": "https://youtu.be/sJDgCKmlhvg"
+    },
+    "sec6": {
+      "title": "06｜實用化 AI 革命：擁抱人機協同",
+      "subtitle": "從早期產業導入案例看 AI 實用化挑戰、職場分工重塑與人機協同思維",
+      "url": "https://youtu.be/67AidK_m-cU"
+    }
   }
 }

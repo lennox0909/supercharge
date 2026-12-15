@@ -36,7 +36,7 @@ digraph SuperchargeArchitecture {
     color="#B7DEC9";
     margin=14;
 
-    posts  [label=<<B>_posts/ (7)</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9" COLOR="#43506B">Essays (.md): 4<BR ALIGN="LEFT"/>Interactive Guides (.html): 3<BR ALIGN="LEFT"/></FONT>>, fillcolor="#E6F4EE", color="#14533C", fontcolor="#172033"];
+    posts  [label=<<B>_posts/ (8)</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9" COLOR="#43506B">Essays (.md): 5<BR ALIGN="LEFT"/>Interactive Guides (.html): 3<BR ALIGN="LEFT"/></FONT>>, fillcolor="#E6F4EE", color="#14533C", fontcolor="#172033"];
     models [label=<<B>_models/ (3)</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9" COLOR="#43506B">first-principles<BR ALIGN="LEFT"/>inversion<BR ALIGN="LEFT"/>second-order-thinking<BR ALIGN="LEFT"/></FONT>>, fillcolor="#E6F4EE", color="#14533C", fontcolor="#172033"];
     pages  [label=<<B>Root Pages (4)</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9" COLOR="#43506B">index.md<BR ALIGN="LEFT"/>essays.md<BR ALIGN="LEFT"/>models.md<BR ALIGN="LEFT"/>about.md<BR ALIGN="LEFT"/></FONT>>, fillcolor="#E6F4EE", color="#14533C", fontcolor="#172033"];
     media  [label=<<B>youtube-videos.json</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9" COLOR="#43506B">Centralized YouTube embeds<BR ALIGN="LEFT"/></FONT>>, fillcolor="#FEF3C7", color="#B45309", fontcolor="#172033"];
