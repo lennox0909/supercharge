@@ -9,3 +9,4 @@ end
 
 # Needed for `bundle exec jekyll serve` on Ruby 3.x
 gem "webrick", "~> 1.8"
+gem "bigdecimal"
