@@ -2,7 +2,7 @@
 layout: post
 title: 電力電子學圖鑑完整指南：從物理基礎、功率元件、逆變器到智慧電網與製造業實戰
 en_title: The Complete Power Electronics Guide — Physics, Power Semiconductors, Inverters, Motor Drives & Smart Grids
-date: 2026-12-15 11:00:00 +0800
+date: 2026-12-15 09:30:00 +0800
 topic: engineering
 topic_label: 工程 Engineering
 stage: evergreen

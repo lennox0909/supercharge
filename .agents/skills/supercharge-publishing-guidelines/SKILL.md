@@ -25,3 +25,7 @@ description: Publishing and frontend copy rules for the Supercharge Jekyll digit
 - Enable KaTeX via `enable_math: true` and Mermaid v11 via `enable_mermaid: true` in Frontmatter.
 - When importing from Google Docs Markdown exports, always restore escaped LaTeX (`\$...\$`, `\$\$...\$\$`, `\\frac`, `\_`, `\=`), restore unfenced/escaped Python code blocks, and convert CSV-like tables to GFM pipe tables.
 - Use Kramdown-safe `$$...$$` for inline and display math so underscores inside formulas are never corrupted into `<em>`.
+
+## 4. Jekyll Post Date (Avoid Future-Dated Posts)
+- Jekyll defaults to `future: false` and silently skips any `_posts/` file whose `date` is later than the GitHub Actions UTC build timestamp.
+- Always set `date` in Frontmatter to the current or an earlier timestamp in `+0800` (never ahead of current time) so the post publishes immediately on merge.
