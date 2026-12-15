@@ -46,10 +46,12 @@ exclude:
   - .sass-cache/
   - .jekyll-cache/
   - DESIGN.md
+  - docs/
   - gemfiles/
   - Gemfile
   - Gemfile.lock
   - PRODUCT.md
   - README.md
+  - scripts/
   - skills-lock.json
   - vendor/

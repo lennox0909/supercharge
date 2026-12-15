@@ -1,0 +1,84 @@
+digraph SuperchargeArchitecture {
+  graph [
+    rankdir=LR,
+    bgcolor="#FAFAF8",
+    pad="0.35",
+    nodesep="0.38",
+    ranksep="0.65",
+    splines=polyline,
+    fontname="Helvetica, Arial, sans-serif",
+    labelloc="t",
+    label=<<B><FONT POINT-SIZE="15" COLOR="#162447">Supercharge — Site &amp; CI/CD Architecture</FONT></B><BR/><FONT POINT-SIZE="10" COLOR="#5A6782">Jekyll Digital Garden · Auto-generated via Graphviz</FONT>>
+  ];
+
+  node [
+    shape=box,
+    style="rounded,filled",
+    fontname="Helvetica, Arial, sans-serif",
+    fontsize=10.5,
+    margin="0.16,0.10",
+    penwidth=1.2
+  ];
+
+  edge [
+    color="#5A6782",
+    penwidth=1.2,
+    arrowsize=0.75,
+    fontname="Helvetica, Arial, sans-serif",
+    fontsize=9,
+    fontcolor="#5A6782"
+  ];
+
+  subgraph cluster_content {
+    label=<<B><FONT POINT-SIZE="11" COLOR="#14533C">Content Sources</FONT></B>>;
+    style="rounded,filled";
+    fillcolor="#F3F8F5";
+    color="#B7DEC9";
+    margin=14;
+
+    posts  [label=<<B>_posts/ (5)</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9" COLOR="#43506B">Essays (.md): 2<BR ALIGN="LEFT"/>Interactive Guides (.html): 3<BR ALIGN="LEFT"/></FONT>>, fillcolor="#E6F4EE", color="#14533C", fontcolor="#172033"];
+    models [label=<<B>_models/ (3)</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9" COLOR="#43506B">first-principles<BR ALIGN="LEFT"/>inversion<BR ALIGN="LEFT"/>second-order-thinking<BR ALIGN="LEFT"/></FONT>>, fillcolor="#E6F4EE", color="#14533C", fontcolor="#172033"];
+    pages  [label=<<B>Root Pages (4)</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9" COLOR="#43506B">index.md<BR ALIGN="LEFT"/>essays.md<BR ALIGN="LEFT"/>models.md<BR ALIGN="LEFT"/>about.md<BR ALIGN="LEFT"/></FONT>>, fillcolor="#E6F4EE", color="#14533C", fontcolor="#172033"];
+    media  [label=<<B>youtube-videos.json</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9" COLOR="#43506B">Centralized YouTube embeds<BR ALIGN="LEFT"/></FONT>>, fillcolor="#FEF3C7", color="#B45309", fontcolor="#172033"];
+  }
+
+  subgraph cluster_theme {
+    label=<<B><FONT POINT-SIZE="11" COLOR="#1E3A8A">Layouts &amp; Assets</FONT></B>>;
+    style="rounded,filled";
+    fillcolor="#F1F4FA";
+    color="#C3D2EE";
+    margin=14;
+
+    layouts [label=<<B>_layouts/ (6)</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9" COLOR="#43506B">default<BR ALIGN="LEFT"/>guide<BR ALIGN="LEFT"/>home<BR ALIGN="LEFT"/>model<BR ALIGN="LEFT"/>page<BR ALIGN="LEFT"/>post<BR ALIGN="LEFT"/></FONT>>, fillcolor="#E8EEF9", color="#1E3A8A", fontcolor="#172033"];
+    css     [label=<<B>assets/css/ (4)</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9" COLOR="#43506B">cpsat-guide.css<BR ALIGN="LEFT"/>guide.css<BR ALIGN="LEFT"/>ip-compliance-guide.css<BR ALIGN="LEFT"/>main.css<BR ALIGN="LEFT"/></FONT>>, fillcolor="#E8EEF9", color="#1E3A8A", fontcolor="#172033"];
+    js      [label=<<B>assets/js/ (4)</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9" COLOR="#43506B">ai-agent-guide.js<BR ALIGN="LEFT"/>cpsat-guide.js<BR ALIGN="LEFT"/>garden.js<BR ALIGN="LEFT"/>ip-compliance-guide.js<BR ALIGN="LEFT"/></FONT>>, fillcolor="#E8EEF9", color="#1E3A8A", fontcolor="#172033"];
+    config  [label=<<B>Config &amp; Gems</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9" COLOR="#43506B">_config.yml (collections, defaults)<BR ALIGN="LEFT"/>Gemfile / Gemfile.lock (jekyll-feed)<BR ALIGN="LEFT"/></FONT>>, fillcolor="#FFFFFF", color="#DCE1EB", fontcolor="#172033"];
+  }
+
+  subgraph cluster_pipeline {
+    label=<<B><FONT POINT-SIZE="11" COLOR="#162447">Build &amp; Deployment Pipeline</FONT></B>>;
+    style="rounded,filled";
+    fillcolor="#F1F3F7";
+    color="#253864";
+    margin=14;
+
+    workflow [label=<<B><FONT COLOR="#F4F6FA">GitHub Actions CI/CD</FONT></B><BR/><FONT POINT-SIZE="9" COLOR="#B8C5DF">.github/workflows/jekyll.yml<BR/>1. Graphviz Architecture Graph<BR/>2. bundle exec jekyll build<BR/>3. Upload &amp; Deploy Pages</FONT>>, fillcolor="#0F1A34", color="#253864"];
+    jekyll   [label=<<B><FONT COLOR="#F4F6FA">Jekyll Build Engine</FONT></B><BR/><FONT POINT-SIZE="9" COLOR="#B8C5DF">Kramdown GFM + Rouge + Liquid<BR/>JEKYLL_ENV=production</FONT>>, fillcolor="#162447", color="#253864"];
+    site     [label=<<B>_site/ Artifact</B><BR/><FONT POINT-SIZE="9" COLOR="#43506B">Static HTML, CSS, JS<BR/>feed.xml + /models/* + posts</FONT>>, fillcolor="#FFFFFF", color="#43506B", fontcolor="#172033"];
+    hosting  [label=<<B><FONT COLOR="#162447">GitHub Pages</FONT></B><BR/><FONT POINT-SIZE="9" COLOR="#854D0E">https://supercharge.leno-1.com/<BR/>CNAME + Enforced HTTPS</FONT>>, fillcolor="#FEF3C7", color="#F59E0B", penwidth=1.8];
+  }
+
+  posts   -> layouts;
+  models  -> layouts;
+  pages   -> layouts;
+  media   -> js [style=dashed, label="fetch"];
+
+  layouts -> jekyll;
+  css     -> jekyll;
+  js      -> jekyll;
+  config  -> jekyll;
+
+  workflow -> jekyll [label="triggers"];
+  jekyll   -> site   [label="generates"];
+  site     -> hosting [label="deploys"];
+}
