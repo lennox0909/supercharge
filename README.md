@@ -6,6 +6,22 @@ Supercharge your mind — 個人思維與知識分享數位花園（https://supe
 
 ---
 
+## Architecture Graph
+
+![Supercharge Architecture Graph](https://supercharge.leno-1.com/assets/images/architecture.svg)
+
+每次推送至 `main` 分支時，`.github/workflows/jekyll.yml` 中的 **Install Graphviz & Generate Architecture Graph** 步驟會自動掃描專案內容並重新產生架構圖（輸出至 `assets/images/architecture.svg`，隨 Jekyll 建置一併發布至 GitHub Pages）。
+
+本機重新產生架構圖（需先安裝 [Graphviz](https://graphviz.org/download/)）：
+
+```bash
+python3 scripts/generate_architecture_graph.py
+```
+
+原始 Graphviz DOT 檔位於 [`docs/architecture.dot`](./docs/architecture.dot)。
+
+---
+
 ## 網頁維運方式
 
 ### 1. 本機開發與預覽
@@ -104,6 +120,8 @@ tags: [mental-model]
 | `assets/css/` | 全站樣式（`main.css`）與互動指南樣式（`guide.css`） |
 | `assets/js/` | 首頁篩選與目錄追蹤（`garden.js`）、互動指南腳本（`ai-agent-guide.js`） |
 | `youtube-videos.json` | 嵌入式 YouTube 影片連結集中設定檔 |
+| `scripts/generate_architecture_graph.py` | 掃描專案結構並以 Graphviz 產生架構圖（DOT / SVG） |
+| `docs/architecture.dot` | 自動產生的 Graphviz 架構圖原始檔 |
 | `CNAME` | GitHub Pages 自訂網域設定 |
 | `_config.yml` | Jekyll 網站設定與建置排除清單 |
-| `.github/workflows/jekyll.yml` | GitHub Actions 建置與部署流程 |
+| `.github/workflows/jekyll.yml` | GitHub Actions 建置、產圖與部署流程 |
