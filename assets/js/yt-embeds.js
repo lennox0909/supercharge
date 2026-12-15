@@ -50,7 +50,7 @@
            </div>
            <div class="yt-placeholder__title">${escapeHtml(title)}</div>
            <p class="yt-placeholder__hint">
-             本節解說影片尚未上架。完成錄製後，於根目錄 <code>youtube-videos.json</code> 的 <code>${escapeHtml(articleKey)}.${escapeHtml(key)}.url</code> 填入 YouTube 網址即可自動嵌入播放。
+             本節解說影片尚未上架。
            </p>
          </div>`;
 

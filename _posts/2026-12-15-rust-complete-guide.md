@@ -13,7 +13,7 @@ extra_css: /assets/css/guide.css
 extra_js: /assets/js/yt-embeds.js
 ---
 
-這篇長篇技術指南整合了 **13 個完整的 Rust 主題章節**，從語言概觀、設計哲學與跨語言比較（Swift／C++／Go），一路深入 `rustc` 編譯器管線、自舉（Bootstrapping）機制、FFI 跨語言互通、全平台與嵌入式（ESP32／Arduino）實戰，最後附上 Windows 11 與 macOS 的完整開發環境建置步驟。每個章節開頭皆附有對應的 YouTube 解說影片嵌入區塊（統一由根目錄 `youtube-videos.json` 控管）。
+這篇長篇技術指南整合了 **13 個完整的 Rust 主題章節**，從語言概觀、設計哲學與跨語言比較（Swift／C++／Go），一路深入 `rustc` 編譯器管線、自舉（Bootstrapping）機制、FFI 跨語言互通、全平台與嵌入式（ESP32／Arduino）實戰，最後附上 Windows 11 與 macOS 的完整開發環境建置步驟。每個章節開頭皆附有對應的 YouTube 解說影片。
 
 ### 全文 13 章導覽
 
