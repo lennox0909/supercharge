@@ -2,7 +2,9 @@
 layout: default
 ---
 
-<article class="reading-page">
+<article class="reading-page"{% if page.video_group %}
+  data-videos-url="{{ '/youtube-videos.json' | relative_url }}"
+  data-article-key="{{ page.video_group }}"{% endif %}>
   <header class="article-header">
     <div class="shell article-header__inner">
       <nav class="breadcrumb" aria-label="導覽路徑">

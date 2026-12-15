@@ -175,6 +175,10 @@
   border-radius: var(--radius-md);
 }
 
+.prose .yt-embed-card {
+  margin: 1.5rem 0 2rem;
+}
+
 .yt-card__head {
   display: flex;
   flex-wrap: wrap;
