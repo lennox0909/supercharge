@@ -25,5 +25,72 @@
       "subtitle": "OpenCode、Google Antigravity、Hermes Agent 與 n8n 架構剖析與分層落地策略",
       "url": "https://youtu.be/xiC2Kefvaps"
     }
+  },
+  "rust-complete-guide": {
+    "sec1": {
+      "title": "01｜Rust：效能與安全的完美結合",
+      "subtitle": "核心特色、所有權與借用檢查機制、工具鏈生態與實戰應用領域",
+      "url": "https://youtu.be/g7glPVyx640"
+    },
+    "sec2": {
+      "title": "02｜Rust：劃時代程式語言的深度剖析",
+      "subtitle": "從抽象層級、編譯執行、靜態強型別、多典範到無 GC 記憶體管理的完整座標",
+      "url": "https://youtu.be/KlhsmbC8ecU"
+    },
+    "sec3": {
+      "title": "03｜Rust：務實的設計哲學",
+      "subtitle": "為什麼以 Trait 組合取代 OOP 繼承，並透過代數型別與迭代器消除空指標與副作用",
+      "url": "https://youtu.be/a3BsRdxb4iU"
+    },
+    "sec4": {
+      "title": "04｜Rust vs Swift：雙雄對決",
+      "subtitle": "所有權 vs ARC、並行安全模型、生態版圖與選型決策指南",
+      "url": "https://youtu.be/bl8JhZu8B_M"
+    },
+    "sec5": {
+      "title": "05｜Rust、C++ 與 Go：系統開發的三角取捨",
+      "subtitle": "記憶體安全、編譯與執行效能、並行模型與實戰場景的三角權衡",
+      "url": "https://youtu.be/48_p0MQrkFc"
+    },
+    "sec6": {
+      "title": "06｜深入解析 Rust 編譯器",
+      "subtitle": "AST、HIR、MIR、Borrow Checker 到 LLVM 最佳化管線與編譯加速技巧",
+      "url": "https://youtu.be/pCXOABsSVgg"
+    },
+    "sec7": {
+      "title": "07｜Rust 全平台開發指南",
+      "subtitle": "四大跨平台架構路線、Target Triples 交叉編譯與條件編譯實戰",
+      "url": "https://youtu.be/gTd2rUQPJA8"
+    },
+    "sec8": {
+      "title": "08｜使用 Rust 打造全平台應用程式",
+      "subtitle": "納入 Web 端的六大平台架構路線、專案結構設計與跨端選型策略",
+      "url": "https://youtu.be/0xosdluUG6s"
+    },
+    "sec9": {
+      "title": "09｜揭開 Rust 語言自舉機制的神秘面紗",
+      "subtitle": "從早期 OCaml 版本、Stage0–Stage2 進化鏈到信任信任問題與 mrustc",
+      "url": "https://youtu.be/IEWB85QeI6w"
+    },
+    "sec10": {
+      "title": "10｜Rust FFI：跨語言互通的橋樑",
+      "subtitle": "extern \"C\"、#[repr(C)]、雙向呼叫實戰、四大安全地雷與 bindgen／UniFFI",
+      "url": "https://youtu.be/JGKIlOTt_YI"
+    },
+    "sec11": {
+      "title": "11｜嵌入式與邊緣裝置 Rust 革命",
+      "subtitle": "#![no_std]、embedded-hal、ESP32／Arduino 實戰與 Embassy 非同步框架",
+      "url": "https://youtu.be/MIu48MMKnyw"
+    },
+    "sec12": {
+      "title": "12｜Windows 11 建置 Rust 開發環境指南",
+      "subtitle": "MSVC Build Tools、rustup、rust-analyzer、CodeLLDB 除錯與避坑設定",
+      "url": "https://youtu.be/GB_joXG9xJY"
+    },
+    "sec13": {
+      "title": "13｜完美的 macOS Rust 設定與隱藏的破壞者",
+      "subtitle": "Xcode Command Line Tools、Apple Silicon 工具鏈、VS Code 設定與編譯加速",
+      "url": "https://youtu.be/ZBxxl-y4gNM"
+    }
   }
 }
