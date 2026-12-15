@@ -94,11 +94,7 @@ class Program {
         string C = Console.ReadLine();
 
         string D = "";
-```
 
-###
-
-```csharp
         // 缺陷：每個 if 都會判斷，電腦做白工；且缺乏異常處理
 
         if (B == "+") D = Convert.ToString(Convert.ToDouble(A) + Convert.ToDouble(C));
@@ -114,11 +110,7 @@ class Program {
             else D = "除數不能為 0";
 
         }
-```
 
-###
-
-```csharp
         Console.WriteLine("結果是:" + D);
 
     }
@@ -126,9 +118,7 @@ class Program {
 }
 ```
 
-###
-
-##### 架構師的批判性分析：
+**架構師的批判性分析：**
 
 * **命名隨意（Naming Convention）**：`A, B, C, D` 毫無語意，維護者的災難。
 
@@ -154,11 +144,7 @@ try {
     string strNumberB = Console.ReadLine();
 
     string strResult = "";
-```
 
-###
-
-```csharp
     switch (strOperate) {
 
         case "+":
@@ -189,8 +175,6 @@ try {
 
 }
 ```
-
-###
 
 **銜接語**：大鳥看後點了點頭：「哈，小菜非小菜也！改得很快，但這依然只是『電腦邏輯』的改良，距離真正的『物件導向』還有一場思想變革。」
 
@@ -247,13 +231,9 @@ public class Operation {
 }
 ```
 
-###
-
-```csharp
 **架構師視角的深度評論：** V2.0 雖然做到了「業務與介面分離」，但本質上仍是脆弱的。這個類別使用 `static` 方法且內部包含了一個龐大的 `switch`。每當我們要增加「開根號」功能時，都必須修改並編譯這個包含「加減乘除」的類別。如果工程師不小心手滑把「加法」改成「減法」，整個系統都會陷入災難。
 
 **銜接語**：這種「牽一髮而動全身」的結構，正是「加薪系統風險」的根源。我們需要更強大的武器：繼承與多型。
-```
 
 #### 4. 鬆耦合的藝術：繼承、多型與簡單工廠模式
 
@@ -275,11 +255,7 @@ public class Operation {
     public virtual double GetResult() { return 0; }
 
 }
-```
 
-###
-
-```csharp
 // 增加新功能只需增加子類別，不影響現有的加減法
 
 class OperationAdd : Operation {
@@ -292,7 +268,7 @@ class OperationDiv : Operation {
 
     public override double GetResult() {
 
-        if (NumberB == 0\) throw new Exception("除數不能為0。");
+        if (NumberB == 0) throw new Exception("除數不能為0。");
 
         return NumberA / NumberB;
 
@@ -300,8 +276,6 @@ class OperationDiv : Operation {
 
 }
 ```
-
-###
 
 [!TIP] **技術小提示**：若讀者對於上述繼承、多型或 `virtual` 關鍵字感到吃力，這說明物件導向基礎尚不穩固，建議先研讀原著附錄 A。
 
@@ -333,9 +307,7 @@ public class OperationFactory {
 }
 ```
 
-###
-
-##### 客戶端呼叫展現：
+**客戶端呼叫展現：**
 
 ```csharp
 // 客戶端只認識 Operation 與 Factory，不需知道具體子類別
@@ -348,8 +320,6 @@ oper.NumberB = 2;
 
 double result = oper.GetResult();
 ```
-
-###
 
 #### 5. UML 類別圖指南：六大關係與代碼映射詳解
 
@@ -389,8 +359,6 @@ classDiagram
     OperationFactory ..> Operation : 依賴 (建立)
 ```
 
-###
-
 ##### 5.4 UML 六大關係深度剖析（基於原著 DPE 標註）
 
 | 關係名稱 | 圖形符號 | 代碼映射語意 (以原著鳥類系統為例) | 耦合強度 |
@@ -402,7 +370,7 @@ classDiagram
 | **合成 (Composition)** | 實心菱形 + 實線 | `public Bird() { wing = new Wing(); }` (翅膀隨鳥而生) | 極高 |
 | **依賴 (Dependency)** | 虛線箭頭 | `Metabolism(Oxygen o, Water w)` (新陳代謝需氧氣) | 低 |
 
-##### 關係映射詳解：
+**關係映射詳解：**
 
 1. **聚合與合成的區別**：雁群（Aggregation）的大雁可以脫離群體存在，但鳥的翅膀（Composition）與鳥的生命週期一致，部分不可脫離整體。
 
@@ -411,8 +379,6 @@ classDiagram
 #### 結語：技術與藝術的交響
 
 程式設計是一門技術，更是一門思考的藝術。我們不能滿足於「代碼執行無誤」，而應追求代碼的精練、靈活與美感。從簡單工廠模式到 UML 的嚴謹建模，都是為了在複雜的需求潮汐中，建立起一座穩如磐石的系統架構。正如大鳥所言：「寫出優雅的程式碼，真的是一種很痛快的事情！」
-
-###
 
 ---
 
@@ -650,7 +616,7 @@ class CashContext
 
 ###### *小菜的直覺設計*
 
-小菜的第一直覺是：在 Timer\_Tick 事件中處理一切。他在一個方法內畫方塊、擦方塊，同時計算碰撞跟消層。這就是典型的「職責混淆」。
+小菜的第一直覺是：在 Timer_Tick 事件中處理一切。他在一個方法內畫方塊、擦方塊，同時計算碰撞跟消層。這就是典型的「職責混淆」。
 
 ###### *職責分離的重構藝術*
 
@@ -677,7 +643,7 @@ public partial class TetrisForm_Bad : Form
     private void Timer_Tick(object sender, EventArgs e)
     {
         // 核心邏輯混入了 UI 代碼，以後改 UI 顯示邏輯也要動這裡，慘啊！
-        if (arraySquare[x, y+1] == 0\)
+        if (arraySquare[x, y+1] == 0)
         {
             y++;
             // 直接在這裡呼叫 Graphics 繪圖
@@ -689,8 +655,8 @@ public partial class TetrisForm_Bad : Form
 
 ###### *✅ Good Design 範例：純粹的職責分離*
 
-```csharp
 **類別一：**  **TetrisEngine**  **（純粹的邏輯運算）**
+```csharp
 // 注意：這裡沒有 using System.Windows.Forms - 純粹邏輯，不依賴 UI！
 public class TetrisEngine
 {
@@ -700,8 +666,10 @@ public class TetrisEngine
     public bool CheckCollision() { return false; /* 碰撞檢測邏輯 */ }
     // 這裡的邏輯可以被任何平台（Web/App/Console）複用
 }
+```
 
 **類別二：**  **TetrisForm**  **（專注介面與驅動）**
+```csharp
 public partial class TetrisForm : Form
 {
     private TetrisEngine engine = new TetrisEngine();
@@ -717,9 +685,9 @@ public partial class TetrisForm : Form
         // 這裡只負責渲染 engine 提供的狀態
     }
 }
+```
 
 **重構後的優點：**
-```
 
 1. **低耦合（Low Coupling）** ：TetrisEngine 甚至不知道 Form 的存在。
 2. **高內聚（High Cohesion）** ：引擎專心算座標，表單專心畫圖。
@@ -855,9 +823,9 @@ public class OperationAdd : Operation {
 public class OperationMul : Operation {
     public override double GetResult() => NumberA * NumberB;
 }
+```
 
 **架構師批註** ：遵循 OCP 後，新功能的增加變成了純粹的「加法」操作。我們實現了 **風險隔離 (Risk Isolation)** ，避免了因為改動核心程式碼而導致原功能出錯的可能，徹底降低了系統的維護成本。
-```
 
 #### 5. 設計警示：拒絕不成熟的抽象
 
@@ -935,8 +903,8 @@ public class OperationMul : Operation {
 
 ##### 5. C# 代碼演進：從緊耦合到 DIP/LSP 完美重構
 
-```csharp
 **策略重要性說明**  透過重構，我們將依賴關係轉移到抽象層。**Before DIP（緊耦合的脆弱性）**
+```csharp
 // 緊耦合設計：主機板直接依賴具體硬體
 public class MotherBoard {
     private IntelCPU _cpu = new IntelCPU(); // 直接依賴具體實現，極難擴充
@@ -947,8 +915,10 @@ public class MotherBoard {
         _memory.Store();
     }
 }
+```
 
 **After DIP & LSP（抽象導向的優化結構）**
+```csharp
 // 1. 定義標準介面（抽象契約）
 public interface ICPU { void Process(); }
 public interface IMemory { void Store(); }
@@ -973,8 +943,10 @@ public class MotherBoard {
         _memory.Store();
     }
 }
+```
 
 **用戶端調用範例（展現威力）**
+```csharp
 class Program {
     static void Main() {
         // 根據里氏代換，子類別 (AMDCPU) 可以替換父類別 (ICPU)
@@ -1067,11 +1039,10 @@ class Person
 // 抽象類別 Finery 與子類別 TShirts, BigTrouser 等被實體化
 Finery dtx = new TShirts();
 Finery kk = new BigTrouser();
-```
-
 dtx.Show(); // 輸出：大T恤
 kk.Show();  // 輸出：垮褲
 xc.Show();  // 輸出：裝扮的小菜
+```
 
 ###### *建築性荒謬：大鳥的「穿衣舞」吐槽*
 
@@ -1137,7 +1108,7 @@ class TShirts : Finery // Concrete Decorator
 
 ###### *解析「套娃」魔法*
 
-透過 dtx.Decorate(kk) -\> kk.Decorate(xc) 的鏈結：
+透過 dtx.Decorate(kk) -> kk.Decorate(xc) 的鏈結：
 
 1. 呼叫最外層的 Show()。
 2. 進入 base.Show()，這會觸發其持有的下層組件（Component）的 Show()。
@@ -1478,9 +1449,9 @@ Nightingale student1 = new Undergraduate();
 student1.BuyRice();
 Nightingale student2 = new Undergraduate();
 student2.Sweep();
+```
 
 **問題：**  如果胡鞏畢業了，改由「社區義工」（Volunteer）接手，用戶端所有出現 Undergraduate 的地方都要逐一更改，代碼充斥著「壞味道」。
-```
 
 ##### 第二版：簡單南丁格爾工廠（SimpleFactory）
 
@@ -1495,9 +1466,9 @@ class SimpleFactory
         return null;
     }
 }
+```
 
 **缺點：**  用戶端依然有重複調用工廠的冗餘，且增加新類型（如「青年志工」）仍需動到 switch 分支，違背 OCP。
-```
 
 ##### 第三版：南丁格爾工廠方法（完美實作版）
 
@@ -1531,9 +1502,9 @@ static void Main(string[] args)
     student.Sweep();
     student.Wash();
 }
+```
 
 **美感分析：**  用戶端只需修改一處 new UndergraduateFactory()，後續所有的服務行為皆能自動切換，展現了高度的解耦與靈活性。
-```
 
 #### 5. 簡單工廠 vs. 工廠方法：多維度深度對照
 
@@ -1606,9 +1577,8 @@ static void Main(string[] args)
 ```csharp
 Resume a = new Resume("小菜");
 a.SetPersonalInfo("男", "24");
-```
-
 Resume b = a; // 致命錯誤：這僅是「參考複製」
+```
 
 **記憶體機制分析（Evaluate）** ： 在 .NET 框架中，對於參考類型（Reference Type），b = a 僅是執行了 **參考複製 (Reference Copy)** 。這意味著 b 和 a 只是指向記憶體中同一個堆積（Heap）位址的兩個名稱。這並非「物件影印」，而是「別名」。只要修改 b 的內容，a 也會隨之變動，這在多執行緒或複雜邏輯中是致命的。
 
@@ -1693,9 +1663,9 @@ class Resume : ICloneable
         return obj;
     }
 }
+```
 
 **💡 黃金 Tip：應對克隆地獄 (Cloning Hell)**  當物件結構層次極深，或存在 **循環參考 (Circular Reference)**  時，手動撰寫 Clone 方法會變得極其脆弱且難以維護。在業界標準實踐中，對於極端複雜的物件圖，通常建議使用  **二進位序列化 (Binary Serialization)**  或  **JSON 序列化**  作為替代方案，透過將物件完整轉換為資料流再還原，自動達成深度複製。
-```
 
 #### 6. 本章總結與幽默尾聲
 
@@ -2065,9 +2035,9 @@ public class Person
         // 大鳥註釋：別看這麼深，你不是硬體維修工！萬一緩存改成集成在 CPU 裡，這行就報廢了。
     }
 }
+```
 
 **架構師分析** ：此設計全面崩潰了  **開閉原則（OCP）** 。一旦 Cache 的建構式改變或 Memory 結構調整，Person 類別必須重新編譯。這種連鎖反應是系統崩潰的開端。
-```
 
 ##### After LoD：鬆耦合重構（優雅封裝）
 
@@ -2298,14 +2268,14 @@ class Facade {
 
     public void MethodA() {
         // 展示複雜邏輯的組裝能力
-        Console.WriteLine("\n執行方法組 A (協調子系統 1, 2, 4\) ----");
+        Console.WriteLine("\n執行方法組 A (協調子系統 1, 2, 4) ----");
         one.MethodOne();
         two.MethodTwo();
         four.MethodFour();
     }
 
     public void MethodB() {
-        Console.WriteLine("\n執行方法組 B (協調子系統 2, 3\) ----");
+        Console.WriteLine("\n執行方法組 B (協調子系統 2, 3) ----");
         two.MethodTwo();
         three.MethodThree();
     }
@@ -2336,13 +2306,11 @@ class Facade {
 
 ##### 深夜的嘴砲與慘劇
 
-```csharp
 **時間：4月9日 22:00** 開發者的深夜總是伴隨著技術辯論與生理性飢餓。
 
 **小菜：**「大鳥，講了半天，肚子餓得厲害，走，去吃夜宵去。」 **大鳥：**「你請客？！」 **小菜：**（臉皮極厚地一笑）「啊，說得也是。這樣吧，我請客，你埋單，嘻嘻！我身上沒帶錢。」 **大鳥：**「你這個『菜窮酸』，行了行了，看在教你這麼多的份上，我來埋單吧。」
 
 **時間：22:30** 社區門口路邊攤。大鳥點了一份炒飯，小菜點了一份「香噴噴」的炒麵。大鳥嚐了一口小菜的麵，驚為天人，隨即加點一盤。 然而，五分鐘後送上的第二盤炒麵發生了悲劇——**老闆忘記放鹽了**。
-```
 
 ##### 深度架構分析：依賴倒轉原則 (DIP) 的生活實踐
 
@@ -2368,7 +2336,6 @@ class Facade {
 Pen p = new Pen(Color.Yellow);
 
 Graphics gThin = pictureBox1.CreateGraphics();
-```
 
 gThin.DrawEllipse(p, 50, 20, 30, 30);   // 畫頭
 
@@ -2382,13 +2349,9 @@ gThin.DrawLine(p, 60, 100, 45, 150);   // 畫左腳
 
 gThin.DrawLine(p, 70, 100, 85, 150);   // 畫右腳
 
-###
-
-```csharp
 // 小菜：接下來畫胖子，Ctrl+C 再 Ctrl+V 很快的...
 
 Graphics gFat = pictureBox2.CreateGraphics();
-```
 
 gFat.DrawEllipse(p, 50, 20, 30, 30);   // 頭
 
@@ -2400,17 +2363,12 @@ gFat.DrawLine(p, 80, 50, 100, 100);   // 右手
 
 gFat.DrawLine(p, 60, 100, 45, 150);   // 左腳
 
-```csharp
 // 此處因為疲勞與記憶力不可靠，發生了遺漏...
 ```
 
-###
-
-```csharp
 **[架構師的鷹眼：捕捉遺漏的零件]** 大鳥一臉鄙視地指著螢幕：「小菜，你的胖子怎麼只有一條腿？少畫了一行 `gFat.DrawLine` 吧！」
 
 **技術分析：** 這種「直覺式開發」將繪圖邏輯強耦合在 `Form1.cs` 中，導致程式碼無法複用。更核心的問題是：**建造過程缺乏合約約束**。當零件（頭、身、手、腳）的正確性全憑程式設計師的記憶時，產出「殘障小人」或「沒放鹽的炒麵」只是機率問題。
-```
 
 #### 3. 第二階段：分離職責的局限（類別封裝後的「半吊子」重構）
 
@@ -2424,11 +2382,7 @@ class PersonThinBuilder {
     private Pen p;
 
     public PersonThinBuilder(Graphics g, Pen p) { this.g = g; this.p = p; }
-```
 
-###
-
-```csharp
     // 將邏輯移到這，看似乾淨了？
 
     public void Build() {
@@ -2439,8 +2393,6 @@ class PersonThinBuilder {
 
 }
 ```
-
-###
 
 **評估：脆弱的封裝** 大鳥一針見血地評論：「分離只是手段，**分離且標準化**才是目的。如果你需要一個『高個子』小人，你依然得寫個 `Build()`，而如果這個方法內沒有強迫性合約，你依然會因為粗心而少畫一隻胳膊。這依然是『半吊子』重構。」
 
@@ -2462,11 +2414,7 @@ abstract class PersonBuilder {
     protected Pen p;
 
     public PersonBuilder(Graphics g, Pen p) { this.g = g; this.p = p; }
-```
 
-###
-
-```csharp
     public abstract void BuildHead();
 
     public abstract void BuildBody();
@@ -2482,19 +2430,13 @@ abstract class PersonBuilder {
 }
 ```
 
-###
-
 #### **2. 具體建造者：實作變化的細節**
 
 ```csharp
 class PersonThinBuilder : PersonBuilder {
 
     public PersonThinBuilder(Graphics g, Pen p) : base(g, p) { }
-```
 
-###
-
-```csharp
     public override void BuildHead() { g.DrawEllipse(p, 50, 20, 30, 30); }
 
     public override void BuildBody() { g.DrawRectangle(p, 60, 50, 10, 50); }
@@ -2512,8 +2454,6 @@ class PersonThinBuilder : PersonBuilder {
 }
 ```
 
-###
-
 #### **3. 關鍵角色：指揮者 (Director)**
 
 ```csharp
@@ -2524,11 +2464,7 @@ class PersonDirector {
     private PersonBuilder pb;
 
     public PersonDirector(PersonBuilder pb) { this.pb = pb; }
-```
 
-###
-
-```csharp
     public void CreatePerson() {
 
         // 穩定且不可撼動的建造順序：杜絕「漏放鹽」的系統風險
@@ -2549,8 +2485,6 @@ class PersonDirector {
 
 }
 ```
-
-###
 
 **Explain Impact：** `PersonDirector` 扮演了隔離用戶端與具體細節的關鍵角色。它確保了構建順序的穩定性。無論廚師（具體建造者）心情如何，只要走進這條生產線，就必須按順序交出所有零件。
 
@@ -2581,11 +2515,7 @@ class Product {
     public void Show() { Console.WriteLine("\n產品建立完成 ----"); }
 
 }
-```
 
-###
-
-```csharp
 // 抽象建造者
 
 abstract class Builder {
@@ -2597,11 +2527,7 @@ abstract class Builder {
     public abstract Product GetResult(); // 傳回裝配好的產品
 
 }
-```
 
-###
-
-```csharp
 // 指揮者
 
 class Director {
@@ -2619,8 +2545,6 @@ class Director {
 }
 ```
 
-###
-
 #### 6. 總結與延伸：敏捷開發原則與「金牌警告」
 
 ##### 建造者模式的戰略價值
@@ -2637,13 +2561,9 @@ class Director {
 
 報告結束前，讓我們回到深夜的客廳：
 
-```csharp
 **小菜：**（得意地）「如果老闆懂建造者模式，他就明白鹽是一定要放的，不然，編譯就通不過。」 **大鳥：**「哈！錢也賺不到了。看來，各行各業都應該要懂模式呀。」
 
 **資深架構師寄語：** 好的架構不是為了限制開發者的自由，而是為了保護產品免於人性的疏忽。當你能從一盤沒放鹽的炒麵中看到依賴倒轉與流程標準化，你才真正開始理解軟體工程的靈魂。
-```
-
-###
 
 ---
 
@@ -2657,13 +2577,11 @@ class Director {
 
 ##### 經典場景重現：4月15日的技術性崩潰
 
-```csharp
 **場景設定：** 4月15日 14:00，辦公室正處於午後的「維護期」。 **對白與利益交換：** 此時，兩位「高頻摸魚專家」正在執行他們的風險規避策略。看股票的 **魏雙聯** 與盯著 NBA 直播的 **易超群** 熟練地向櫃台「防火牆」童子婕遞上一杯冰珍奶。 「子婕，這是剛叫的飲料。老闆胡漢三剛出門，妳幫我們盯著點。要是看到他那輛黑色公務車進大門，第一時間撥電話進來，這杯特調就算我們的謝禮！」
 
 **衝突爆發：** 然而，這套「眼線機制」存在單點故障風險（Single Point of Failure）。 大 BOSS **胡漢三** 提前突擊檢查，且在踏入公司的一瞬間，直接將童子婕攔在櫃台交辦大量文件列印任務，並要求她隨行記錄會議摘要。童子婕因「執行緒被占用」，導致通報邏輯完全無法觸發。
 
 **慘劇後果評估：** 當胡漢三步入辦公區時，魏雙聯正對著螢幕狂吼：「漲停了！雙聯發財了！」
-```
 
 * **魏雙聯：** 因在辦公室從事非相關業務且嚴重擾亂秩序，當場被沒收季度獎金。
 
@@ -2697,15 +2615,13 @@ class Secretary {
 }
 ```
 
-###
-
 * **批判性分析：** 此設計不僅產生了「循環依賴」，更導致系統窒礙難行。若欲加入 `NBAObserver`，必須動手修改 `Secretary` 類別的原始碼。這不僅是技術債，更是對 **開放-封閉原則 (OCP)** 的公然挑戰。
 
 ##### 2.2 第二階段：提煉抽象觀察者的進步
 
 為了緩解耦合，我們引入 `abstract class Observer` 作為緩衝。
 
-* **結構化類別圖：** `[Secretary]` 1 —\> \* `[Observer <<Abstract>>]`
+* **結構化類別圖：** `[Secretary]` 1 —> * `[Observer <<Abstract>>]`
 
 * **進度分析：** 現在 `Secretary` 只需維護一個 `List<Observer>`。無論新增多少種興趣的觀察者，`Secretary` 的通報邏輯都無需更動。
 
@@ -2727,15 +2643,9 @@ interface Subject {
     string SubjectState { get; set; }
 
 }
-```
 
-###
-
-```csharp
 class Boss : Subject { /* 實現介面，擁有自己的 Notify 邏輯 */ }
 ```
-
-###
 
 * **價值總結：** 透過多型，觀察者現在僅與 `Subject` 介面互動。不論是秘書還是老闆回來，只要符合 `Subject` 規範，系統都能在執行期靈活切換通報源，徹底解除兩端間的死鎖關係。
 
@@ -2765,11 +2675,7 @@ class StockObserver {
     }
 
 }
-```
 
-###
-
-```csharp
 class NBAObserver {
 
     public void CloseNBADirectSeeding() {
@@ -2779,11 +2685,7 @@ class NBAObserver {
     }
 
 }
-```
 
-###
-
-```csharp
 // 用戶端：動態組裝行為
 
 Boss huhansan = new Boss();
@@ -2791,31 +2693,23 @@ Boss huhansan = new Boss();
 StockObserver wei = new StockObserver();
 
 NBAObserver yi = new NBAObserver();
-```
 
-###
-
-```csharp
 // 利用 += 運算子，將不具備共同基類的異構方法掛載
 
 huhansan.Update += wei.CloseStockMarket;
 
 huhansan.Update += yi.CloseNBADirectSeeding;
-```
-
-###
 
 huhansan.Notify(); // 一鍵觸發所有掛載的方法
+```
 
-###
-
-##### 效益分析：
+**效益分析：**
 
 委託與事件將「行為（Method）」與「物件（Object）」的依賴關係進一步剝離。這使得系統能夠在不改動觀察者類別結構的前提下，實現行為的動態注入。這是 C# 在實現觀察者模式時，最具生產力。
 
 #### 4. 觀察者模式 (Observer Pattern) 標準定義與 GoF 架構
 
-##### 觀察者模式定義物件間的一對多依賴關係，當一個物件狀態改變時，所有依賴者都會自動收到通知並更新。
+**觀察者模式定義物件間的一對多依賴關係，當一個物件狀態改變時，所有依賴者都會自動收到通知並更新。**
 
 ##### 角色拆解表
 
@@ -2834,19 +2728,11 @@ huhansan.Notify(); // 一鍵觸發所有掛載的方法
 public abstract class Subject {
 
     private readonly List<Observer> _observers = new List<Observer>();
-```
 
-###
-
-```csharp
     public void Attach(Observer observer) => _observers.Add(observer);
 
     public void Detach(Observer observer) => _observers.Remove(observer);
-```
 
-###
-
-```csharp
     public void Notify() {
 
         // 確保通知過程的強健性
@@ -2860,47 +2746,27 @@ public abstract class Subject {
     }
 
 }
-```
 
-###
-
-```csharp
 public abstract class Observer {
 
     public abstract void Update();
 
 }
-```
 
-###
-
-```csharp
 public class ConcreteSubject : Subject {
 
     public string SubjectState { get; set; }
 
 }
-```
 
-###
-
-```csharp
 public class ConcreteObserver : Observer {
 
     private string _observerState;
 
     private readonly ConcreteSubject _subject;
-```
 
-###
-
-```csharp
     public ConcreteObserver(ConcreteSubject subject) => _subject = subject;
-```
 
-###
-
-```csharp
     public override void Update() {
 
         _observerState = _subject.SubjectState;
@@ -2912,8 +2778,6 @@ public class ConcreteObserver : Observer {
 }
 ```
 
-###
-
 #### 5. 總結與大鳥的技術小提示 (Tip)
 
 觀察者模式的核心使命在於：當一個抽象模型包含兩方面，且其中一方面的狀態演進依賴於另一方面的變動時，我們必須將這兩者分離封裝，以確保它們可以獨立地演進與複用。
@@ -2923,8 +2787,6 @@ public class ConcreteObserver : Observer {
 寫出能跑的代碼僅是初級技能，而能在混亂的需求中，透過觀察者模式與委託機制勾勒出清晰、解耦的通訊藍圖，才是軟體開發作為一門藝術的真諦。
 
 **報告人：** 高階軟體架構師 **日期：** 202X年4月15日
-
-###
 
 ---
 
@@ -2975,14 +2837,11 @@ public class SqlserverUser {
 
 // Client 端調用：惡夢的根源
 User user = new User();
-```
-
 SqlserverUser su = new SqlserverUser(); // 強耦合！
-```csharp
 su.Insert(user);
+```
 
 **分析觀點 (So What?)：**  當你在 Client 端使用 new SqlserverUser() 時，你已經將整個業務邏輯出賣給了特定的資料庫廠商。這違反了 SOLID 中的 **開放-封閉原則 (OCP)** ，因為每當資料庫變動，你都必須拆開 Client 端的代碼進行修改。
-```
 
 #### 3. 第二階段：工廠方法模式（Factory Method）的過渡重構
 
@@ -2991,13 +2850,13 @@ su.Insert(user);
 ##### 技術重構：
 
 透過 IUser 介面抽象化資料存取，並建立具體工廠來負責實例化。
-IFactory factory = new SqlServerFactory(); // 僅需在此處決定資料庫類型
 ```csharp
+IFactory factory = new SqlServerFactory(); // 僅需在此處決定資料庫類型
 IUser iu = factory.CreateUser();
 iu.Insert(user);
+```
 
 **分析觀點 (So What?)：**  工廠方法模式在「單一產品（User 表）」下表現優異。然而，當系統擴張至 100 張表時，這種設計會引發「類別爆炸」。你必須為每一張表建立一個介面、兩個資料庫實作類別、以及對應的工廠介面與實作，這對架構師來說是無法接受的冗餘。
-```
 
 #### 4. 第三階段：抽象工廠模式（Abstract Factory）的降臨
 
@@ -3039,9 +2898,9 @@ public class DataAccess {
         }
     }
 }
+```
 
 **分析觀點 (So What?)：**  雖然 switch-case 被視為壞味道，但它將「決定權」集中在一個點。比起抽象工廠在 Client 端多處出現 new，這種寫法極大地提升了 Client 端的清潔度。但缺點顯而易見：增加第三種資料庫（如 Oracle）時，仍需動手修改 DataAccess。
-```
 
 #### 6. 第五階段：反射技術 (Reflection) + 簡單工廠的終極重構
 
@@ -3065,9 +2924,9 @@ public class DataAccess {
         return (IUser)Assembly.Load(AssemblyName).CreateInstance(className);
     }
 }
+```
 
 **分析觀點 (So What?)：**  這是一個技術上的 **悖論** ：我們使用了一個更「簡單」的模式（簡單工廠），卻解決了「複雜」模式（抽象工廠）無法跨越的 OCP 障礙。關鍵在於反射賦予了系統動態擴展的能力。!TIP  **金句：**  「反射反射，程式設計師的快樂」。它讓程式從「死」的邏輯變成「活」的感知，是現代企業級開發（如 Spring, .NET DI Container）的核心靈魂。
-```
 
 #### 7. 尾聲：無癡迷，不成功
 
@@ -3091,13 +2950,13 @@ public class DataAccess {
 
 大鳥將小菜的吐槽精煉為程式邏輯的基礎。小菜的一天狀態起伏如下：
 
-* **上午（\< 12:00）：**  精神百倍，代碼如泉湧，效率巔峰。
+* **上午（< 12:00）：**  精神百倍，代碼如泉湧，效率巔峰。
 * **中午（12:00 - 13:00）：**  飢餓與睏倦交織，進入「午休模式」。
 * **下午（13:00 - 17:00）：**  狀態緩步回升，維持穩定產出。
-* **晚間（\> 17:00）：**
+* **晚間（> 17:00）：**
 * 若任務完成：心情愉悅，狀態轉為「居家休息（Rest）」。
 * 若被迫加班：疲憊至極（Evening），效率斷崖式下跌。
-* 深夜（\> 21:00）：強制進入「睡眠狀態（Sleeping）」。大鳥對此總結了 **四句架構金句** ：
+* 深夜（> 21:00）：強制進入「睡眠狀態（Sleeping）」。大鳥對此總結了 **四句架構金句** ：
 1. **「狀態決定行為」** ：物件在不同時刻的表現是由其內在屬性決定的。
 2. **「時間驅動狀態」** ：外部環境（如時間）是不斷變化的觸發器。
 3. **「行為反饋效率」** ：最終執行的結果（行為）是狀態的直接體現。
@@ -3115,17 +2974,17 @@ public class DataAccess {
 ```csharp
 static void WriteProgram()
 {
-    if (Hour < 12\)
+    if (Hour < 12)
         Console.WriteLine("當前時間：{0}點 上午工作，精神百倍", Hour);
-    else if (Hour < 13\)
+    else if (Hour < 13)
         Console.WriteLine("當前時間：{0}點 餓了午飯，犯睏午睡", Hour);
-    else if (Hour < 17\)
+    else if (Hour < 17)
         Console.WriteLine("當前時間：{0}點 下午狀態還不錯，繼續努力", Hour);
     else
     {
         if (WorkFinished)
             Console.WriteLine("當前時間：{0}點 下班回家了", Hour);
-        else if (Hour < 21\)
+        else if (Hour < 21)
             Console.WriteLine("當前時間：{0}點 加班哦，疲累之極", Hour);
         else
             Console.WriteLine("當前時間：{0}點 不行了，睡著了", Hour);
@@ -3213,7 +3072,7 @@ public class Work {
 // 1. 上午狀態
 public class ForenoonState : State {
     public override void WriteProgram(Work w) {
-        if (w.Hour < 12\)
+        if (w.Hour < 12)
             Console.WriteLine("當前時間：{0}點 上午工作，精神百倍", w.Hour);
         else {
             // 大鳥提醒：精神百倍不是永久插件，12點到了，強制進入「餓了睏了」模式
@@ -3226,7 +3085,7 @@ public class ForenoonState : State {
 // 2. 中午狀態
 public class NoonState : State {
     public override void WriteProgram(Work w) {
-        if (w.Hour < 13\)
+        if (w.Hour < 13)
             Console.WriteLine("當前時間：{0}點 餓了午飯，犯睏午睡", w.Hour);
         else {
             // 小菜感嘆：肚皮飽了，眼皮鬆了，但代碼還得寫...
@@ -3239,7 +3098,7 @@ public class NoonState : State {
 // 3. 下午狀態
 public class AfternoonState : State {
     public override void WriteProgram(Work w) {
-        if (w.Hour < 17\)
+        if (w.Hour < 17)
             Console.WriteLine("當前時間：{0}點 下午狀態還不錯，繼續努力", w.Hour);
         else {
             w.SetState(new EveningState());
@@ -3256,7 +3115,7 @@ public class EveningState : State {
             w.SetState(new RestState());
             w.WriteProgram();
         } else {
-            if (w.Hour < 21\)
+            if (w.Hour < 21)
                 Console.WriteLine("當前時間：{0}點 加班哦，疲累之極", w.Hour);
             else {
                 // 大鳥預言：21點已過，系統資源耗盡，準備進入「離線掛機」狀態
@@ -3303,7 +3162,7 @@ public class RestState : State {
 1. **在舊架構下** ：你必須在那個深不見底的 if-else 中間切一刀，極可能改壞原本的 21 點邏輯。
 2. **在狀態模式下** ：
 3. 新增 ForceRestState。
-4. 將 EveningState 中的條件從 \< 21 改為 \< 20，並將跳轉目標指向 ForceRestState。
+4. 將 EveningState 中的條件從 < 21 改為 < 20，並將跳轉目標指向 ForceRestState。
 5. **架構 Verdict** ：上午、中午、下午的狀態類別「完全不需要」重新測試。這就是「對擴展開放、對修改封閉」的優雅境界，也是架構師最大的心理救贖。
 
 #### 6. 尾聲：夢醒時分——技術救不了的加班無奈
@@ -3384,9 +3243,9 @@ public class Center : Player
         Console.WriteLine($"中鋒 {name} 聽不懂指令，原地不動...");
     }
 }
+```
 
 **大鳥的技術點評：**  「小菜，你看你的 Center 類別！這就是典型的『強人所難』。你讓姚明繼承了 Player 並承諾實現 Attack 方法，但姚明物件本質上只理解中文。你強行把英文介面套在他身上，這類別就變成了名存實亡的『空項目』。記住，當你面對一個無法修改原始碼的第三方物件時，這種強行繼承的作法是行不通的！」
-```
 
 #### 3. 第二階段：外籍中鋒與翻譯轉接器的完美實作（Good Design）
 
@@ -3573,11 +3432,7 @@ public class GameRole
     public int Attack { get; set; }   // 攻擊力
 
     public int Defense { get; set; }  // 防禦力
-```
 
-###
-
-```csharp
     public void StateDisplay()
 
     {
@@ -3585,11 +3440,7 @@ public class GameRole
         Console.WriteLine($"當前狀態 - 體力：{Vitality}, 攻擊：{Attack}, 防禦：{Defense}");
 
     }
-```
 
-###
-
-```csharp
     public void GetInitState()
 
     {
@@ -3601,11 +3452,7 @@ public class GameRole
         this.Defense = 100;
 
     }
-```
 
-###
-
-```csharp
     public void Fight()
 
     {
@@ -3623,8 +3470,6 @@ public class GameRole
 }
 ```
 
-###
-
 ##### 用戶端呼叫弊端評析
 
 ```csharp
@@ -3633,11 +3478,7 @@ public class GameRole
 GameRole lixiaoyao = new GameRole();
 
 lixiaoyao.GetInitState();
-```
 
-###
-
-```csharp
 // 儲存進度：用戶端被迫了解 GameRole 的內部屬性
 
 GameRole backup = new GameRole();
@@ -3647,19 +3488,11 @@ backup.Vitality = lixiaoyao.Vitality;
 backup.Attack = lixiaoyao.Attack;
 
 backup.Defense = lixiaoyao.Defense;
-```
 
-###
-
-```csharp
 lixiaoyao.Fight();
 
 lixiaoyao.StateDisplay();
-```
 
-###
-
-```csharp
 // 恢復進度：再次逐一賦值
 
 lixiaoyao.Vitality = backup.Vitality;
@@ -3668,8 +3501,6 @@ lixiaoyao.Attack = backup.Attack;
 
 lixiaoyao.Defense = backup.Defense;
 ```
-
-###
 
 #### **"So What?" 深度分析**
 
@@ -3689,7 +3520,7 @@ lixiaoyao.Defense = backup.Defense;
 
 ##### 標準定義
 
-##### 「在不破壞封裝性的前提下，捕獲一個物件的內部狀態，並在該物件之外保存這個狀態。這樣以後就可將該物件恢復到原先保存的狀態。[DP]」
+**「在不破壞封裝性的前提下，捕獲一個物件的內部狀態，並在該物件之外保存這個狀態。這樣以後就可將該物件恢復到原先保存的狀態。[DP]」**
 
 ##### UML 角色拆解與「寬窄介面」概念
 
@@ -3721,11 +3552,7 @@ public class Memento
     public Memento(string state) => State = state;
 
 }
-```
 
-###
-
-```csharp
 public class Originator
 
 {
@@ -3737,11 +3564,7 @@ public class Originator
     public void SetMemento(Memento memento) => State = memento.State;
 
 }
-```
 
-###
-
-```csharp
 public class Caretaker
 
 {
@@ -3750,8 +3573,6 @@ public class Caretaker
 
 }
 ```
-
-###
 
 #### 4. 第二階段：仙劍奇俠傳存檔系統的完美實作（解耦重構）
 
@@ -3775,11 +3596,7 @@ public class RoleStateMemento
     public int Atk { get; }
 
     public int Def { get; }
-```
 
-###
-
-```csharp
     public RoleStateMemento(int vit, int atk, int def)
 
     {
@@ -3789,11 +3606,7 @@ public class RoleStateMemento
     }
 
 }
-```
 
-###
-
-```csharp
 /// <summary>
 
 /// 發起人：負責業務邏輯與快照生成
@@ -3809,11 +3622,7 @@ public class GameRole
     public int Attack { get; set; }
 
     public int Defense { get; set; }
-```
 
-###
-
-```csharp
     /// <summary>
 
     /// 捕獲當前狀態並封裝進備忘錄
@@ -3821,11 +3630,7 @@ public class GameRole
     /// </summary>
 
     public RoleStateMemento SaveState() => new RoleStateMemento(Vitality, Attack, Defense);
-```
 
-###
-
-```csharp
     /// <summary>
 
     /// 從備忘錄恢復內部狀態
@@ -3843,19 +3648,11 @@ public class GameRole
         this.Defense = memento.Def;
 
     }
-```
 
-###
-
-```csharp
     public void StateDisplay() => Console.WriteLine($"體力：{Vitality}, 攻擊：{Attack}, 防禦：{Defense}");
 
 }
-```
 
-###
-
-```csharp
 /// <summary>
 
 /// 管理者：單純負責備忘錄的存取，不涉及具體屬性細節
@@ -3871,8 +3668,6 @@ public class RoleStateCaretaker
 }
 ```
 
-###
-
 ##### 用戶端極簡呼叫展示
 
 ```csharp
@@ -3881,35 +3676,21 @@ public class RoleStateCaretaker
 GameRole lixiaoyao = new GameRole();
 
 lixiaoyao.GetInitState();
-```
 
-###
-
-```csharp
 // 存檔動作：管理者介入
 
 RoleStateCaretaker stateAdmin = new RoleStateCaretaker();
-```
 
 stateAdmin.Memento = lixiaoyao.SaveState(); // 成功解耦：用戶端無需處理 Vit/Atk/Def
 
-###
-
-```csharp
 // 挑戰拜月教主失敗...
 
 lixiaoyao.Fight();
-```
 
-###
-
-```csharp
 // 讀檔恢復
 
 lixiaoyao.RecoveryState(stateAdmin.Memento);
 ```
-
-###
 
 #### **"So What?" 效益評估**
 
@@ -3953,8 +3734,6 @@ lixiaoyao.RecoveryState(stateAdmin.Memento);
 
 **最後聲明：** 本報告係基於《大話設計模式》第 18 章內容進行之技術深度解構，旨在提供專業、嚴謹的軟體架構實務指導。
 
-###
-
 ---
 
 ## 19｜組合模式：公司層級架構的極致重構 {#section-19}
@@ -3969,13 +3748,11 @@ lixiaoyao.RecoveryState(stateAdmin.Memento);
 
 燈火通明的房間內，小菜對著顯示器上的 C# 代碼愁眉苦臉。
 
-```csharp
 **小菜（雙手抓頭，焦慮地）：** 「大鳥，我這專案快寫不下去了！原本只是個單一公司的 OA 系統，現在公司要在全國擴張，北京總部下面要管上海分公司，分公司下面還有南京、杭州辦事處。我現在的代碼裡全是 `if (type == "Branch")` 和 `if (type == "Department")`，每加一層，我的代碼就跟炸彈一樣脆弱，這失業危機感太強了！」
 
 **大鳥（一邊優雅地翻閱技術手冊，一邊調侃）：** 「嘿，小菜，別說得那麼慘。技術債就像是廚房裡的油煙，積多了自然難受。不過，要我教你解決方案可以，但這是有代價的——今晚的晚餐，你得負責弄點像樣的東西，成交嗎？」
 
 **小菜（立馬振作）：** 「沒問題！只要能讓我這代碼擺脫這堆壞味道，滿漢全席我都去學！」
-```
 
 ##### OA 系統需求演進與痛點剖析
 
@@ -4023,8 +3800,6 @@ lixiaoyao.RecoveryState(stateAdmin.Memento);
 
         └── 辦事處財務部 (Leaf)
 
-###
-
 ##### 大鳥的樹木譬喻
 
 * **Root（根/北京總部）**：樹的起點，是整棵樹的代表。
@@ -4035,7 +3810,7 @@ lixiaoyao.RecoveryState(stateAdmin.Memento);
 
 ##### 模式定義與核心價值
 
-##### 組合模式（Composite Pattern）：將物件組合成樹狀結構以表示「部分-整體」的層次結構。組合模式使得用戶對單一物件和組合物件的使用具有一致性。
+**組合模式（Composite Pattern）：將物件組合成樹狀結構以表示「部分-整體」的層次結構。組合模式使得用戶對單一物件和組合物件的使用具有一致性。**
 
 **核心價值評估**：組合模式的戰略意義在於「解耦客戶端與複雜的內部構造」。用戶端（Client）根本不需要知道他正在調用的是一個單一的葉子節點，還是一個包含上萬個物件的組合分支。這種一致性讓客戶端的邏輯極其精簡，系統的擴展性也因此得到了質的飛躍。
 
@@ -4084,11 +3859,7 @@ abstract class Component
     protected string name;
 
     public Component(string name) { this.name = name; }
-```
 
-###
-
-```csharp
     // 透明方式：將管理子節點的方法定義在基類
 
     public abstract void Add(Component c);
@@ -4098,11 +3869,7 @@ abstract class Component
     public abstract void Display(int depth);
 
 }
-```
 
-###
-
-```csharp
 // 葉子節點：樹的終點
 
 class Leaf : Component
@@ -4110,21 +3877,13 @@ class Leaf : Component
 {
 
     public Leaf(string name) : base(name) { }
-```
 
-###
-
-```csharp
     // 小菜：這就是透明模式的代價，葉子也要有 Add，雖然沒用。
 
     public override void Add(Component c) { Console.WriteLine("無法向葉子節點添加！"); }
 
     public override void Remove(Component c) { }
-```
 
-###
-
-```csharp
     public override void Display(int depth)
 
     {
@@ -4136,11 +3895,7 @@ class Leaf : Component
     }
 
 }
-```
 
-###
-
-```csharp
 // 組合節點：容器角色
 
 class Composite : Component
@@ -4150,19 +3905,11 @@ class Composite : Component
     private List<Component> children = new List<Component>();
 
     public Composite(string name) : base(name) { }
-```
 
-###
-
-```csharp
     public override void Add(Component c) { children.Add(c); }
 
     public override void Remove(Component c) { children.Remove(c); }
-```
 
-###
-
-```csharp
     public override void Display(int depth)
 
     {
@@ -4183,8 +3930,6 @@ class Composite : Component
 
 }
 ```
-
-###
 
 #### 5. 實戰重構：分公司管理系統的完美演繹
 
@@ -4210,11 +3955,7 @@ abstract class Company
     public abstract void LineOfDuty(); // 核心業務邏輯：履行職責
 
 }
-```
 
-###
-
-```csharp
 // 具體公司類別（Composite）
 
 class ConcreteCompany : Company
@@ -4224,19 +3965,11 @@ class ConcreteCompany : Company
     private List<Company> children = new List<Company>();
 
     public ConcreteCompany(string name) : base(name) { }
-```
 
-###
-
-```csharp
     public override void Add(Company c) { children.Add(c); }
 
     public override void Remove(Company c) { children.Remove(c); }
-```
 
-###
-
-```csharp
     public override void Display(int depth)
 
     {
@@ -4248,11 +3981,7 @@ class ConcreteCompany : Company
             component.Display(depth + 2);
 
     }
-```
 
-###
-
-```csharp
     // 大鳥：這叫「遞迴委派 (Recursive Delegation)」。
 
     // 總公司不親自處理具體事務，而是下達命令，讓下屬機構層層履行職責。
@@ -4268,11 +3997,7 @@ class ConcreteCompany : Company
     }
 
 }
-```
 
-###
-
-```csharp
 // 人事部門（Leaf）
 
 class HRDepartment : Company
@@ -4292,11 +4017,7 @@ class HRDepartment : Company
     public override void LineOfDuty() { Console.WriteLine($"{name}：負責員工招聘與培訓管理"); }
 
 }
-```
 
-###
-
-```csharp
 // 財務部門（Leaf）
 
 class FinanceDepartment : Company
@@ -4316,8 +4037,6 @@ class FinanceDepartment : Company
 }
 ```
 
-###
-
 ##### Client 端調用模擬：構建組織樹
 
 ```csharp
@@ -4330,11 +4049,7 @@ static void Main(string[] args)
     root.Add(new HRDepartment("總部人事部"));
 
     root.Add(new FinanceDepartment("總部財務部"));
-```
 
-###
-
-```csharp
     ConcreteCompany comp = new ConcreteCompany("上海分公司");
 
     comp.Add(new HRDepartment("上海分公司人事部"));
@@ -4342,11 +4057,7 @@ static void Main(string[] args)
     comp.Add(new FinanceDepartment("上海分公司財務部"));
 
     root.Add(comp);
-```
 
-###
-
-```csharp
     ConcreteCompany office1 = new ConcreteCompany("南京辦事處");
 
     office1.Add(new HRDepartment("南京辦事處人事部"));
@@ -4354,11 +4065,7 @@ static void Main(string[] args)
     office1.Add(new FinanceDepartment("南京辦事處財務部"));
 
     comp.Add(office1);
-```
 
-###
-
-```csharp
     ConcreteCompany office2 = new ConcreteCompany("杭州辦事處");
 
     office2.Add(new HRDepartment("杭州辦事處人事部"));
@@ -4366,27 +4073,17 @@ static void Main(string[] args)
     office2.Add(new FinanceDepartment("杭州辦事處財務部"));
 
     comp.Add(office2);
-```
 
-###
-
-```csharp
     Console.WriteLine("\n--- 公司組織結構圖 ---");
 
     root.Display(1);
-```
 
-###
-
-```csharp
     Console.WriteLine("\n--- 各部門職責履行清單 ---");
 
     root.LineOfDuty();
 
 }
 ```
-
-###
 
 ##### 控制台輸出模擬 (Console Output)
 
@@ -4416,8 +4113,6 @@ static void Main(string[] args)
 
 -------杭州辦事處財務部
 
-###
-
 --- 各部門職責履行清單 ---
 
 總部人事部：負責員工招聘與培訓管理
@@ -4436,8 +4131,6 @@ static void Main(string[] args)
 
 杭州辦事處財務部：負責公司日常收支核算與管理
 
-###
-
 #### 6. 價值總結：優勢、適用場合與做飯大結局
 
 ##### 核心優勢與戰略洞察
@@ -4454,7 +4147,6 @@ static void Main(string[] args)
 
 代碼大功告成，小菜露出了狡黠的笑容。
 
-```csharp
 **大鳥（拍著肚子）：** 「代碼寫得不錯，架構很優雅。走吧，去廚房履行你的職責（LineOfDuty），我餓得能吃下一整棵組織樹！」
 
 **小菜（淡定地拿出三箱泡麵）：** 「大鳥，根據組合模式，今晚的晚餐是一個 `Composite` 物件。在這個組合裡，包含了『紅燒牛肉麵』、『老壇酸菜麵』和『鮮蝦魚板麵』這三個 `Leaf`。它們共同繼承自『填飽肚子』這個抽象類別。所以，為了維持行為的一致性，今晚、明晚、後晚，我們都一致地吃泡麵吧！」
@@ -4464,9 +4156,6 @@ static void Main(string[] args)
 **小菜（內心獨白）：** 「嘿嘿，誰叫我是學徒呢，這就叫『一致性』的代價啊。」
 
 **最終總結**：組合模式在複雜系統設計中體現了一種「大智若愚」的美學。它透過將多樣性封裝在一致性的外殼下，讓最繁雜的層次結構在調用者眼中，不過是一片安靜的葉子。
-```
-
-###
 
 ---
 
@@ -4484,27 +4173,21 @@ static void Main(string[] args)
 
 就在這時，後車門傳來一陣騷動。一名小偷趁亂想跳車逃走，卻被敏捷的小菜和大鳥合力按倒在座位上。售票員大姊面不改色，從腰包掏出票夾遞到小偷面前，吐出了那句震撼全車的經典台詞：「想走？可以。先買票再說！」
 
-```csharp
 **「所以呢？」分析層**： 這場公車大戲背後隱藏著深刻的架構哲理。售票員大姊不需要知道公車（聚集物件）內部的機械構造，她只需要按順序記住誰買過票、誰沒買過。這份「記憶力」就是**迭代器狀態**。將「售票行為（遍歷邏輯）」從「公車載客（資料存取）」中分離出來，正是為了解耦。如果讓公車司機邊開車邊售票，那公車不僅跑不快，還隨時會出車禍。
 
 **連線敘事**： 這種將「遍歷行為」獨立出來的設計思想，在軟體工程中被萃取為一個經典模式：**迭代器模式（Iterator Pattern）**。
-```
 
 #### 2. 迭代器模式（Iterator Pattern）的深度解構
 
-```csharp
 **架構背景與核心定義**： 在物件導向設計中，如果我們讓一個聚集物件自己負責遍歷，就會違反「單一職責原則」；若讓外部代碼直接操作內部陣列或串列，則會暴露私有結構，破壞「封裝性」。
 
 **迭代器模式（Iterator）：提供一種方法順序訪問一個聚集物件中各個元素，而又不暴露該物件的內部表示。**
-```
 
 在公車案例中，售票員將「乘客、大行李、外籍人士、內部員工、小偷」一視同仁地視為聚集中的元素。她遵循一致的介面（買票與否），而不必關心每位乘客的個人隱私。
 
-```csharp
 **思維轉換層**： 馬丁·福勒（Martin Fowler）曾在論述重構時暗示，雖然現代開發語言（如 C#）已將迭代器內建為基礎語法，但學習其原始設計思維仍具備不可取代的價值。這不只是為了理解「物件導向歷史」，更是為了在開發自定義複雜數據結構（如圖、樹狀結構或分散式快取）時，具備「封裝變化點」的高階架構洞察力。
 
 **連線敘事**： 在理解了理論基礎後，讓我們進入 GoF（Gang of Four）的經典實作架構，觀察這四大角色如何協同作戰。
-```
 
 #### 3. 第一階段：GoF 經典結構與 C# 基礎實作
 
@@ -4517,9 +4200,9 @@ static void Main(string[] args)
 | **ConcreteIterator** | 具體迭代器，實現遍歷邏輯，並持有當前索引（Cursor）。 |
 | **ConcreteAggregate** | 具體聚集物件，持有數據集合（如 `IList`），回傳自身的迭代器實例。 |
 
-```csharp
 **C# 代碼實作**：
 
+```csharp
 // 抽象迭代器
 abstract class Iterator
 {
@@ -4575,9 +4258,11 @@ class ConcreteIterator : Iterator
     public override bool IsDone() => current >= aggregate.Count;
     public override object CurrentItem() => aggregate[current];
 }
+```
 
 **Client 端模擬（公車現場）**：
 
+```csharp
 ConcreteAggregate bus = new ConcreteAggregate();
 bus[0] = "大鳥"; bus[1] = "小菜"; bus[2] = "大行李";
 bus[3] = "外國人"; bus[4] = "員工"; bus[5] = "小偷";
@@ -4588,19 +4273,19 @@ while (!conductor.IsDone())
     Console.WriteLine($"{conductor.CurrentItem()}，請買票！");
     conductor.Next();
 }
+```
 
 **「所以呢？」分析層**： 這種結構極佳地實踐了「單一職責原則」。聚集物件（Bus）僅負責存儲，而迭代器（Conductor）負責遍歷。即使公車內部的存儲結構從 `List` 改成 `Array`，只要 `Aggregate` 介面不變，外部的售票邏輯完全不需要更動。
 
 **連線敘事**： 掌握了正向遍歷後，小菜突然靈機一動：「如果公車太擠，我想從後門開始售票怎麼辦？」大鳥微微一笑，指出這正是抽象迭代器的強大之處。
-```
 
 #### 4. 第二階段：靈活性測試——反向迭代與多樣化遍歷
 
-```csharp
 **需求變動與應對策略**： 如果我們需要改變遍歷順序（例如反向售票），傳統做法可能要在 `Bus` 類別內加一大堆 `if-else`。但有了迭代器模式，我們只需定義一個新的具體迭代器。
 
 **反向實作（ConcreteIteratorDesc）**：
 
+```csharp
 class ConcreteIteratorDesc : Iterator
 {
     private ConcreteAggregate aggregate;
@@ -4617,17 +4302,17 @@ class ConcreteIteratorDesc : Iterator
     {
         object ret = null;
         current--; // 遞減邏輯
-        if (current >= 0\) ret = aggregate[current];
+        if (current >= 0) ret = aggregate[current];
         return ret;
     }
     public override bool IsDone() => current < 0;
     public override object CurrentItem() => aggregate[current];
 }
+```
 
 **分析核心價值**： 技術亮點在於**用戶端（Client）僅需更換實體化的一行代碼**，就能在完全不變動業務邏輯的情況下切換遍歷策略。這展現了模式在處理複雜規則（如：僅遍歷博愛座乘客、依高矮胖瘦排序）時的無窮擴展性。
 
 **連線敘事**： 雖然 GoF 的結構嚴謹，但在 C# 的世界裡，微軟早已將這套邏輯內化為語言精髓。
-```
 
 #### 5. 第三階段：.NET 框架下的迭代器進化（IEnumerable/IEnumerator）
 
@@ -4640,7 +4325,7 @@ class ConcreteIteratorDesc : Iterator
 
 | 語法糖 (Sugar) | 編譯器展開後 (Lowered) |
 | :---- | :---- |
-| `foreach (var item in bus) { ... }` | `IEnumerator e = bus.GetEnumerator();`\<br\>`try {`\<br\> `while (e.MoveNext()) {`\<br\> `var item = e.Current; ...`\<br\> `}`\<br\>`} finally { e.Dispose(); }` |
+| `foreach (var item in bus) { ... }` | `IEnumerator e = bus.GetEnumerator();`<br>`try {`<br> `while (e.MoveNext()) {`<br> `var item = e.Current; ...`<br> `}`<br>`} finally { e.Dispose(); }` |
 
 **「所以呢？」分析層**： 內建介面的出現，標誌著迭代行為的「標準化」。這讓開發者能以統一的語法遍歷 `List`, `Dictionary` 甚至是雲端存取的數據流。此外，現代 .NET 透過 `IEnumerator<T>` 解決了原始 GoF 模式中 `object` 帶來的裝箱（Boxing）效能問題，將效能與封裝推向了極致。
 
@@ -4695,9 +4380,9 @@ private void openToolbox()
 
 private void btnOpen_Click(object sender, EventArgs e) => openToolbox();
 private void menuOpen_Click(object sender, EventArgs e) => openToolbox();
+```
 
 **批判性分析：**  大鳥搖了搖頭：「雖然你提煉了 openToolbox()，減少了代碼重複，但這本質上還是由 Form1 在替 FormToolbox 操心。這種  **Ctrl+C & Ctrl+V**  的思維遺毒還在。一旦別的視窗也要調用工具箱，你是不是又要在那邊重寫一遍判斷邏輯？更何況，這段代碼還隱藏著一個致命的生命週期 Bug。」
-```
 
 #### 2. 工具箱消失之謎與「責任主體」的轉向
 
@@ -4885,10 +4570,8 @@ public sealed class Singleton
 
 #### 1. 章節引言：從「魂斗羅」看軟硬體強耦合的設計悲劇
 
-```csharp
-**戰略背景分析**  在軟體工程早期，系統開發深受「硬體/軟體孤島（Hardware-Software Silos）」之苦。由於缺乏工業標準化的介面，軟體與特定硬體規格高度綑綁。這種「強耦合」在當時雖能極大化硬體性能，卻在多品牌併行的時代成為災難。從架構師的角度看，這種設計不僅提高了  **Porting（移植）成本** ，更是  **CI/CD（持續整合與部署）**  的巨大阻礙，因為每一套邏輯都必須針對各別硬體重新構建與測試。**情境還原與對話重構時間** ：5月31日 20:00**地點** ：大鳥房間**人物** ：小菜、大鳥房內傳來一陣陣熱血的 8-bit 音效。大鳥正握著手把沉迷於《魂斗羅》，螢幕上的藍衣戰士正靈巧地跳躍躲避子彈。**小菜** ：「鳥哥，這《魂斗羅》你都打幾遍了？還沒玩膩啊？換我玩玩吧！」  **大鳥** ：「等你死了？那還要半小時呢！」（大鳥目不轉睛，展現出典型的六年級與七年級生對經典遊戲的執著。）  **小菜** ：「唉，真搞不懂。我想在我的 M 品牌手機上裝個 N 品牌手機自帶的遊戲，怎麼試都不行。明明都是遊戲，為什麼換個品牌就不能執行了？」**問題診斷**  小菜的挫折源自早期手機領域的「封閉式發展」。相較於 PC 的開放架構，早期手機將作業系統與應用軟體視為硬體的附屬品，缺乏「執行期綁定（Runtime Binding）」的靈活性。**對比分析：PC 領域 vs. 手機領域**| 維度 | 電腦領域 (PC) | 早期手機領域 | 架構影響 || ------ | ------ | ------ | ------ || **硬體相容性** | 高度標準化 (PCI, USB) | 各品牌專有硬體規格 | 決定了軟體是否可通配 || **軟體分工** | 一次開發，多機執行 | 針對每個機型重新開發 | 導致開發成本與維護困難 || **解耦程度** | **鬆耦合** ：OS 作為中介層 | **強耦合** ：軟硬體高度綑綁 | 強耦合阻礙了軟體生態發展 |
+**戰略背景分析**  在軟體工程早期，系統開發深受「硬體/軟體孤島（Hardware-Software Silos）」之苦。由於缺乏工業標準化的介面，軟體與特定硬體規格高度綑綁。這種「強耦合」在當時雖能極大化硬體性能，卻在多品牌併行的時代成為災難。從架構師的角度看，這種設計不僅提高了  **Porting（移植）成本** ，更是  **CI/CD（持續整合與部署）**  的巨大阻礙，因為每一套邏輯都必須針對各別硬體重新構建與測試。**情境還原與對話重構時間** ：5月31日 20:00**地點** ：大鳥房間**人物** ：小菜、大鳥房內傳來一陣陣熱血的 8-bit 音效。大鳥正握著手把沉迷於《魂斗羅》，螢幕上的藍衣戰士正靈巧地跳躍躲避子彈。**小菜** ：「鳥哥，這《魂斗羅》你都打幾遍了？還沒玩膩啊？換我玩玩吧！」  **大鳥** ：「等你死了？那還要半小時呢！」（大鳥目不轉睛，展現出典型的六年級與七年級生對經典遊戲的執著。）  **小菜** ：「唉，真搞不懂。我想在我的 M 品牌手機上裝個 N 品牌手機自帶的遊戲，怎麼試都不行。明明都是遊戲，為什麼換個品牌就不能執行了？」**問題診斷**  小菜的挫折源自早期手機領域的「封閉式發展」。相較於 PC 的開放架構，早期手機將作業系統與應用軟體視為硬體的附屬品，缺乏「執行期綁定（Runtime Binding）」的靈活性。**對比分析：PC 領域 vs. 手機領域**\| 維度 \| 電腦領域 (PC) \| 早期手機領域 \| 架構影響 \|\| ------ \| ------ \| ------ \| ------ \|\| **硬體相容性** \| 高度標準化 (PCI, USB) \| 各品牌專有硬體規格 \| 決定了軟體是否可通配 \|\| **軟體分工** \| 一次開發，多機執行 \| 針對每個機型重新開發 \| 導致開發成本與維護困難 \|\| **解耦程度** \| **鬆耦合** ：OS 作為中介層 \| **強耦合** ：軟硬體高度綑綁 \| 強耦合阻礙了軟體生態發展 \|
 **過渡段落**這種封閉式設計不僅增加了開發成本，更讓系統架構變得僵化。當我們試圖用物件導向的「繼承」來解決這種分類問題時，如果思維不當，往往會陷入另一場技術災難： **組合爆炸（Combinatorial Explosion）** 。
-```
 
 #### 2. 第一階段實踐：直覺式繼承引發的類別爆炸危機 (BAD DESIGN)
 
@@ -4924,8 +4607,8 @@ public sealed class Singleton
 
 #### 4. 第二階段實踐：橋接模式下的手機系統重構 (THE PERFECT SOLUTION)
 
-```csharp
 **戰略背景分析**  重構的核心在於將「品牌維度」與「軟體功能維度」徹底分離。這不僅是程式碼的拆分，更是建立了一座「抽象橋梁」，讓品牌與軟體能沿著各自的軸線獨立演進。這就是  **Runtime Binding**  的精髓。**重構程式碼實作 (C#)**
+```csharp
 // 軟體層 (Implementor) - 這是橋的一端
 abstract class HandsetSoft {
     public abstract void Run();
@@ -4963,8 +4646,10 @@ class HandsetBrandN : HandsetBrand {
         soft.Run();
     }
 }
+```
 
 **Client 端調用演示**
+```csharp
 // 小菜：現在我想在 N 品牌上裝遊戲...
 HandsetBrand ab = new HandsetBrandN();
 ab.SetHandsetSoft(new HandsetGame());
@@ -4973,9 +4658,9 @@ ab.Run();
 // 小菜：喔！如果要換成裝通訊錄，只要換個對象就行了！
 ab.SetHandsetSoft(new HandsetAddressList());
 ab.Run();
+```
 
 **擴展性驗證：開放-封閉原則 (OCP)**
-```
 
 * **新增 MP3 功能** ：只需繼承 HandsetSoft 新增類別，品牌層完全不動。
 * **新增 S 品牌** ：只需繼承 HandsetBrand 新增類別，軟體層完全不動。
@@ -4983,9 +4668,9 @@ ab.Run();
 
 #### 5. 模式精髓：橋接模式 (Bridge Pattern) 的標準定義與架構拆解
 
-```csharp
-**戰略背景分析**  橋接模式是處理多維度變化的利器。許多人誤解「將抽象部分與它的實現部分分離」是指介面與類別的分離，但大鳥強調，這真正的靈魂在於將  **多個分類維度（多層繼承體系）**  拆開，避免繼承鏈的僵化。**標準定義與靈魂辨析將抽象部分與它的實現部分分離，使它們都可以獨立地變化。GoF 角色職責表**| 角色 | 職責 | 手機案例映射 || ------ | ------ | ------ || **Abstraction** | 定義抽象介面，維護一個 Implementor 物件 | HandsetBrand || **RefinedAbstraction** | 擴充（具體化）抽象介面 | HandsetBrandN / HandsetBrandM || **Implementor** | 定義實現類別的介面（不一定與 Abstraction 一致） | HandsetSoft || **ConcreteImplementor** | 具體實現 Implementor 介面 | HandsetGame / HandsetAddressList |
+**戰略背景分析**  橋接模式是處理多維度變化的利器。許多人誤解「將抽象部分與它的實現部分分離」是指介面與類別的分離，但大鳥強調，這真正的靈魂在於將  **多個分類維度（多層繼承體系）**  拆開，避免繼承鏈的僵化。**標準定義與靈魂辨析將抽象部分與它的實現部分分離，使它們都可以獨立地變化。GoF 角色職責表**\| 角色 \| 職責 \| 手機案例映射 \|\| ------ \| ------ \| ------ \|\| **Abstraction** \| 定義抽象介面，維護一個 Implementor 物件 \| HandsetBrand \|\| **RefinedAbstraction** \| 擴充（具體化）抽象介面 \| HandsetBrandN / HandsetBrandM \|\| **Implementor** \| 定義實現類別的介面（不一定與 Abstraction 一致） \| HandsetSoft \|\| **ConcreteImplementor** \| 具體實現 Implementor 介面 \| HandsetGame / HandsetAddressList \|
 **標準 C# 代碼範本**
+```csharp
 abstract class Implementor {
     public abstract void Operation();
 }
@@ -5075,11 +4760,7 @@ public class Barbecuer
         Console.WriteLine("烤羊肉串！");
 
     }
-```
 
-###
-
-```csharp
     public void BakeChickenWing()
 
     {
@@ -5089,11 +4770,7 @@ public class Barbecuer
     }
 
 }
-```
 
-###
-
-```csharp
 // 用戶端直接呼叫（緊耦合）
 
 class Program
@@ -5105,11 +4782,7 @@ class Program
     {
 
         Barbecuer boy = new Barbecuer();
-```
 
-###
-
-```csharp
         // 壞味道：用戶端必須直接認識烤肉者，且請求無法被管理
 
         boy.BakeMutton();
@@ -5117,19 +4790,13 @@ class Program
         boy.BakeMutton();
 
         boy.BakeChickenWing();
-```
 
-###
-
-```csharp
         Console.Read();
 
     }
 
 }
 ```
-
-###
 
 ##### 缺點分析
 
@@ -5159,11 +4826,7 @@ public abstract class Command
 {
 
     protected Barbecuer receiver;
-```
 
-###
-
-```csharp
     public Command(Barbecuer receiver)
 
     {
@@ -5171,21 +4834,13 @@ public abstract class Command
         this.receiver = receiver;
 
     }
-```
 
-###
-
-```csharp
     // 執行命令的抽象介面
 
     public abstract void ExcuteCommand();
 
 }
-```
 
-###
-
-```csharp
 // 具體命令：烤羊肉
 
 public class BakeMuttonCommand : Command
@@ -5203,11 +4858,7 @@ public class BakeMuttonCommand : Command
     }
 
 }
-```
 
-###
-
-```csharp
 // 具體命令：烤雞翅
 
 public class BakeChickenWingCommand : Command
@@ -5225,11 +4876,7 @@ public class BakeChickenWingCommand : Command
     }
 
 }
-```
 
-###
-
-```csharp
 // 服務生類別
 
 public class Waiter
@@ -5237,11 +4884,7 @@ public class Waiter
 {
 
     private Command command;
-```
 
-###
-
-```csharp
     public void SetOrder(Command command)
 
     {
@@ -5249,11 +4892,7 @@ public class Waiter
         this.command = command;
 
     }
-```
 
-###
-
-```csharp
     public void Notify()
 
     {
@@ -5264,8 +4903,6 @@ public class Waiter
 
 }
 ```
-
-###
 
 ##### 新難題的拷問
 
@@ -5289,11 +4926,7 @@ public class Waiter
 using System;
 
 using System.Collections.Generic;
-```
 
-###
-
-```csharp
 // 服務生類別：升級版
 
 public class Waiter
@@ -5303,11 +4936,7 @@ public class Waiter
     // 建立訂單列表，存放多個命令
 
     private IList<Command> orders = new List<Command>();
-```
 
-###
-
-```csharp
     // 設定訂單
 
     public void SetOrder(Command command)
@@ -5337,11 +4966,7 @@ public class Waiter
         }
 
     }
-```
 
-###
-
-```csharp
     // 取消訂單
 
     public void CancelOrder(Command command)
@@ -5353,11 +4978,7 @@ public class Waiter
         Console.WriteLine("取消訂單：" + command.ToString() + " 時間：" + DateTime.Now.ToString());
 
     }
-```
 
-###
-
-```csharp
     // 通知執行：一次性告知廚房
 
     public void Notify()
@@ -5375,11 +4996,7 @@ public class Waiter
     }
 
 }
-```
 
-###
-
-```csharp
 // 用戶端呼叫示範
 
 class Program
@@ -5401,11 +5018,7 @@ class Program
         Command chickenWing = new BakeChickenWingCommand(boy);
 
         Waiter girl = new Waiter();
-```
 
-###
-
-```csharp
         // 開門營業，點菜
 
         girl.SetOrder(mutton1);
@@ -5413,27 +5026,17 @@ class Program
         girl.SetOrder(mutton2);
 
         girl.SetOrder(chickenWing); // 這將被回絕
-```
 
-###
-
-```csharp
         // 點菜完畢，通知廚房
 
         girl.Notify();
-```
 
-###
-
-```csharp
         Console.Read();
 
     }
 
 }
 ```
-
-###
 
 ##### 執行結果重現
 
@@ -5447,7 +5050,7 @@ class Program
 
 ##### 標準定義
 
-##### 命令模式（Command）：將一個請求封裝為一個物件，讓你可用不同的請求對客戶進行參數化；對請求排隊或記錄請求日誌，以及支援可取消的操作。[DP]
+**命令模式（Command）：將一個請求封裝為一個物件，讓你可用不同的請求對客戶進行參數化；對請求排隊或記錄請求日誌，以及支援可取消的操作。[DP]**
 
 ##### UML 角色表格拆解
 
@@ -5475,11 +5078,7 @@ abstract class Command
     public abstract void Execute();
 
 }
-```
 
-###
-
-```csharp
 // 具體 Command
 
 class ConcreteCommand : Command
@@ -5491,11 +5090,7 @@ class ConcreteCommand : Command
     public override void Execute() { receiver.Action(); }
 
 }
-```
 
-###
-
-```csharp
 // 接收者 Receiver
 
 class Receiver
@@ -5505,11 +5100,7 @@ class Receiver
     public void Action() { Console.WriteLine("執行請求！"); }
 
 }
-```
 
-###
-
-```csharp
 // 調用者 Invoker
 
 class Invoker
@@ -5524,8 +5115,6 @@ class Invoker
 
 }
 ```
-
-###
 
 #### 6. 優勢與敏捷開發原則（R2P）的黃金警告
 
@@ -5550,8 +5139,6 @@ class Invoker
 服務生查閱訂單帳本（日誌）後道歉並更正為 24 元。大鳥趁機教育：「你看到了吧，如果不是服務生記了日誌，光靠烤肉的人哪記得住烤了多少串？到時候大家都說不清楚了。」
 
 小菜感嘆「還是大鳥精明呀！」，兩人在香氣與笑聲中圓滿結束了對命令模式的研習。
-
-###
 
 ---
 
@@ -5614,14 +5201,14 @@ public class Manager
     {
         if (managerLevel == "經理")
         {
-            if (request.RequestType == "請假" && request.Number <= 2\)
+            if (request.RequestType == "請假" && request.Number <= 2)
                 Console.WriteLine($"{name}：批准{request.RequestType}{request.Number}天");
             else
                 Console.WriteLine($"{name}：權限不足，需上報總監");
         }
         else if (managerLevel == "總監")
         {
-            if (request.RequestType == "請假" && request.Number <= 5\)
+            if (request.RequestType == "請假" && request.Number <= 5)
                 Console.WriteLine($"{name}：批准{request.RequestType}{request.Number}天");
             else
                 Console.WriteLine($"{name}：權限不足，需上報總經理");
@@ -5630,7 +5217,7 @@ public class Manager
         {
             if (request.RequestType == "請假")
                 Console.WriteLine($"{name}：批准{request.RequestType}{request.Number}天");
-            else if (request.RequestType == "加薪" && request.Number <= 500\)
+            else if (request.RequestType == "加薪" && request.Number <= 500)
                 Console.WriteLine($"{name}：批准加薪{request.Number}元");
             else
                 Console.WriteLine($"{name}：再考慮看看吧（否決）");
@@ -5687,7 +5274,7 @@ public class ConcreteHandler1 : Handler
 {
     public override void HandleRequest(int request)
     {
-        if (request >= 0 && request < 10\)
+        if (request >= 0 && request < 10)
             Console.WriteLine($"{this.GetType().Name} 處理了請求 {request}");
         else if (successor != null)
             successor.HandleRequest(request); // 轉發給後繼者
@@ -5723,7 +5310,7 @@ public class CommonManager : Manager
     public CommonManager(string name) : base(name) { }
     public override void HandleRequest(Request request)
     {
-        if (request.RequestType == "請假" && request.Number <= 2\)
+        if (request.RequestType == "請假" && request.Number <= 2)
             Console.WriteLine($"{name}：批准{request.RequestType}{request.Number}天");
         else if (superior != null)
             superior.HandleRequest(request); // 無權處理，上傳總監
@@ -5736,7 +5323,7 @@ public class Majordomo : Manager
     public Majordomo(string name) : base(name) { }
     public override void HandleRequest(Request request)
     {
-        if (request.RequestType == "請假" && request.Number <= 5\)
+        if (request.RequestType == "請假" && request.Number <= 5)
             Console.WriteLine($"{name}：批准{request.RequestType}{request.Number}天");
         else if (superior != null)
             superior.HandleRequest(request); // 無權處理，上傳總經理
@@ -5751,7 +5338,7 @@ public class GeneralManager : Manager
     {
         if (request.RequestType == "請假")
             Console.WriteLine($"{name}：批准{request.RequestType}{request.Number}天");
-        else if (request.RequestType == "加薪" && request.Number <= 500\)
+        else if (request.RequestType == "加薪" && request.Number <= 500)
             Console.WriteLine($"{name}：批准加薪{request.Number}元");
         else
             Console.WriteLine($"{name}：再考慮看看吧（不批准）");
@@ -6092,8 +5679,10 @@ public class WebSite
         Console.WriteLine("網站分類：" + name);
     }
 }
+```
 
 **Client 端調用走讀：**  小菜為 3 個產品展示站和 3 個部落格手動 new 出 6 個實體：
+```csharp
 WebSite fx = new WebSite("產品展示");
 fx.Use();
 WebSite fy = new WebSite("產品展示");
@@ -6107,9 +5696,9 @@ WebSite fm = new WebSite("部落格");
 fm.Use();
 WebSite fn = new WebSite("部落格");
 fn.Use();
+```
 
 **高級架構師的靈魂批判：壞味道 (Bad Design)**  當前架構展現了典型的「記憶體線性縮放」問題，為多租戶系統設定了極低的效能天花板：
-```
 
 1. **物件重複率 100%** ：邏輯完全相同的類別在記憶體中反覆實體化。
 2. **資源無限耗竭** ：記憶體佔用隨客戶數無限擴張，缺乏基本的 Scalability。
@@ -6170,9 +5759,9 @@ public class WebSiteFactory
     // 獲得網站分類總數
     public int GetWebSiteCount() { return flyweights.Count; }
 }
+```
 
 **效能數據對比：**  儘管 Client 端發起了 6 次請求，但透過 GetWebSiteCount() 可以證明，記憶體中的實體總數從  **6 降至 2** 。這在物件數量規模達到萬級時，將帶來決定性的資源優勢。**邏輯漏洞分析：**  大鳥隨即拋出一個尖銳的問題：「現在網站實體是共用的，但如果小菜的客戶要登入，不同的帳號密碼和內容怎麼辦？如果實體共用，大家看到的資料不就混在一起了？」這引出了享元模式最關鍵的靈魂——狀態解耦。
-```
 
 #### 5. 第三階段：核心之魂——內部狀態與外部狀態的解耦
 
@@ -6257,9 +5846,9 @@ class Program
         Console.Read();
     }
 }
+```
 
 **架構解析：**  上述代碼完美解決了「桃谷六仙」與「南海鱷神」等不同用戶在同一套邏輯實體上的資料區分。透過將 User 作為參數傳入 Use() 方法，我們實現了「邏輯與資料的解耦」，這是應對大規模細粒度物件的極致設計。
-```
 
 #### 6. 現實應用與模式終章
 
@@ -6328,8 +5917,8 @@ Console.WriteLine(Object.ReferenceEquals(s1, s2)); // 輸出：True
 | NonterminalExpression | 非終端符號表示，為文法中的規則實現解譯（如定義音階變化的 Scale）。 |
 | Context | 包含解譯器之外的全域資訊，通常負責存儲「待消化」的原始字串。 |
 
-```csharp
 **技術範本（C# 基礎結構）：**
+```csharp
 // 抽象語句基底
 abstract class AbstractExpression
 {
@@ -6415,8 +6004,10 @@ class Note : Expression
         Console.Write($"{note} ");
     }
 }
+```
 
 **Main 函數範例：**
+```csharp
 static void Main(string[] args)
 {
     PlayContext context = new PlayContext();
@@ -6451,8 +6042,10 @@ class Speed : Expression
         Console.Write($"{speed} ");
     }
 }
+```
 
 **靈魂重構：簡單工廠 + 反射（Reflection）**  為了避免用戶端出現臃腫的 switch 分支，我們應利用反射技術實現「動態實例化」。這能讓系統在面對新文法時，真正達到「用戶端零改動」的境界。
+```csharp
 public class ExpressionFactory
 {
     public static Expression CreateExpression(string key)
@@ -6466,9 +6059,9 @@ public class ExpressionFactory
         return (Expression)Assembly.GetExecutingAssembly().CreateInstance(className);
     }
 }
+```
 
 **模式效能權衡（Trade-offs）：**
-```
 
 * **優點** ：文法擴展極其容易，類別職責單一且清晰。
 
@@ -6504,7 +6097,7 @@ public class ExpressionFactory
 
 ##### 大鳥忍不住吐槽：「小菜，你大半夜發什麼神經（發神經）？」
 
-##### 小菜嘿嘿一笑，遞上一本筆記，上面記錄了他對「男女大不同」的體悟：
+**小菜嘿嘿一笑，遞上一本筆記，上面記錄了他對「男女大不同」的體悟：**
 
 * **成功時：男人背後多半有一個偉大的女人；女人背後多半有一個不爭氣的男人。**
 
@@ -6518,83 +6111,79 @@ public class ExpressionFactory
 
 **小菜提議將這些「語錄」與設計模式結合，大鳥眼中閃過一絲精光。大鳥指出：在這個情境中，**「人類只分為男人和女人」**是一個極其穩定的事實（資料結構穩定），而人類在不同狀態（成功、失敗、結婚）下的反應卻是無窮無盡且易變的（行為操作易變）。**
 
-##### 這正是訪問者模式的靈魂：將處理邏輯從穩定的資料結構中分離出來，讓行為可以獨立於結構演進。
+**這正是訪問者模式的靈魂：將處理邏輯從穩定的資料結構中分離出來，讓行為可以獨立於結構演進。**
 
 #### 2. 演進之路：從直覺列印到 OCP 的靈魂拷問
 
-##### 在物件導向設計中，過度依賴條件判斷（If-Else）是系統腐化的開端。
+**在物件導向設計中，過度依賴條件判斷（If-Else）是系統腐化的開端。**
 
 ##### 第一階段：直覺列印版（小菜的原始代碼）
 
-##### 小菜最初的想法極為單純，直接在 `Main` 函數中硬編碼：
+**小菜最初的想法極為單純，直接在 `Main` 函數中硬編碼：**
 
-##### // Phase 1: 原始直覺版
+```csharp
+// Phase 1: 原始直覺版
 
-##### static void Main(string[] args)
+static void Main(string[] args)
 
-##### {
+{
 
-##### Console.WriteLine("男人成功時，背後多半有一個偉大的女人。");
+    Console.WriteLine("男人成功時，背後多半有一個偉大的女人。");
 
-##### Console.WriteLine("女人成功時，背後多半有一個不爭氣的男人。");
+    Console.WriteLine("女人成功時，背後多半有一個不爭氣的男人。");
 
-##### Console.WriteLine("男人失敗時，悶頭喝酒，誰也不理。");
+    Console.WriteLine("男人失敗時，悶頭喝酒，誰也不理。");
 
-##### Console.WriteLine("女人失敗時，淚流滿面，誰都想賴。");
+    Console.WriteLine("女人失敗時，淚流滿面，誰都想賴。");
 
-##### // ...以此類推
+    // ...以此類推
 
-##### }
+}
+```
 
-###
-
-##### 大鳥無情譏諷道：「這也叫程式碼？這叫流水帳！完全沒有封裝，更別提複用了。」
+**大鳥無情譏諷道：「這也叫程式碼？這叫流水帳！完全沒有封裝，更別提複用了。」**
 
 ##### 第二階段：簡單物件導向版（充滿壞味道的分支）
 
-##### 小菜隨後嘗試使用繼承與多型，但卻將「狀態判斷」塞進了物件內部。
+**小菜隨後嘗試使用繼承與多型，但卻將「狀態判斷」塞進了物件內部。**
 
-##### abstract class Person {
+```csharp
+abstract class Person {
 
-##### public string Action { get; set; }
+    public string Action { get; set; }
 
-##### public abstract void GetConclusion();
+    public abstract void GetConclusion();
 
-##### }
+}
 
-###
+class Man : Person {
 
-##### class Man : Person {
+    public override void GetConclusion() {
 
-##### public override void GetConclusion() {
+        if (Action == "成功") Console.WriteLine("男人成功時，背後多半有一個偉大的女人。");
 
-##### if (Action == "成功") Console.WriteLine("男人成功時，背後多半有一個偉大的女人。");
+        else if (Action == "失敗") Console.WriteLine("男人失敗時，悶頭喝酒，誰也不理。");
 
-##### else if (Action == "失敗") Console.WriteLine("男人失敗時，悶頭喝酒，誰也不理。");
+        else if (Action == "戀愛") Console.WriteLine("男人凡事裝懂。");
 
-##### else if (Action == "戀愛") Console.WriteLine("男人凡事裝懂。");
+    }
 
-##### }
+}
 
-##### }
+class Woman : Person {
 
-###
+    public override void GetConclusion() {
 
-##### class Woman : Person {
+        if (Action == "成功") Console.WriteLine("女人成功時，背後多半有一個不爭氣的男人。");
 
-##### public override void GetConclusion() {
+        else if (Action == "失敗") Console.WriteLine("女人失敗時，淚流滿面，誰都想賴。");
 
-##### if (Action == "成功") Console.WriteLine("女人成功時，背後多半有一個不爭氣的男人。");
+        else if (Action == "戀愛") Console.WriteLine("女人事事裝傻。");
 
-##### else if (Action == "失敗") Console.WriteLine("女人失敗時，淚流滿面，誰都想賴。");
+    }
 
-##### else if (Action == "戀愛") Console.WriteLine("女人事事裝傻。");
-
-##### }
-
-##### }
-
-###
+}
+```
 
 ##### 關鍵評析：OCP 的靈魂拷問
 
@@ -6602,7 +6191,7 @@ public class ExpressionFactory
 
 #### 3. 重構核心：訪問者模式的精準實作
 
-##### 為了解耦，我們實施戰略性重構：讓 `Man` 和 `Woman` 類別保持絕對穩定，將易變的邏輯移至外部的「訪問者」中。
+**為了解耦，我們實施戰略性重構：讓 `Man` 和 `Woman` 類別保持絕對穩定，將易變的邏輯移至外部的「訪問者」中。**
 
 ##### 架構拆解
 
@@ -6612,123 +6201,101 @@ public class ExpressionFactory
 
 ##### 具體實作範例
 
-##### // 狀態抽象類別 (Visitor)
-
-##### abstract class Action {
-
-##### public abstract void GetManConclusion(Man concreteElementA);
-
-##### public abstract void GetWomanConclusion(Woman concreteElementB);
-
-##### }
-
-###
-
-##### // 成功狀態 (ConcreteVisitor)
-
-##### class Success : Action {
-
 ```csharp
-    **public override void GetManConclusion(Man concreteElementA) => Console.WriteLine("男人成功時，背後多半有一個偉大的女人。");**
+// 狀態抽象類別 (Visitor)
 
-    **public override void GetWomanConclusion(Woman concreteElementB) => Console.WriteLine("女人成功時，背後多半有一個不爭氣的男人。");**
+abstract class Action {
+
+    public abstract void GetManConclusion(Man concreteElementA);
+
+    public abstract void GetWomanConclusion(Woman concreteElementB);
+
+}
+
+// 成功狀態 (ConcreteVisitor)
+
+class Success : Action {
+
+    public override void GetManConclusion(Man concreteElementA) => Console.WriteLine("男人成功時，背後多半有一個偉大的女人。");
+
+    public override void GetWomanConclusion(Woman concreteElementB) => Console.WriteLine("女人成功時，背後多半有一個不爭氣的男人。");
+
+}
+
+// 失敗狀態 (ConcreteVisitor)
+
+class Failing : Action {
+
+    public override void GetManConclusion(Man concreteElementA) => Console.WriteLine("男人失敗時，悶頭喝酒，誰也不理。");
+
+    public override void GetWomanConclusion(Woman concreteElementB) => Console.WriteLine("女人失敗時，淚流滿面，誰都想賴。");
+
+}
+
+// 戀愛狀態 (ConcreteVisitor)
+
+class Amativeness : Action {
+
+    public override void GetManConclusion(Man concreteElementA) => Console.WriteLine("男人戀愛時，凡事裝懂。");
+
+    public override void GetWomanConclusion(Woman concreteElementB) => Console.WriteLine("女人戀愛時，事事裝傻。");
+
+}
+
+// 元素抽象類別 (Element)
+
+abstract class Person {
+
+    public abstract void Accept(Action visitor);
+
+}
+
+class Man : Person {
+
+    public override void Accept(Action visitor) => visitor.GetManConclusion(this); // 關鍵點
+
+}
+
+class Woman : Person {
+
+    public override void Accept(Action visitor) => visitor.GetWomanConclusion(this); // 關鍵點
+
+}
 ```
-
-##### }
-
-###
-
-##### // 失敗狀態 (ConcreteVisitor)
-
-##### class Failing : Action {
-
-```csharp
-    **public override void GetManConclusion(Man concreteElementA) => Console.WriteLine("男人失敗時，悶頭喝酒，誰也不理。");**
-
-    **public override void GetWomanConclusion(Woman concreteElementB) => Console.WriteLine("女人失敗時，淚流滿面，誰都想賴。");**
-```
-
-##### }
-
-###
-
-##### // 戀愛狀態 (ConcreteVisitor)
-
-##### class Amativeness : Action {
-
-```csharp
-    **public override void GetManConclusion(Man concreteElementA) => Console.WriteLine("男人戀愛時，凡事裝懂。");**
-
-    **public override void GetWomanConclusion(Woman concreteElementB) => Console.WriteLine("女人戀愛時，事事裝傻。");**
-```
-
-##### }
-
-###
-
-##### // 元素抽象類別 (Element)
-
-##### abstract class Person {
-
-##### public abstract void Accept(Action visitor);
-
-##### }
-
-###
-
-##### class Man : Person {
-
-```csharp
-    **public override void Accept(Action visitor) => visitor.GetManConclusion(this); // 關鍵點**
-```
-
-##### }
-
-###
-
-##### class Woman : Person {
-
-```csharp
-    **public override void Accept(Action visitor) => visitor.GetWomanConclusion(this); // 關鍵點**
-```
-
-##### }
-
-###
 
 ##### 結構管理：ObjectStructure
 
-##### class ObjectStructure {
+```csharp
+class ObjectStructure {
 
-##### private IList\<Person\> elements = new List\<Person\>();
+    private IList<Person> elements = new List<Person>();
 
-##### public void Attach(Person element) =\> elements.Add(element);
+    public void Attach(Person element) => elements.Add(element);
 
-##### public void Display(Action visitor) {
+    public void Display(Action visitor) {
 
-##### foreach (Person p in elements) p.Accept(visitor);
+        foreach (Person p in elements) p.Accept(visitor);
 
-##### }
+    }
 
-##### }
-
-###
+}
+```
 
 #### 4. 底層解密：雙分派（Double Dispatch）技術剖析
 
-##### 訪問者模式最精妙的靈魂在於雙分派。傳統多型通常是單一分派（Single Dispatch），即執行結果僅取決於接收者的類型。而訪問者模式突破了這一點。
+**訪問者模式最精妙的靈魂在於雙分派。傳統多型通常是單一分派（Single Dispatch），即執行結果僅取決於接收者的類型。而訪問者模式突破了這一點。**
 
-##### 當我們呼叫 `person.Accept(visitor)` 時，發生了兩次分派：
+**當我們呼叫 `person.Accept(visitor)` 時，發生了兩次分派：**
 
 1. **第一次分派（動態繫結）： 呼叫 `person.Accept(visitor)`。此時編譯器不知道 `person` 是男是女，需在執行期根據 `person` 的實際類型決定進入 `Man.Accept` 還是 `Woman.Accept`。**
 
 2. **第二次分派（參數與靜態分派的結合）： 在 `Man.Accept` 內部，呼叫了 `visitor.GetManConclusion(this)`。此時 `this` 的類型是確定的（`Man`），而最終執行哪一個 `Action`（如 `Success` 或 `Failing`），則取決於 `visitor` 的實際類型。**
 
-##### 核心總結： 「雙分派意味著得到執行的操作決定於請求的種類和兩個接收者的類型。」——這使得我們可以在不改變元素的情況下，透過更換訪問者來徹底改變行為。
+**核心總結： 「雙分派意味著得到執行的操作決定於請求的種類和兩個接收者的類型。」——這使得我們可以在不改變元素的情況下，透過更換訪問者來徹底改變行為。**
 
 #### 5. 權威定義：GoF 訪問者模式架構解構
 
-##### GoF 定義：「表示一個作用於某物件結構中的各個元素的操作。它使你可以在不改變各個元素的類別的前提下定義作用於這些元素的新操作。」
+**GoF 定義：「表示一個作用於某物件結構中的各個元素的操作。它使你可以在不改變各個元素的類別的前提下定義作用於這些元素的新操作。」**
 
 ##### 角色對照表
 
@@ -6742,73 +6309,65 @@ public class ExpressionFactory
 
 ##### 標準模板範本 (C#)
 
-##### abstract class Visitor {
-
-##### public abstract void VisitConcreteElementA(ConcreteElementA elementA);
-
-##### public abstract void VisitConcreteElementB(ConcreteElementB elementB);
-
-##### }
-
-###
-
-##### abstract class Element {
-
-##### public abstract void Accept(Visitor visitor);
-
-##### }
-
-###
-
-##### class ConcreteElementA : Element {
-
 ```csharp
-    **public override void Accept(Visitor visitor) => visitor.VisitConcreteElementA(this);**
+abstract class Visitor {
+
+    public abstract void VisitConcreteElementA(ConcreteElementA elementA);
+
+    public abstract void VisitConcreteElementB(ConcreteElementB elementB);
+
+}
+
+abstract class Element {
+
+    public abstract void Accept(Visitor visitor);
+
+}
+
+class ConcreteElementA : Element {
+
+    public override void Accept(Visitor visitor) => visitor.VisitConcreteElementA(this);
+
+}
+
+class ObjectStructure {
+
+    private List<Element> elements = new List<Element>();
+
+    public void Accept(Visitor visitor) {
+
+        foreach (Element e in elements) e.Accept(visitor);
+
+    }
+
+}
 ```
-
-##### }
-
-###
-
-##### class ObjectStructure {
-
-##### private List\<Element\> elements = new List\<Element\>();
-
-##### public void Accept(Visitor visitor) {
-
-##### foreach (Element e in elements) e.Accept(visitor);
-
-##### }
-
-##### }
-
-###
 
 #### 6. 應用實踐與哲學結尾：穩定中的靈活變革
 
 ##### 擴充驗證：新增「結婚」狀態
 
-##### 當小菜需要新增「結婚」語錄時，展現了極致的優雅：完全不需要修改 `Man`、`Woman` 或 `Person` 類別。
+**當小菜需要新增「結婚」語錄時，展現了極致的優雅：完全不需要修改 `Man`、`Woman` 或 `Person` 類別。**
 
-##### // 新增行為，對擴展開放
+```csharp
+// 新增行為，對擴展開放
 
-##### class Marriage : Action {
+class Marriage : Action {
 
-##### public override void GetManConclusion(Man concreteElementA)
+    public override void GetManConclusion(Man concreteElementA)
 
-##### =\> Console.WriteLine("男人結婚時，感嘆總算看清自己缺什麼。");
+        => Console.WriteLine("男人結婚時，感嘆總算看清自己缺什麼。");
 
-##### public override void GetWomanConclusion(Woman concreteElementB)
+    public override void GetWomanConclusion(Woman concreteElementB)
 
-##### =\> Console.WriteLine("女人結婚時，感嘆總算看清自己有什麼。");
+        => Console.WriteLine("女人結婚時，感嘆總算看清自己有什麼。");
 
-##### }
-
-###
+}
+```
 
 ##### 適用前提條件
 
-##### 訪問者模式絕非銀彈。它的使用門票是：資料結構必須極端穩定。
+**訪問者模式絕非銀彈。它的使用門票是：資料結構必須極端穩定。**
 
 * **優點：符合 OCP，增加操作非常簡單。**
 
@@ -6820,11 +6379,9 @@ public class ExpressionFactory
 
 ##### 結尾語錄
 
-##### 正如 GoF 的哲學告誡：
+**正如 GoF 的哲學告誡：**
 
-##### 「大多時候你並不需要訪問者模式，但一旦你需要它時，那就是真的需要它了。」
-
-###
+**「大多時候你並不需要訪問者模式，但一旦你需要它時，那就是真的需要它了。」**
 
 ---
 
@@ -6992,13 +6549,11 @@ public class ExpressionFactory
 
 ##### 時間：9 月 3 日 上午 9 點 地點：小菜辦公室
 
-##### 大四實習生史熙（Shixi）一臉愁雲慘霧地推開門。
+**大四實習生史熙（Shixi）一臉愁雲慘霧地推開門。**
 
-```csharp
 **史熙：「小菜老師，救命啊！我原本以為大學三年學過物件導向（OOP）已經很懂了，但昨天看你們在跑 Scrum，聽你們爭論什麼介面隔離、什麼多型，我發現我根本是在聽外星語。難道我學的 OOP 都是假的？」**
 
 **小菜（推了推眼鏡，轉過身來）：「史熙啊，學校教的是語法，是為了讓你能在考試卷上填對 A、B、C；公司要的是活法，是為了讓你在需求變動的風暴中活下來。『公司一日，校園一年』，這句話不是開玩笑的。」**
-```
 
 ##### 史熙：「但我連類別（Class）跟物件（Object）的定義都背得很熟啊！」
 
@@ -7008,49 +6563,49 @@ public class ExpressionFactory
 
 #### **演進歷程**
 
-##### 初學者常把所有程式碼塞在按鈕事件裡：
+**初學者常把所有程式碼塞在按鈕事件裡：**
 
-##### private void button1\_Click(object sender, EventArgs e)
+```csharp
+private void button1_Click(object sender, EventArgs e)
 
-##### {
+{
 
-##### // 直接硬編碼，這叫「一條龍」寫法
+    // 直接硬編碼，這叫「一條龍」寫法
 
-##### MessageBox.Show("喵");
+    MessageBox.Show("喵");
 
-##### }
+}
+```
 
-###
-
-##### 為了重複使用，你可能會提煉出一個函數 `string Shout()`。但問題來了：
+**為了重複使用，你可能會提煉出一個函數 `string Shout()`。但問題來了：**
 
 **[!TIP] 解耦分析：公用電視不該放在私人客廳 如果你把「貓叫」這個功能寫在表單（Form）裡，就像是把「社區公用電視」搬進你家私人客廳。當隔壁老王也想看電視（別的程式也想讓貓叫）時，難道要闖進你家？這就是職責不分、強耦合的壞味道。**
 
 #### **類別定義與實體化**
 
-##### 我們應該把貓的功能封裝在自己的類別（Class）裡。
+**我們應該把貓的功能封裝在自己的類別（Class）裡。**
 
-##### class Cat
+```csharp
+class Cat
 
-##### {
+{
 
-##### public string Shout()
+    public string Shout()
 
-##### {
+    {
 
-##### return "喵";
+        return "喵";
 
-##### }
+    }
 
-##### }
+}
+```
 
-###
+**深入解析實體化 (Instantiation)： 當我們寫下 `Cat cat = new Cat();` 時，底層發生了兩件事：**
 
-##### 深入解析實體化 (Instantiation)： 當我們寫下 `Cat cat = new Cat();` 時，底層發生了兩件事：
+1. **`Cat cat`：在**變數堆疊（Stack）**中聲明一個變數 `cat`，它目前只是一個空的指標。**
 
-1. **`Cat cat`：在\*\*變數堆疊（Stack）\*\*中聲明一個變數 `cat`，它目前只是一個空的指標。**
-
-2. **`new Cat()`：在\*\*記憶體堆疊（Heap）\*\*中開闢一塊空間，真正「實體化」一隻貓，並讓 `cat` 變數指向這個記憶體位址。 聲明變數只是給貓起個代號，在堆疊中實體化才是賦予它肉身。**
+2. **`new Cat()`：在**記憶體堆疊（Heap）**中開闢一塊空間，真正「實體化」一隻貓，並讓 `cat` 變數指向這個記憶體位址。 聲明變數只是給貓起個代號，在堆疊中實體化才是賦予它肉身。**
 
 ##### 3. 第二模組：建構式與方法重載 (Constructors & Overloading)
 
@@ -7060,85 +6615,79 @@ public class ExpressionFactory
 
 #### **技術細節：建構式 (Constructor)**
 
-```csharp
 **如果我定義了 `public Cat(string name)`，當你嘗試 `new Cat()` 卻不給名字時，編譯器會立刻報警。這就是預設建構式在定義自訂建構式後會失效的機制。**
-```
 
 #### **方法重載 (Overloading)**
 
-##### 為了同時支援「有名貓」與「無名小貓」，我們需要重載：
+**為了同時支援「有名貓」與「無名小貓」，我們需要重載：**
 
-##### class Cat
+```csharp
+class Cat
 
-##### {
+{
 
-##### private string name = "";
+    private string name = "";
 
-###
+    // 無參建構式：解決「沒名字的小貓」出生問題
 
-##### // 無參建構式：解決「沒名字的小貓」出生問題
+    public Cat()
 
-##### public Cat()
+    {
 
-##### {
+        this.name = "無名貓";
 
-##### this.name = "無名貓";
+    }
 
-##### }
+    // 有參建構式：重載 (Overloading)，參數數量不同
 
-###
+    public Cat(string name)
 
-##### // 有參建構式：重載 (Overloading)，參數數量不同
+    {
 
-##### public Cat(string name)
+        this.name = name;
 
-##### {
+    }
 
-##### this.name = name;
+    public string Shout() => "我的名字叫 " + name + " 喵";
 
-##### }
-
-###
-
-##### public string Shout() =\> "我的名字叫 " + name + " 喵";
-
-##### }
-
-###
+}
+```
 
 ##### 4. 第三模組：屬性、修飾子與封裝 (Properties, Modifiers & Encapsulation)
 
 #### **屬性與欄位**
 
-##### 如果想控制貓叫的次數 `shoutNum`，絕不能讓外界直接存取 `private` 欄位。
+**如果想控制貓叫的次數 `shoutNum`，絕不能讓外界直接存取 `private` 欄位。**
 
-##### private int shoutNum = 3; // 私有欄位：牆壁
+```csharp
+private int shoutNum = 3; // 私有欄位：牆壁
 
-##### public int ShoutNum       // 公共屬性：門窗
+public int ShoutNum       // 公共屬性：門窗
 
-##### {
+{
 
-##### get { return shoutNum; }
+    get { return shoutNum; }
+```
 
-##### set
+    set
 
-##### {
+```csharp
+    {
 
-##### // 加入檢查邏輯，避免貓叫 -1 次這種荒唐事
+        // 加入檢查邏輯，避免貓叫 -1 次這種荒唐事
 
-##### if (value \<= 10 && value \> 0\) shoutNum = value;
+        if (value <= 10 && value > 0) shoutNum = value;
 
-##### else shoutNum = 1;
+        else shoutNum = 1;
 
-##### }
+    }
 
-##### }
-
-###
+}
+```
 
 #### **封裝哲學**
 
-##### 封裝 (Encapsulation) 的好處：
+**封裝 (Encapsulation) 的好處：**
 
 1. **良好的內部結構：修改內部邏輯不影響外界。**
 
@@ -7146,19 +6695,17 @@ public class ExpressionFactory
 
 3. **職責明確：外界只需調用，不需知道細節。**
 
-```csharp
 **譬喻：房子與牆壁 牆壁（private 欄位）不是為了隔離，而是為了保護。如果房子沒有牆，誰都能進來動你的東西，家就毀了。屬性（Property）就像是門窗，它提供了受控的通道，並且有保安（`set` 中的邏輯）檢查進出的資料。**
-```
 
 ##### 5. 第四模組：繼承 (Inheritance) 與其思辨
 
 #### **概念建立**
 
-##### 當史熙發現 `Dog` 也要有名字、也要叫次數時，他開始複製 `Cat` 的程式碼。這就是程式碼壞味道（Code Smell）。
+**當史熙發現 `Dog` 也要有名字、也要叫次數時，他開始複製 `Cat` 的程式碼。這就是程式碼壞味道（Code Smell）。**
 
 #### **繼承三大法則**
 
-##### 繼承是「is-a」的關係：
+**繼承是「is-a」的關係：**
 
 1. **擁有權：子類擁有父類所有非 `private` 成員。**
 
@@ -7166,29 +6713,27 @@ public class ExpressionFactory
 
 3. **重寫權：子類可以重新定義父類的行為。**
 
-##### class Animal // 父類別 (Base Class)
+```csharp
+class Animal // 父類別 (Base Class)
 
-##### {
+{
 
-##### protected string name = ""; // protected: 允許子類存取
+    protected string name = ""; // protected: 允許子類存取
 
-##### public Animal(string name) { this.name = name; }
+    public Animal(string name) { this.name = name; }
 
-##### }
+}
 
-###
+class Cat : Animal // 繼承 Animal
 
-##### class Cat : Animal // 繼承 Animal
+{
 
-##### {
+    public Cat(string name) : base(name) { } // 使用 base 調用父類建構式
 
-##### public Cat(string name) : base(name) { } // 使用 base 調用父類建構式
+    public string Shout() => "喵";
 
-##### public string Shout() =\> "喵";
-
-##### }
-
-###
+}
+```
 
 **[!WARNING] 警告：繼承雖好，但會造成類別間的強耦合。如果父類一改，子類全掛。未來我們會學到「合成/聚合復用原則 (CARP)」來解套，現在先留個懸念。**
 
@@ -7196,7 +6741,7 @@ public class ExpressionFactory
 
 #### **核心譬喻：代父上台演京劇**
 
-##### 想像一位京劇名伶（父類別）生病了，讓同樣學戲的兒子（子類別）化妝上台。
+**想像一位京劇名伶（父類別）生病了，讓同樣學戲的兒子（子類別）化妝上台。**
 
 * **類型聲明：觀眾看著台上的扮相（編譯時類型），說：「那是老名伶啊！」（`Animal a = new Cat();`）。**
 
@@ -7206,37 +6751,35 @@ public class ExpressionFactory
 
 #### **技術機制**
 
-##### 透過 `virtual`（虛擬方法）與 `override`（覆寫）配對：
+**透過 `virtual`（虛擬方法）與 `override`（覆寫）配對：**
 
-##### Animal[] animals = new Animal[2];
+```csharp
+Animal[] animals = new Animal[2];
 
-##### animals[0] = new Cat("咪咪");
+animals[0] = new Cat("咪咪");
 
-##### animals[1] = new Dog("旺財");
+animals[1] = new Dog("旺財");
 
-###
+foreach (Animal item in animals)
 
-##### foreach (Animal item in animals)
+{
 
-##### {
+    // 編譯時看 Animal，執行時看具體的 Cat 或 Dog
 
-##### // 編譯時看 Animal，執行時看具體的 Cat 或 Dog
+    Console.WriteLine(item.Shout());
 
-##### Console.WriteLine(item.Shout());
-
-##### }
-
-###
+}
+```
 
 ##### 7. 第六模組：重構與抽象類別 (Abstract Class)
 
 #### **重複的痛苦**
 
-##### 當系統裡多了牛（Cattle）、羊（Sheep），我們發現每隻動物叫的方式雖然不同，但「叫」這個行為的邏輯是一樣的。
+**當系統裡多了牛（Cattle）、羊（Sheep），我們發現每隻動物叫的方式雖然不同，但「叫」這個行為的邏輯是一樣的。**
 
 #### **抽象類別定義**
 
-##### 我們不應該能實體化一隻「動物」，因為邏輯上世界上沒有一隻生物叫「動物」。
+**我們不應該能實體化一隻「動物」，因為邏輯上世界上沒有一隻生物叫「動物」。**
 
 * **`abstract` 關鍵字：標記類別不能被 `new`。**
 
@@ -7244,7 +6787,7 @@ public class ExpressionFactory
 
 #### **範本方法 (Template Method)**
 
-##### 在 `Animal` 中定義 `GetShoutSound()`，讓子類別去實現。這種在父類別定義流程、子類別實作細節的做法，就是設計模式中的「範本方法」。
+**在 `Animal` 中定義 `GetShoutSound()`，讓子類別去實現。這種在父類別定義流程、子類別實作細節的做法，就是設計模式中的「範本方法」。**
 
 ##### 8. 第七模組：介面 (Interface) 與特異功能
 
@@ -7254,27 +6797,25 @@ public class ExpressionFactory
 
 #### **介面定義**
 
-##### 介面是「行為的抽象」（Can-do），不是「本質的抽象」（Is-a）。
+**介面是「行為的抽象」（Can-do），不是「本質的抽象」（Is-a）。**
 
-##### interface IChange
+```csharp
+interface IChange
 
-##### {
+{
 
-##### void ChangeSomething(); // 介面成員預設 public
+    void ChangeSomething(); // 介面成員預設 public
 
-##### }
+}
 
-###
+class MachineCat : Cat, IChange // 機器貓是貓，但具有變東西的能力
 
-##### class MachineCat : Cat, IChange // 機器貓是貓，但具有變東西的能力
+{
 
-##### {
+    public void ChangeSomething() { /* 變出時光機 */ }
 
-##### public void ChangeSomething() { /\* 變出時光機 \*/ }
-
-##### }
-
-###
+}
+```
 
 | 特性 | 抽象類別 (Abstract Class) | 介面 (Interface) |
 | :---- | :---- | :---- |
@@ -7286,68 +6827,62 @@ public class ExpressionFactory
 
 #### **陣列硬傷**
 
-##### 陣列長度固定，這對隨時變動的動物名單來說是場災難。
+**陣列長度固定，這對隨時變動的動物名單來說是場災難。**
 
-#### **泛型 List\<T\> 與「裝箱稅」**
+#### **泛型 List<T> 與「裝箱稅」**
 
-##### `ArrayList` 的問題在於它把所有東西都看成 `object`。這會產生裝箱 (Boxing) 與 拆箱 (Unboxing)：
+**`ArrayList` 的問題在於它把所有東西都看成 `object`。這會產生裝箱 (Boxing) 與 拆箱 (Unboxing)：**
 
 * **就像把一個簡單的整數放入「精美禮盒」（裝箱），要用時再拆開（拆箱）。**
 
 * **每次都要包裝與拆開，對性能是極大的損耗。**
 
-##### 泛型 `List<Animal>` 兼顧了性能與類型安全，是現代開發的首選。
+**泛型 `List<Animal>` 兼顧了性能與類型安全，是現代開發的首選。**
 
 ##### 10. 第九模組：委託 (Delegate) 與事件 (Event)
 
 #### **貓鼠大戰：Tom 與 Jerry**
 
-##### 當老貓 Tom 一叫，老鼠 Jerry 就要跑。如果老貓類別裡還要寫著 `jerry.Run()`，那這隻貓也管太寬了。
+**當老貓 Tom 一叫，老鼠 Jerry 就要跑。如果老貓類別裡還要寫著 `jerry.Run()`，那這隻貓也管太寬了。**
 
 #### **解耦核心**
 
-##### 老貓不該認識具體的 Jerry。老貓只需要大喊一聲：「我叫了！誰愛跑誰跑。」
+**老貓不該認識具體的 Jerry。老貓只需要大喊一聲：「我叫了！誰愛跑誰跑。」**
 
 #### **符合 .NET 標準規範實作**
 
-##### // 1. 定義事件參數
+```csharp
+// 1. 定義事件參數
 
-##### public class CatShoutEventArgs : EventArgs { public string Name; }
+public class CatShoutEventArgs : EventArgs { public string Name; }
 
-###
+// 2. 定義通知者
 
-##### // 2. 定義通知者
+class Cat
 
-##### class Cat
+{
 
-##### {
+    public event EventHandler<CatShoutEventArgs> CatShout; // 標準事件
 
-##### public event EventHandler\<CatShoutEventArgs\> CatShout; // 標準事件
+    public void Shout()
 
-##### public void Shout()
+    {
 
-##### {
+        CatShout?.Invoke(this, new CatShoutEventArgs { Name = "Tom" });
 
-##### CatShout?.Invoke(this, new CatShoutEventArgs { Name = "Tom" });
+    }
 
-##### }
+}
 
-##### }
+// 3. 訂閱者：Jerry 關注 CatShout 事件
 
-###
-
-##### // 3. 訂閱者：Jerry 關注 CatShout 事件
-
-##### // 其中 object sender 讓 Jerry 知道是哪隻貓在叫
-
-###
+// 其中 object sender 讓 Jerry 知道是哪隻貓在叫
+```
 
 ##### 11. 附錄總結：師徒午餐與臨別寄語
 
 **小菜：「史熙，我看你眉頭鬆了點。這頓『物件導向大餐』，你消化得如何？」 史熙：「老師，我終於明白為什麼要封裝、繼承與多型了。這不是為了考卷，是為了讓我們寫出來的程式像活字印刷一樣，改一個字不用重刻整塊板子！」 小菜（拍拍史熙肩膀）：「很好！記住——基礎即王道。掌握了 OOP 三大特性，你才算拿到了進入設計模式聖殿的門票。快去吃飯吧，下午我們開始聊真正的『模式』。」**
 
-##### （結語：在物件導向的世界裡，所有的優雅都源於對基礎的敬畏。）
-
-###
+**（結語：在物件導向的世界裡，所有的優雅都源於對基礎的敬畏。）**
 
 
