@@ -939,6 +939,15 @@ a:hover {
   margin: 2.5rem 0;
 }
 
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--rule);
+}
+
 /* Sticky TOC & Related Rail */
 .toc-rail {
   position: sticky;
