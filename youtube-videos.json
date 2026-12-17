@@ -333,5 +333,37 @@
       "subtitle": "第30章：物件導向基礎與動態演進",
       "url": "https://youtu.be/f2wMinKD2Js"
     }
+  },
+  "public-sector-ai-handbook": {
+    "sec1": {
+      "title": "01｜緣起",
+      "subtitle": "公部門推動 AI 應用的三大痛點與手冊定位",
+      "url": "https://youtu.be/TDeestCJjB4"
+    },
+    "sec2": {
+      "title": "02｜第一章：AI 概念介紹",
+      "subtitle": "AI 與生成式 AI 定義、限制、技術類別、MCP／A2A、案例與法規指引",
+      "url": "https://youtu.be/bRoRYfV3TY0"
+    },
+    "sec3": {
+      "title": "03｜第二章：AI 服務評估",
+      "subtitle": "AI 導入生命週期五階段、場景問題定義、資料狀態評估與政府公開 AI 資源",
+      "url": "https://youtu.be/EiSPa4pKXCo"
+    },
+    "sec4": {
+      "title": "04｜第三章：AI 服務導入",
+      "subtitle": "導入模式、專案流程、技術議題、團隊角色、教育訓練、驗收標準與差異比較",
+      "url": "https://youtu.be/LOwx0gWct4M"
+    },
+    "sec5": {
+      "title": "05｜第四章：AI 營運管理",
+      "subtitle": "風險管理、倫理議題、資料安全、AI 資安、AI 治理架構與後續推動",
+      "url": "https://youtu.be/509i8p23UJE"
+    },
+    "sec6": {
+      "title": "06｜名詞解釋",
+      "subtitle": "公部門人工智慧應用核心專有名詞對照總覽",
+      "url": "https://youtu.be/jQvlwtVFBT0"
+    }
   }
 }
