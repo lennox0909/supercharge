@@ -365,5 +365,32 @@
       "subtitle": "公部門人工智慧應用核心專有名詞對照總覽",
       "url": "https://youtu.be/jQvlwtVFBT0"
     }
+  },
+  "dart-flutter-2026-guide": {
+    "sec1": {
+      "title": "01｜Dart與Flutter 2026：探索底層核心引擎",
+      "subtitle": "Dart 3.14 雙軌編譯、健全空安全、Isolates 並發模型與現代語法演進",
+      "url": "https://youtu.be/hpimKCVspBU"
+    },
+    "sec2": {
+      "title": "02｜2026 年 Flutter 框架：從像素到架構的全面革新",
+      "subtitle": "三層架構、三棵樹、單次遍歷佈局、Impeller 預編譯渲染管線與四大架構轉折",
+      "url": "https://youtu.be/ebdLTLbNVzM"
+    },
+    "sec3": {
+      "title": "03｜2026 Dart & Flutter 雙軌策略",
+      "subtitle": "Flutter Web（CanvasKit／Skwasm WasmGC）與 Jaspr 原生 HTML 雙軌實務與部署",
+      "url": "https://youtu.be/7hrt5tDkHvc"
+    },
+    "sec4": {
+      "title": "04｜終極對決：Dart & Flutter 對決原生巨頭",
+      "subtitle": "對比 SwiftUI + Xcode、Kotlin + Android Studio 與 C# / ASP.NET 的實證基準與取代邊界",
+      "url": "https://youtu.be/M8uwioSbdYg"
+    },
+    "sec5": {
+      "title": "05｜典範轉移：AI 與 2026 2027 技術堆疊",
+      "subtitle": "AI 編碼代理時代的確定性驗證閉環與四大團隊技術選型實務策略",
+      "url": "https://youtu.be/Mqubqzp3xf4"
+    }
   }
 }
