@@ -15,7 +15,7 @@ enable_math: true
 enable_mermaid: true
 ---
 
-本篇完整整理數位發展部 **《公部門人工智慧應用參考手冊》（Public Sector AI Playbook，V1.0）** 六大章節與圖表內容，從機關導入初期的三大痛點出發，系統說明 AI 基礎概念與法規、服務評估五階段、導入流程與驗收標準，以及營運風險、倫理與資安治理架構。每一章開頭皆附有對應的 YouTube 解說影片。
+本篇完整整理數位發展部 **《公部門人工智慧應用參考手冊》（Public Sector AI Playbook，V1.0）** 六大章節與圖表內容，從機關導入初期的三大痛點出發，系統說明 AI 基礎概念與法規、服務評估五階段、導入流程與驗收標準，以及營運風險、倫理與資安治理架構。每一章開頭皆附有對應的 YouTube 解說影片。資料來源：<a href="https://moda.gov.tw/digital-affairs/digital-service/ai-resource/18248" target="_blank" rel="noopener noreferrer">《公部門人工智慧應用參考手冊》（Public Sector AI Playbook，V1.0）</a>。
 
 ### 全文 6 章導覽
 
