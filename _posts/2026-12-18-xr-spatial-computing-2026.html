@@ -1,0 +1,603 @@
+---
+layout: guide
+wide_guide: true
+title: 2026 年 XR 與空間運算產業深度解析：從封閉頭盔走向輕量眼鏡與 AI 代理人
+en_title: 2026 XR & Spatial Computing Industry Deep Dive — From Closed Headsets to Lightweight Glasses & AI Agents
+date: 2026-12-18 15:40:00 +0800
+topic: engineering
+topic_label: 工程 Engineering
+stage: evergreen
+summary: 截至 2026 年 12 月的 XR 與空間運算全景剖析：拆解研調口徑落差與記憶體通膨漲價潮、10 款主流與分體式頭顯實測規格與光學三角形互動比較、五大空間作業系統路線分歧、隱私攻防戰，以及四大 AI 代理陣營與 2027 戰略選型決策引導器。
+tags: [xr, spatial-computing, vision-pro, meta-quest, android-xr, ai-agent, interactive-guide]
+extra_css: /assets/css/xr-spatial-guide.css
+extra_js: /assets/js/xr-spatial-guide.js
+---
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" defer></script>
+
+<div id="xr-guide-root">
+
+  <!-- 章節快速導覽與行動按鈕 -->
+  <nav class="xr-jumpbar" aria-label="報告章節導覽">
+    <div class="xr-jumpbar__links">
+      <a class="xr-jumpbar__link" href="#market">01 市場與財務</a>
+      <a class="xr-jumpbar__link" href="#hardware">02 硬體規格對比</a>
+      <a class="xr-jumpbar__link" href="#os-dev">03 作業系統與開發</a>
+      <a class="xr-jumpbar__link" href="#privacy">04 隱私攻防</a>
+      <a class="xr-jumpbar__link" href="#ai-guide">05 AI 代理與選型</a>
+    </div>
+    <div class="xr-jumpbar__actions">
+      <a class="xr-btn-primary" href="#hardware">比較 10 款裝置規格</a>
+      <a class="xr-link-more" href="#ai-guide">2027 採購選型矩陣</a>
+    </div>
+  </nav>
+
+  <!-- 核心指標 KPI -->
+  <section class="xr-figure-grid" aria-label="核心產業數據">
+    <div class="xr-figure xr-reveal">
+      <div class="xr-figure__label">無螢幕眼鏡出貨佔比</div>
+      <div class="xr-figure__value">70.3%</div>
+      <div class="xr-figure__caption">IDC 2026 Q2 統計，較前一年同期大增 8.4 個百分點</div>
+    </div>
+    <div class="xr-figure xr-reveal">
+      <div class="xr-figure__label">眼鏡與頭顯出貨比例</div>
+      <div class="xr-figure__value">5.47 : 1</div>
+      <div class="xr-figure__caption">全體眼鏡約 299.9 萬副，傳統 VR／MR 頭顯僅 54.8 萬台</div>
+    </div>
+    <div class="xr-figure xr-reveal">
+      <div class="xr-figure__label">Meta VR Glasses 上頭重量</div>
+      <div class="xr-figure__value xr-figure__value--ochre">100 g</div>
+      <div class="xr-figure__caption">鎂合金無風扇分體設計，較 Vision Pro M5 減輕 87.5%</div>
+    </div>
+    <div class="xr-figure xr-reveal">
+      <div class="xr-figure__label">PICO Space Pro 透視延遲</div>
+      <div class="xr-figure__value xr-figure__value--ochre">8 ms</div>
+      <div class="xr-figure__caption">自研 Luna 協處理器搭配 45.82 PPD 中心解析度</div>
+    </div>
+  </section>
+
+  <!-- Section 1: Market Bifurcation, Financial Reality, Memory Inflation -->
+  <section id="market" class="xr-band xr-band--subtle">
+    <div class="xr-head xr-reveal">
+      <span class="xr-eyebrow">01 · 市場版圖與財務實相</span>
+      <h2 class="xr-head__title">同一季為何出現 +35.3% 與 −38.7%？解開統計口徑與記憶體通膨真相</h2>
+      <p class="xr-head__lede">
+        是否納入無螢幕 AI 眼鏡，決定了 XR 市場看似高歌猛進或陷入寒冬。與此同時，AI 伺服器搶單推升 DRAM 成本，引發了罕見的頭顯上市後逆勢漲價潮。
+      </p>
+    </div>
+
+    <div class="xr-control-bar" role="tablist" aria-label="市場分析視角切換">
+      <div class="xr-segmented-track">
+        <button type="button" class="xr-seg-btn is-active" role="tab" aria-selected="true" data-market-view="scope">口徑落差與成長率</button>
+        <button type="button" class="xr-seg-btn" role="tab" aria-selected="false" data-market-view="share">廠商市佔版圖</button>
+        <button type="button" class="xr-seg-btn" role="tab" aria-selected="false" data-market-view="price">記憶體通膨漲價潮</button>
+        <button type="button" class="xr-seg-btn" role="tab" aria-selected="false" data-market-view="finance">Reality Labs 虧損與資本支出</button>
+      </div>
+    </div>
+
+    <div class="xr-bento-2col">
+      <div class="xr-tile xr-reveal">
+        <h3 class="xr-tile__title" id="market-chart-title">研調機構統計口徑與年增率對比（2026）</h3>
+        <p class="xr-tile__sub" id="market-chart-sub">納入無螢幕智慧眼鏡後，2026 上半年呈現 +70.5% 爆發；僅計顯示型頭顯與眼鏡則轉為負成長。</p>
+        <div class="xr-chart-box">
+          <canvas id="marketChart" aria-label="XR 市場統計數據水平柱狀圖"></canvas>
+        </div>
+      </div>
+
+      <div class="xr-tile xr-reveal">
+        <h3 class="xr-tile__title" id="market-insight-title">關鍵數據判讀</h3>
+        <p class="xr-tile__sub" id="market-insight-sub">未標註統計定義的市場新聞極易誤導戰略判斷。</p>
+        <div class="xr-metric-list" id="market-insight-list"></div>
+      </div>
+    </div>
+
+    <div class="xr-disclosure xr-reveal">
+      <h4>證據邊界與資料限制說明</h4>
+      <p>
+        1. Apple 官方並未揭露 Vision Pro 單眼解析度、視場角（FOV）、角像素密度（PPD）或分產品線營收；Meta 亦未於官方對比頁載明 Meta VR Glasses 算力盒最終重量、完整儲存容量與美國以外售價。2. 個別彙整網站曾列示 2025 年 Meta 內部智慧眼鏡營收 21.5 億美元與 Quest 硬體 6.6 億美元，惟兩者加總已超逾官方 Reality Labs 全年總營收 22.7 億美元，應屬統計誤植，本報告不予採信。3. Counterpoint 已示警若中美貿易關稅未降溫，將下修後續 XR 市場預期。
+      </p>
+    </div>
+  </section>
+
+  <!-- Section 2: Hardware Engineering Trade-offs & Spec Matrix -->
+  <section id="hardware" class="xr-band">
+    <div class="xr-head xr-reveal">
+      <span class="xr-eyebrow">02 · 硬體工程取捨與規格比較</span>
+      <h2 class="xr-head__title">光學物理三角形：清晰度、視野與重量的殘酷交換</h2>
+      <p class="xr-head__lede">
+        Pancake 摺疊光學雖縮薄機身，卻伴隨高光損，迫使旗艦機全面轉向自發光 Micro-OLED。點選下方機型，即時檢視各廠如何取捨視野、PPD 與上頭負擔。
+      </p>
+    </div>
+
+    <div class="xr-bento-equal">
+      <!-- Optical & Weight Interactive Explorer -->
+      <div class="xr-tile xr-reveal">
+        <h3 class="xr-tile__title">視場角（FOV）與中心清晰度互動比較</h3>
+        <p class="xr-tile__sub">外框對比實際可視角度範圍，數據為官方與第三方實測標定。</p>
+
+        <div class="xr-control-bar" style="margin-top:0.85rem;" role="group" aria-label="選擇光學對比機型">
+          <button type="button" class="xr-pill-filter is-active" aria-pressed="true" data-optical-device="vrglasses">Meta VR Glasses</button>
+          <button type="button" class="xr-pill-filter" aria-pressed="false" data-optical-device="picospace">PICO Space Pro</button>
+          <button type="button" class="xr-pill-filter" aria-pressed="false" data-optical-device="avpm5">Vision Pro (M5)</button>
+          <button type="button" class="xr-pill-filter" aria-pressed="false" data-optical-device="galaxyxr">Galaxy XR</button>
+          <button type="button" class="xr-pill-filter" aria-pressed="false" data-optical-device="quest3">Quest 3</button>
+        </div>
+
+        <div class="xr-optical-split">
+          <div class="xr-fov-stage">
+            <svg id="fov-svg" viewBox="0 0 280 210" width="100%" height="200" role="img" aria-label="視場角範圍比較圖">
+              <rect x="20" y="15" width="240" height="180" rx="14" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 4"></rect>
+              <text x="28" y="33" fill="#64748B" font-size="11" font-family="Noto Sans TC, sans-serif">參照最大視野：109° H × 100° V</text>
+              <rect id="fov-rect" x="63" y="45" width="154" height="119" rx="10" fill="rgba(22, 36, 71, 0.12)" stroke="#162447" stroke-width="2.2"></rect>
+              <text id="fov-label-deg" x="140" y="102" text-anchor="middle" fill="#1D2433" font-size="16" font-weight="700" font-family="JetBrains Mono, Noto Sans TC, sans-serif">70° H × 66° V</text>
+              <text id="fov-label-name" x="140" y="124" text-anchor="middle" fill="#162447" font-size="11.5" font-weight="600" font-family="Noto Sans TC, sans-serif">Meta VR Glasses（對角社群估 ~87°）</text>
+            </svg>
+          </div>
+
+          <div class="xr-metric-list" style="margin-top:0;">
+            <div class="xr-metric-item">
+              <div class="xr-metric-item__head">
+                <span class="xr-metric-item__title">角像素密度（PPD）</span>
+                <span class="xr-metric-item__val" id="opt-ppd">37 PPD</span>
+              </div>
+              <div class="xr-bar-track"><div class="xr-bar-fill" id="opt-ppd-bar" style="width: 81%;"></div></div>
+            </div>
+            <div class="xr-metric-item">
+              <div class="xr-metric-item__head">
+                <span class="xr-metric-item__title">上頭重量（不含外接盒）</span>
+                <span class="xr-metric-item__val" id="opt-weight">約 100 g</span>
+              </div>
+              <div class="xr-bar-track"><div class="xr-bar-fill xr-bar-fill--ochre" id="opt-weight-bar" style="width: 13%;"></div></div>
+            </div>
+            <div class="xr-metric-item">
+              <div class="xr-metric-item__head">
+                <span class="xr-metric-item__title">設計取捨評析</span>
+              </div>
+              <p class="xr-metric-item__desc" id="opt-note">
+                為在約 100 公克開放式鏡框內達成媲美 Vision Pro 的 37 PPD 銳利度，將視野壓縮至 70°×66°。巴哈姆特等社群實測模擬後直呼接近「顯微鏡視角」，專為私人巨幕與辦公而生。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Architecture Breakthroughs -->
+      <div class="xr-tile xr-reveal">
+        <h3 class="xr-tile__title">異質雙晶片、注視點串流與無損連接</h3>
+        <p class="xr-tile__sub">雙眼 2,728 萬像素（Quest 3 的 2.99 倍）迫使系統架構重新分工。</p>
+
+        <div class="xr-metric-list">
+          <div class="xr-metric-item">
+            <div class="xr-metric-item__head">
+              <span class="xr-metric-item__title">1. 專責協處理器降延遲</span>
+              <span class="xr-chip">8 ms – 12 ms</span>
+            </div>
+            <p class="xr-metric-item__desc">
+              Apple Vision Pro 以 M5 搭配 R1 晶片達成 12ms 光子到光子透視延遲；PICO Space Pro 更以 3nm Snapdragon Elite 結合自研 PICO Luna 晶片將延遲壓至 8ms（低光 10ms），並整合 1ms 眼追驅動壓電式 TLens 自動對焦，解決近看手機文字模糊的痛點。
+            </p>
+          </div>
+          <div class="xr-metric-item">
+            <div class="xr-metric-item__head">
+              <span class="xr-metric-item__title">2. 分體式架構減重幅度</span>
+              <span class="xr-chip xr-chip--green">減輕 48.7% – 87.5%</span>
+            </div>
+            <p class="xr-metric-item__desc">
+              PICO Space Pro（264g）較 Quest 3（515g）輕 48.7%、較 Vision Pro M5（750–800g）輕 64.8% 至 67.0%；Meta VR Glasses（100g）更分別輕 80.6% 與 86.7%–87.5%，代價是隨身需拖帶 100Gbps 光纖與散熱算力盒。
+            </p>
+          </div>
+          <div class="xr-metric-item">
+            <div class="xr-metric-item__head">
+              <span class="xr-metric-item__title">3. 注視點串流與 DisplayPort 復興</span>
+              <span class="xr-chip xr-chip--ochre">無壓縮剛需</span>
+            </div>
+            <p class="xr-metric-item__desc">
+              Valve Steam Frame 藉 2 顆眼追鏡頭驅動 250 Mbps 6GHz 注視點串流；visionOS 27 整合 NVIDIA CloudXR。同時 Meta VR Glasses、PICO Space Pro（支援 4K 90Hz HDR10）與 VIVE Focus Vision 全面回歸有線 DisplayPort 直連。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full 10-Device Spec Matrix -->
+    <div class="xr-subhead-block">
+      <h3>全陣容 10 款裝置規格實測矩陣</h3>
+      <p>點選（或使用鍵盤 Enter／空白鍵）任一裝置列，下方將即時展開完整配重、視力矯正隱藏成本與媒體實測限制。</p>
+    </div>
+
+    <div class="xr-control-bar" role="group" aria-label="裝置規格篩選">
+      <button type="button" class="xr-pill-filter is-active" aria-pressed="true" data-device-filter="all">全部裝置（10）</button>
+      <button type="button" class="xr-pill-filter" aria-pressed="false" data-device-filter="flagship">旗艦與分體式架構（4）</button>
+      <button type="button" class="xr-pill-filter" aria-pressed="false" data-device-filter="mainstream">主流一體機與雙模（6）</button>
+      <button type="button" class="xr-pill-filter" aria-pressed="false" data-device-filter="eyetrack">具眼動追蹤</button>
+      <button type="button" class="xr-pill-filter" aria-pressed="false" data-device-filter="dp">支援 DisplayPort 直連</button>
+    </div>
+
+    <div class="xr-table-scroll xr-reveal">
+      <table class="xr-spec-table">
+        <thead>
+          <tr>
+            <th>裝置型號</th>
+            <th>形態與定位</th>
+            <th>參考售價</th>
+            <th>面板與單眼解析度</th>
+            <th>視野／PPD</th>
+            <th>核心晶片／RAM</th>
+            <th>上頭重（外接）</th>
+            <th>透視與眼追</th>
+          </tr>
+        </thead>
+        <tbody id="spec-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="xr-detail-panel xr-reveal" id="device-detail-panel" aria-live="polite">
+      <div class="xr-detail-panel__head">
+        <div>
+          <span class="xr-chip" id="detail-badge">旗艦空間運算</span>
+          <h3 class="xr-tile__title xr-tile__title--lg" id="detail-name" style="margin-top:0.45rem;">Apple Vision Pro (M5)</h3>
+        </div>
+        <span class="xr-tile__sub" id="detail-release">2025/10 美國首發，2025/11 台灣開賣</span>
+      </div>
+      <div class="xr-detail-grid" id="detail-kvs"></div>
+      <div class="xr-inset-box" style="margin-top:0.95rem;">
+        <div class="xr-kv-label">配戴舒適度、視力矯正成本與實測限制</div>
+        <p class="xr-metric-item__desc" id="detail-ergo"></p>
+      </div>
+    </div>
+
+    <div class="xr-disclosure xr-reveal">
+      <h4>舒適度實測的跨品牌證據缺口</h4>
+      <p>
+        目前公開技術資料中，針對各機種風扇運作分貝數（dBA）、貼臉表面溫升曲線（°C）、密閉環境鏡片起霧率，以及長期使用引發的視覺調焦輻輳衝突（VAC）生理量化數據，仍缺乏跨品牌的統一獨立實驗室標準化實測。就光學結構而言，表列 10 款市售與發表機型皆採用單一固定焦距鏡片，尚未商業化物理變焦機構，長時間近距閱讀虛擬文字之眼肌疲勞仍是全產業待解課題。
+      </p>
+    </div>
+  </section>
+
+  <!-- Section 3: Five OS Architectures & Development Interoperability -->
+  <section id="os-dev" class="xr-band xr-band--subtle">
+    <div class="xr-head xr-reveal">
+      <span class="xr-eyebrow">03 · 作業系統與開發互通</span>
+      <h2 class="xr-head__title">五大空間作業系統路線分歧，與 OpenXR 1.1 的碎片化現實</h2>
+      <p class="xr-head__lede">
+        Meta 收縮授權、Apple 降低既有內容遷移門檻、Google 統一眼鏡與頭顯、Valve 開放完整 Linux 桌面，而 PICO OS 6 則把渲染上移至系統層。
+      </p>
+    </div>
+
+    <div class="xr-control-bar" role="tablist" aria-label="五大作業系統架構切換">
+      <div class="xr-segmented-track">
+        <button type="button" class="xr-seg-btn is-active" role="tab" aria-selected="true" data-os-key="horizon">Meta Horizon OS</button>
+        <button type="button" class="xr-seg-btn" role="tab" aria-selected="false" data-os-key="visionos">Apple visionOS 27</button>
+        <button type="button" class="xr-seg-btn" role="tab" aria-selected="false" data-os-key="androidxr">Google Android XR</button>
+        <button type="button" class="xr-seg-btn" role="tab" aria-selected="false" data-os-key="steamos">Valve SteamOS 3</button>
+        <button type="button" class="xr-seg-btn" role="tab" aria-selected="false" data-os-key="picoos">PICO OS 6</button>
+      </div>
+    </div>
+
+    <div class="xr-tile xr-reveal" id="os-stage">
+      <div class="xr-detail-panel__head">
+        <div>
+          <span class="xr-chip" id="os-chip">客製化 Android（Chromium M146）</span>
+          <h3 class="xr-tile__title xr-tile__title--lg" id="os-title" style="margin-top:0.45rem;">Meta Horizon OS</h3>
+        </div>
+        <div>
+          <div class="xr-kv-label">第三方硬體授權政策</div>
+          <div class="xr-kv-val" id="os-oem">已暫緩（確認中止華碩、聯想 VR 合作）</div>
+        </div>
+      </div>
+
+      <div class="xr-detail-grid" id="os-metrics"></div>
+
+      <div class="xr-bento-equal" style="margin-top:1rem;">
+        <div class="xr-inset-box">
+          <div class="xr-kv-label">商店抽成與商業模式轉折</div>
+          <p class="xr-metric-item__desc" id="os-store"></p>
+        </div>
+        <div class="xr-inset-box">
+          <div class="xr-kv-label">2026 核心演進與工程考驗</div>
+          <p class="xr-metric-item__desc" id="os-evolve"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Developer Toolchain & OpenXR 1.1 Cards -->
+    <div class="xr-card-grid">
+      <div class="xr-tile xr-reveal">
+        <span class="xr-chip">原生 SDK 與引擎</span>
+        <h3 class="xr-tile__title" style="margin-top:0.55rem;">跨平台 3D 工具鏈版圖</h3>
+        <p class="xr-metric-item__desc" style="margin-bottom:0.65rem;">
+          Unity 6（PolySpatial 融入 visionOS Shared Space）仍是商用主力；Unreal Engine 5.9 於 12 月加入實驗性高斯潑濺與網頁匯出；開源 Godot 則於 2026 年同步取得 Android XR 與 visionOS 原生支援（含 PS VR2 Sense 控制器）。
+        </p>
+        <p class="xr-metric-item__desc">
+          Apple Reality Composer Pro 3 整合 AI 助理與 Create ML 跨 iPhone 物件追蹤；Google 以 Jetpack XR SDK（SceneCore／ARCore 8 月 Beta）降低 Android 團隊轉型門檻。
+        </p>
+      </div>
+
+      <div class="xr-tile xr-reveal">
+        <span class="xr-chip xr-chip--ochre">標準化真相</span>
+        <h3 class="xr-tile__title" style="margin-top:0.55rem;">OpenXR 1.1 與擴充碎片化</h3>
+        <p class="xr-metric-item__desc" style="margin-bottom:0.65rem;">
+          OpenXR 1.1 已獲 Android XR、PICO、SteamVR、HTC、Magic Leap 認證（Meta Quest 採 OpenXR 1.0；Apple 不原生運行）。但進階 MR 仍高度依賴供應商專屬擴充。
+        </p>
+        <p class="xr-metric-item__desc">
+          例如 XR_ANDROID_eye_tracking、XR_EXT_spatial_container（須宣告 FULL_SPACE_MANAGED）與 XR_FB_composition_layer_settings。開發規範要求必須於執行期查詢 runtime 能力，不可依賴系統版本號分支。
+        </p>
+      </div>
+
+      <div class="xr-tile xr-reveal">
+        <span class="xr-chip xr-chip--green">零安裝公倍數</span>
+        <h3 class="xr-tile__title" style="margin-top:0.55rem;">WebXR 與 3D 資產管線匯流</h3>
+        <p class="xr-metric-item__desc" style="margin-bottom:0.65rem;">
+          2026 年底 WebXR 已全面涵蓋 Android XR Chrome、Meta Chromium M146、visionOS 27 Web Environments 與 SteamOS 0.5，成為行銷展示與電商預覽的最小公倍數。
+        </p>
+        <p class="xr-metric-item__desc">
+          資產格式則由 Apple USDZ／OpenUSD、Android XR 主力 glTF 2.0 與 PICO 4DGS 動態體積影片並行；高階企業與工業協作普遍透過 NVIDIA Omniverse Spatial／CloudXR 串流。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Privacy, Biometrics & Social Acceptance -->
+  <section id="privacy" class="xr-band">
+    <div class="xr-head xr-reveal">
+      <span class="xr-eyebrow">04 · 隱私政策與公共場域反彈</span>
+      <h2 class="xr-head__title">瞳孔洩漏潛意識、眼鏡惹議「偷拍」：三大陣營的安全防線對決</h2>
+      <p class="xr-head__lede">
+        XR 感測器同時朝內讀取生物特徵、朝外拍攝公共空間。2026 年從瑞典外包審核風波到美國 185.9 億美元兒少訴訟和解，隱私治理已成生死線。
+      </p>
+    </div>
+
+    <div class="xr-control-bar" role="tablist" aria-label="隱私衝突維度">
+      <div class="xr-segmented-track">
+        <button type="button" class="xr-seg-btn is-active" role="tab" aria-selected="true" data-privacy-tab="gaze">注意力與生物特徵</button>
+        <button type="button" class="xr-seg-btn" role="tab" aria-selected="false" data-privacy-tab="youth">透視 API 與兒少漏洞</button>
+        <button type="button" class="xr-seg-btn" role="tab" aria-selected="false" data-privacy-tab="bystander">路人偷拍與肯亞審核風暴</button>
+        <button type="button" class="xr-seg-btn" role="tab" aria-selected="false" data-privacy-tab="google">Google 自廢武功防線</button>
+      </div>
+    </div>
+
+    <div class="xr-tile xr-reveal" id="privacy-focus-card">
+      <div class="xr-bento-2col">
+        <div>
+          <span class="xr-chip xr-chip--ochre" id="priv-tag">結構性衝突 01</span>
+          <h3 class="xr-tile__title xr-tile__title--lg" id="priv-title" style="margin-top:0.5rem;">注意力主權：Apple 系統層阻隔 vs Valve 強制授權</h3>
+          <p class="xr-metric-item__desc" id="priv-desc" style="margin-top:0.6rem;font-size:0.92rem;line-height:1.75;"></p>
+        </div>
+        <div class="xr-inset-box">
+          <div class="xr-kv-label">關鍵事實與法規警訊</div>
+          <div class="xr-metric-list" id="priv-facts" style="margin-top:0.55rem;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="xr-table-scroll xr-reveal">
+      <table class="xr-spec-table">
+        <thead>
+          <tr>
+            <th>隱私與資安維度</th>
+            <th>Apple（Vision Pro／2027 眼鏡）</th>
+            <th>Meta（Quest／Ray-Ban 眼鏡）</th>
+            <th>Google（Android XR）</th>
+            <th>Valve／PICO</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>虹膜與生物特徵</strong></td>
+            <td>Optic ID 加密鎖於本機 Secure Enclave，永不離機</td>
+            <td>曾遭伊利諾州 BIPA 生物辨識集體訴訟（每項求償 5,000 美元）</td>
+            <td>Galaxy XR 支援虹膜辨識解鎖與密碼輸入</td>
+            <td>Steam Frame 無虹膜；PICO Space Pro 支援頭顯掃碼支付</td>
+          </tr>
+          <tr>
+            <td><strong>眼動原始數據</strong></td>
+            <td>系統合成器隔離：App 僅獲點擊結果，連 Apple 亦無法取連續軌跡</td>
+            <td>Quest 3／3S 無眼追；VR Glasses 支援眼追（社群疑慮監控風險）</td>
+            <td>OpenXR 以 XR_ANDROID_eye_tracking 權限控管</td>
+            <td>SteamVR 2.19.1 Beta 起，分享眼追數據前強制詢問授權</td>
+          </tr>
+          <tr>
+            <td><strong>透視相機存取</strong></td>
+            <td>App Store 全面禁用；空間網格加密存本機</td>
+            <td>v74–v209 開放 Camera2 PCA（開發者工具安裝恐繞過家長限制）</td>
+            <td>透過 Android 執行期權限嚴格控管相機存取</td>
+            <td>Steam Frame 預設單色透視；PICO 配雙 12MP RGB 拍攝</td>
+          </tr>
+          <tr>
+            <td><strong>旁觀者防偷拍設計</strong></td>
+            <td>EyeSight 錄影白光；傳 2027 眼鏡採端側運算與禁人臉辨識等 4 防線</td>
+            <td>前向 LED＋防遮擋更新；早期遭貼紙破解引發多地場館禁用</td>
+            <td>防遮擋 LED＋紅標實體斷電開關＋路人自動打碼＋四麥濾音</td>
+            <td>全罩式頭顯外觀顯眼，街頭隱蔽偷拍風險低於日常眼鏡</td>
+          </tr>
+          <tr>
+            <td><strong>AI 訓練與底層漏洞</strong></td>
+            <td>Private Cloud Compute 供獨立驗證不留存；2026 年仍修補 APFS 與核心漏洞</td>
+            <td>私密畫面傳外包肯亞人工審核；面臨加州路人訴訟與荷蘭求停售</td>
+            <td>API 全面封殺社群直播與人臉辨識；承諾畫面不存檔、不訓 AI</td>
+            <td>公開資料未見針對 Steam Frame／PICO 之獨立隱私集體訴訟</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 5: AI Agents, 3 Pillars & 2027 Recommender -->
+  <section id="ai-guide" class="xr-band xr-band--subtle">
+    <div class="xr-head xr-reveal">
+      <span class="xr-eyebrow">05 · AI Agent 生態與 2027 選型指南</span>
+      <h2 class="xr-head__title">從被動問答走向跨平台空間代理：四大陣營架構對決</h2>
+      <p class="xr-head__lede">
+        AI Agent 結合第一人稱視角，卻也引爆電商「去中間化」封鎖戰與超級權限資安焦慮。台灣企業 AI Agent 專案數於 2026 年前九月激增至 871 家，64% 選擇地端部署。
+      </p>
+    </div>
+
+    <!-- 4 AI Agents Bento Grid -->
+    <div class="xr-card-grid">
+      <div class="xr-tile xr-reveal">
+        <span class="xr-chip">雲端無頭瀏覽器＋MCP</span>
+        <h3 class="xr-tile__title" style="margin-top:0.55rem;">Meta Muse</h3>
+        <p class="xr-tile__sub">2026/12/10 登台；Power 版 NT$3,299（30 億 tokens）</p>
+        <div class="xr-metric-list">
+          <div class="xr-metric-item">
+            <p class="xr-metric-item__desc"><strong>架構與夥伴：</strong>Muse Secure VM 雲端虛擬機＋Sentinel 監控；台灣串接 momo、PChome、蝦皮、長榮、KKday、Klook 等；即將登陸眼鏡與 VR Glasses。</p>
+          </div>
+          <div class="xr-metric-item">
+            <p class="xr-metric-item__desc"><strong>核心阻力：</strong>美加 6 週破千萬帳戶但算力高昂尚未獲利（需降本 10 倍以上）；遭亞馬遜封鎖存取；曾爆對話遭公開搜尋疑慮。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="xr-tile xr-reveal">
+        <span class="xr-chip xr-chip--green">App Intents＋端側推論</span>
+        <h3 class="xr-tile__title" style="margin-top:0.55rem;">Apple Siri AI</h3>
+        <p class="xr-tile__sub">iOS 27.3／visionOS 27 測試中；繁中新版時程待公布</p>
+        <div class="xr-metric-list">
+          <div class="xr-metric-item">
+            <p class="xr-metric-item__desc"><strong>架構與夥伴：</strong>自研端側模型＋Google 模型合作＋Private Cloud Compute；2026/11 開放 App Intents Beta，備戰 2027 年 N50 無螢幕智慧眼鏡。</p>
+          </div>
+          <div class="xr-metric-item">
+            <p class="xr-metric-item__desc"><strong>核心阻力：</strong>高度依賴第三方 App 主動串接 App Intents（叫車、訂位、點咖啡）；完整系統層送審預計 2027 春季才開放。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="xr-tile xr-reveal">
+        <span class="xr-chip">多模態直通＋個人脈絡</span>
+        <h3 class="xr-tile__title" style="margin-top:0.55rem;">Google Gemini Agent</h3>
+        <p class="xr-tile__sub">Gemini Task 免費登台；Gemini Agent 首波 4 國代打電話</p>
+        <div class="xr-metric-list">
+          <div class="xr-metric-item">
+            <p class="xr-metric-item__desc"><strong>架構與夥伴：</strong>系統直通相機麥克風，最短閉環串聯 Gmail、日曆與 Google Pay；預載於 Galaxy XR（贈 AI Pro）與 Android XR 眼鏡。</p>
+          </div>
+          <div class="xr-metric-item">
+            <p class="xr-metric-item__desc"><strong>核心阻力：</strong>面對 OpenAI Skydive 等競品壓力；Google 搜尋廣告連動引發信任折價，硬體隔離 Private AI Compute 尚待上線。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="xr-tile xr-reveal">
+        <span class="xr-chip xr-chip--ochre">語音支付＋AIGC 3D</span>
+        <h3 class="xr-tile__title" style="margin-top:0.55rem;">ByteDance 豆包＋Seedance</h3>
+        <p class="xr-tile__sub">中國首發；Seedance Space 年費人民幣 948–5,988 元</p>
+        <div class="xr-metric-list">
+          <div class="xr-metric-item">
+            <p class="xr-metric-item__desc"><strong>架構與夥伴：</strong>豆包喚醒（頭顯掃碼＋支付寶免密）結合雲端 Token 生成 4K–8K 180° 3D 影片，深度綁定騰訊、愛奇藝、抖音生態。</p>
+          </div>
+          <div class="xr-metric-item">
+            <p class="xr-metric-item__desc"><strong>核心阻力：</strong>8K 3D 影音生成算力成本高昂；出海歐美市場需跨越嚴格資料合規與在地內容生態隔閡。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 Application Pillars -->
+    <div class="xr-card-grid">
+      <div class="xr-tile xr-reveal">
+        <span class="xr-chip">支柱一</span>
+        <h3 class="xr-tile__title" style="margin-top:0.5rem;">遊戲市場雙軌裂解</h3>
+        <p class="xr-metric-item__desc">
+          一端為 Quest 年輕玩家的免費社交微交易（《Animal Company》、《UG》）；另一端為 Steam Frame／PICO 的 6GHz／DP 硬核 PCVR。Meta 亦坦言 VR Glasses 遊戲退居觀影之後，首發主打逾 75 款裸手坐姿輕遊戲。
+        </p>
+      </div>
+      <div class="xr-tile xr-reveal">
+        <span class="xr-chip">支柱二</span>
+        <h3 class="xr-tile__title" style="margin-top:0.5rem;">私人巨幕影院與 AIGC</h3>
+        <p class="xr-metric-item__desc">
+          Micro-OLED 與 Dolby Vision 使隨身百吋影院成為最高黏著度場景：Vision Pro 樹立 24/30fps 無抖動標竿、Quest 上線逾 60 部 Disney+ 3D 電影、PICO Story 藉 Seedance Space 試圖以 AIGC 每日擴充 1 小時 3D 內容。
+        </p>
+      </div>
+      <div class="xr-tile xr-reveal">
+        <span class="xr-chip">支柱三</span>
+        <h3 class="xr-tile__title" style="margin-top:0.5rem;">企業採購韌性與商用真空</h3>
+        <p class="xr-metric-item__desc">
+          中國湧現機器人遙操作與 AI 訓練數據採集訂單，土木 BIM／GIS 數位孿生與 Apple 醫療手術導航持續落地；惟 Meta 2026 年 2 月終止 Quest for Business，使歐美訓練機構面臨無 MDM／Kiosk 管理的真空。
+        </p>
+      </div>
+    </div>
+
+    <!-- Interactive Buyer & Strategy Recommender -->
+    <div class="xr-subhead-block">
+      <h3>2027 戰略選型決策引導器</h3>
+      <p>選擇您的採購情境或研發角色，即時檢視推薦機種、核心決策依據與 2027 年關鍵風險指標。</p>
+    </div>
+
+    <div class="xr-control-bar" role="group" aria-label="2027 選型情境切換">
+      <button type="button" class="xr-pill-filter is-active" aria-pressed="true" data-scenario-key="gaming">消費級 VR 遊戲與娛樂</button>
+      <button type="button" class="xr-pill-filter" aria-pressed="false" data-scenario-key="pcvr">硬核 PCVR 與 Steam 雙棲</button>
+      <button type="button" class="xr-pill-filter" aria-pressed="false" data-scenario-key="cinema">4K 私人巨幕與多螢幕辦公</button>
+      <button type="button" class="xr-pill-filter" aria-pressed="false" data-scenario-key="dev">XR 軟體開發與工作室</button>
+      <button type="button" class="xr-pill-filter" aria-pressed="false" data-scenario-key="enterprise">企業訓練、醫療與機器人</button>
+    </div>
+
+    <div class="xr-tile xr-reveal" id="scenario-card">
+      <div class="xr-bento-2col">
+        <div>
+          <span class="xr-chip" id="sc-badge">消費級主流 VR 遊戲與健身</span>
+          <h3 class="xr-tile__title xr-tile__title--lg" id="sc-rec" style="margin-top:0.5rem;">Meta Quest 3（512GB）或 Quest 3S</h3>
+          <p class="xr-metric-item__desc" id="sc-why" style="margin-top:0.6rem;font-size:0.92rem;line-height:1.75;"></p>
+        </div>
+        <div class="xr-inset-box">
+          <div class="xr-kv-label">主要風險與 2027 觀察重點</div>
+          <p class="xr-metric-item__desc" id="sc-risk" style="margin-bottom:0.85rem;"></p>
+          <div class="xr-kv-label">隱藏配件與合規提醒</div>
+          <p class="xr-metric-item__desc" id="sc-hidden"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full Matrix Summary Table -->
+    <div class="xr-table-scroll xr-reveal">
+      <table class="xr-spec-table">
+        <thead>
+          <tr>
+            <th>目標受眾與採購情境</th>
+            <th>優先評估平台與機種</th>
+            <th>核心決策依據</th>
+            <th>主要風險與 2027 觀察重點</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>消費級主流 VR 遊戲與健身</strong></td>
+            <td>Meta Quest 3（美 599.99 美元）或 Quest 3S</td>
+            <td>內容庫最龐大、Horizon+ 具價值、兼顧高性價比全彩 MR 與 PC 串流</td>
+            <td>記憶體漲價拉高門檻、標配頭帶須升級、商店轉向免費社交遊戲</td>
+          </tr>
+          <tr>
+            <td><strong>硬核 PCVR 與平面 Steam 雙棲</strong></td>
+            <td>Valve Steam Frame（美 1,059 美元起）或觀望 PICO Space Pro</td>
+            <td>專用 6GHz Foveated Streaming 與開放桌面；PICO 具原生 DP 4K Micro-OLED</td>
+            <td>Steam Frame 僅單色透視且初期有 Bug；PICO 海外定價與生態未定</td>
+          </tr>
+          <tr>
+            <td><strong>私人 4K 巨幕影院與多螢幕辦公</strong></td>
+            <td>Apple Vision Pro (M5)、Galaxy XR，或觀望 Meta VR Glasses</td>
+            <td>Vision Pro 手眼互動與隱私最佳；Galaxy XR 約半價且像素更高</td>
+            <td>Vision Pro 重 750–800g 且美通路緊縮；VR Glasses 須驗 70° 窄 FOV</td>
+          </tr>
+          <tr>
+            <td><strong>XR 軟體開發者與內容工作室</strong></td>
+            <td>OpenXR 1.1＋Unity 6／Godot；高階 3D／醫療並行 visionOS 27</td>
+            <td>單一代碼庫橫跨 Android XR、Quest、PICO 與 Steam Frame，降單一平台風險</td>
+            <td>須處理 OpenXR 擴充碎片化與 Full Space 容器要求；提早支援 App Intents／MCP</td>
+          </tr>
+          <tr>
+            <td><strong>企業訓練、數位孿生與機器人</strong></td>
+            <td>Vision Pro（醫療）、PICO 4 Ultra／Space Pro（機器人）、VIVE Focus Vision</td>
+            <td>自動 IPD 輪替、無損 DisplayPort 或企業方案，利於資料主權與地端部署</td>
+            <td>Meta 已終止 Quest for Business 致缺官方 MDM／Kiosk；留意歐美合規監管</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 資料來源與方法說明 -->
+  <section class="xr-disclosure xr-reveal" aria-label="資料來源與方法說明">
+    <h4>資料來源與方法說明</h4>
+    <p>
+      本互動報告內容彙整自 2026 年 12 月止之公開產業報告與官方技術文件，包含 IDC 全球 AR／VR 頭顯與全品類追蹤報告、Counterpoint Research 季度追蹤、Omdia 顯示裝置報告、Meta 2026 Q3 官方財報與 Horizon OS 開發者文件、Apple Newsroom 與 visionOS 27 技術／安全公告、Google Android XR 開發者文件、Valve Steam 硬體調查與 Steam Frame 規格、PICO OS 6 發表資料、APMIC《2026 企業 AI 趨勢報告》、農業部農村水保署技術電子報，以及 Wired、Tom's Guide、UploadVR、彭博（Bloomberg）與 Svenska Dagbladet 等媒體實測與調查報導。所有未獲原廠公開之規格或推測數據，均已於對應欄位明確標示來源屬性。
+    </p>
+  </section>
+
+</div>
