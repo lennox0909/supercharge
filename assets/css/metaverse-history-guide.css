@@ -1,0 +1,704 @@
+/* ==========================================================================
+   Metaverse Rise & Fall (2021–2026) Interactive Guide — Supercharge Theme
+   Scoped under #meta-history-root; inherits tokens from assets/css/main.css
+   ========================================================================== */
+
+.guide-wide {
+  padding-block: clamp(2rem, 4vw, 3.25rem);
+}
+
+#meta-history-root {
+  --mh-rose: #B91C1C;
+  --mh-rose-bg: #FEF2F2;
+  --mh-rose-border: #FECACA;
+  --mh-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+
+#meta-history-root * {
+  min-width: 0;
+}
+
+/* Quick Chapter Jump Bar */
+.mh-jumpbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.85rem 1.05rem;
+  background-color: var(--paper-elevated);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+}
+
+.mh-jumpbar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0.3rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--rule-strong);
+  background-color: var(--paper);
+  color: var(--ink-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 140ms var(--mh-ease-out), color 140ms var(--mh-ease-out), border-color 140ms var(--mh-ease-out);
+}
+
+.mh-jumpbar a:hover {
+  background-color: var(--indigo-cloth);
+  border-color: var(--indigo-cloth);
+  color: var(--indigo-text);
+}
+
+/* 4-KPI Metric Strip */
+.mh-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.mh-kpi {
+  padding: 1.1rem 1.15rem;
+  background-color: var(--paper-elevated);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  border-top: 3px solid var(--indigo-cloth);
+}
+
+.mh-kpi--rose {
+  border-top-color: var(--mh-rose);
+}
+
+.mh-kpi--ochre {
+  border-top-color: var(--ochre);
+}
+
+.mh-kpi--green {
+  border-top-color: var(--evergreen-fg);
+}
+
+.mh-kpi__label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.mh-kpi__value {
+  margin: 0.3rem 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--indigo-cloth);
+  font-variant-numeric: tabular-nums;
+}
+
+.mh-kpi--rose .mh-kpi__value {
+  color: var(--mh-rose);
+}
+
+.mh-kpi--ochre .mh-kpi__value {
+  color: var(--ochre);
+}
+
+.mh-kpi--green .mh-kpi__value {
+  color: var(--evergreen-fg);
+}
+
+.mh-kpi__note {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+/* Chapter Section Container */
+.mh-section {
+  scroll-margin-top: 5.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  padding: clamp(1.35rem, 3vw, 2.2rem);
+  background-color: var(--paper-elevated);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+}
+
+.mh-section--subtle {
+  background-color: var(--paper-subtle);
+}
+
+.mh-section__head {
+  padding-bottom: 0.9rem;
+  border-bottom: 2px solid var(--indigo-cloth);
+}
+
+.mh-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ochre);
+  margin-bottom: 0.25rem;
+}
+
+.mh-section__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+
+.mh-subhead {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 1.7vw, 1.32rem);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  scroll-margin-top: 5.5rem;
+}
+
+.mh-h4 {
+  margin: 0.35rem 0 0;
+  padding-left: 0.7rem;
+  border-left: 3px solid var(--indigo-cloth);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.mh-h4--rose {
+  border-left-color: var(--mh-rose);
+}
+
+.mh-h4--green {
+  border-left-color: var(--evergreen-fg);
+}
+
+.mh-copy {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: var(--ink-secondary);
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+
+.mh-copy strong {
+  color: var(--ink);
+}
+
+/* Grids & Cards */
+.mh-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.mh-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.mh-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.mh-card {
+  padding: 1.15rem 1.25rem;
+  background-color: var(--paper-subtle);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.mh-section--subtle .mh-card,
+.mh-section--subtle .mh-widget,
+.mh-section--subtle .mh-table-wrap {
+  background-color: var(--paper-elevated);
+}
+
+.mh-card--rose {
+  background-color: var(--mh-rose-bg) !important;
+  border-color: var(--mh-rose-border);
+}
+
+.mh-card--green {
+  background-color: var(--evergreen-bg) !important;
+  border-color: rgba(46, 111, 94, 0.25);
+}
+
+.mh-card--ochre {
+  background-color: var(--budding-bg) !important;
+  border-color: #FDE68A;
+}
+
+.mh-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.mh-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.mh-card__body {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+
+.mh-card__body strong {
+  color: var(--ink);
+}
+
+.mh-list {
+  margin: 0.25rem 0 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.mh-list strong {
+  color: var(--ink);
+}
+
+/* Badges */
+.mh-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.58rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.73rem;
+  font-weight: 700;
+  background-color: var(--paper-elevated);
+  border: 1px solid var(--rule-strong);
+  color: var(--indigo-cloth);
+  white-space: nowrap;
+}
+
+.mh-badge--rose {
+  background-color: var(--mh-rose-bg);
+  border-color: var(--mh-rose-border);
+  color: var(--mh-rose);
+}
+
+.mh-badge--green {
+  background-color: var(--evergreen-bg);
+  border-color: transparent;
+  color: var(--evergreen-fg);
+}
+
+.mh-badge--ochre {
+  background-color: var(--budding-bg);
+  border-color: #FDE68A;
+  color: var(--budding-fg);
+}
+
+/* Interactive Widget Panel */
+.mh-widget {
+  padding: clamp(1.2rem, 2.5vw, 1.75rem);
+  background-color: var(--paper-subtle);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.mh-widget__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.mh-widget__title {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+/* Segmented Tabs */
+.mh-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.28rem;
+  background-color: var(--paper-elevated);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+}
+
+.mh-tab-btn {
+  appearance: none;
+  min-height: 36px;
+  padding: 0.34rem 0.82rem;
+  border-radius: var(--radius-sm);
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-body);
+  font-size: 0.81rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms var(--mh-ease-out), color 140ms var(--mh-ease-out);
+}
+
+.mh-tab-btn:hover {
+  color: var(--ink);
+}
+
+.mh-tab-btn.is-active {
+  background-color: var(--indigo-cloth);
+  color: var(--indigo-text);
+}
+
+/* Timeline Phase Stepper */
+.mh-phase-btn {
+  appearance: none;
+  text-align: left;
+  padding: 0.85rem 0.95rem;
+  background-color: var(--paper-elevated);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: border-color 140ms var(--mh-ease-out), background-color 140ms var(--mh-ease-out);
+}
+
+.mh-phase-btn:hover {
+  border-color: var(--indigo-cloth);
+}
+
+.mh-phase-btn.is-active {
+  background-color: var(--indigo-cloth);
+  border-color: var(--indigo-cloth);
+  color: var(--indigo-text);
+}
+
+.mh-phase-btn__years {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ochre);
+}
+
+.mh-phase-btn.is-active .mh-phase-btn__years {
+  color: var(--ochre-light);
+}
+
+.mh-phase-btn__title {
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.mh-phase-btn.is-active .mh-phase-btn__title {
+  color: var(--indigo-text);
+}
+
+.mh-phase-btn__sub {
+  margin-top: 0.2rem;
+  font-size: 0.77rem;
+  color: var(--ink-muted);
+}
+
+.mh-phase-btn.is-active .mh-phase-btn__sub {
+  color: var(--indigo-muted);
+}
+
+.mh-detail-box {
+  padding: 1rem 1.15rem;
+  background-color: var(--paper-elevated);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--indigo-cloth);
+  border-radius: var(--radius-md);
+  font-size: 0.89rem;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.mh-detail-box strong {
+  color: var(--ink);
+}
+
+/* Scale Divider for Dual-Scale Widget */
+.mh-scale-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block: 0.35rem;
+}
+
+.mh-scale-divider::before,
+.mh-scale-divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px dashed var(--rule-strong);
+}
+
+.mh-scale-divider span {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--mh-rose);
+  text-align: center;
+}
+
+/* Chart Containers */
+.mh-chart-wrap {
+  position: relative;
+  width: 100%;
+  height: 290px;
+}
+
+.mh-chart-wrap--tall {
+  height: 320px;
+}
+
+.mh-chart-wrap--short {
+  height: 240px;
+}
+
+.mh-chart-note {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.mh-chart-barhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.mh-hidden {
+  display: none !important;
+}
+
+/* Responsive Tables */
+.mh-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background-color: var(--paper-subtle);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+}
+
+.mh-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.mh-table thead th {
+  padding: 0.78rem 0.9rem;
+  background-color: var(--paper-subtle);
+  border-bottom: 1px solid var(--rule-strong);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.mh-table tbody td {
+  padding: 0.8rem 0.9rem;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-secondary);
+  vertical-align: top;
+}
+
+.mh-table tbody td strong {
+  color: var(--ink);
+}
+
+.mh-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.mh-table tbody tr.is-highlight {
+  background-color: var(--mh-rose-bg);
+}
+
+.mh-table__key {
+  font-weight: 700;
+  color: var(--indigo-cloth) !important;
+  white-space: nowrap;
+}
+
+.mh-table__nowrap {
+  white-space: nowrap;
+}
+
+.mh-text-rose {
+  color: var(--mh-rose) !important;
+  font-weight: 700;
+}
+
+.mh-text-green {
+  color: var(--evergreen-fg) !important;
+  font-weight: 700;
+}
+
+.mh-text-indigo {
+  color: var(--indigo-cloth) !important;
+  font-weight: 700;
+}
+
+/* Callouts & Quotes */
+.mh-quote {
+  margin: 0;
+  padding: 1.05rem 1.25rem;
+  background-color: var(--paper-subtle);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--indigo-cloth);
+  border-radius: var(--radius-md);
+  font-size: 0.91rem;
+  line-height: 1.8;
+  color: var(--ink-secondary);
+}
+
+.mh-alert {
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  font-size: 0.87rem;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+  background-color: var(--budding-bg);
+  border: 1px solid #FDE68A;
+}
+
+.mh-alert strong {
+  color: var(--budding-fg);
+}
+
+/* Numbered Strategic Lesson Cards */
+.mh-lesson {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.15rem 1.25rem;
+  background-color: var(--paper-subtle);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+}
+
+.mh-lesson__num {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background-color: var(--indigo-cloth);
+  color: var(--indigo-text);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mh-lesson__num--green {
+  background-color: var(--evergreen-fg);
+}
+
+.mh-lesson__num--ochre {
+  background-color: var(--ochre);
+}
+
+/* Closing Banner */
+.mh-closing {
+  padding: clamp(1.35rem, 3vw, 1.9rem);
+  background-color: var(--indigo-cloth);
+  color: var(--indigo-text);
+  border: 1px solid var(--indigo-border);
+  border-top: 3px solid var(--ochre-light);
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  line-height: 1.85;
+}
+
+.mh-closing p {
+  margin: 0;
+}
+
+.mh-footnote {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .mh-kpi-grid,
+  .mh-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mh-grid-2,
+  .mh-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .mh-kpi-grid,
+  .mh-grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .mh-lesson {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+}
