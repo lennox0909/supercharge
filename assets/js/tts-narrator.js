@@ -232,6 +232,9 @@
               <button type="button" class="tts-rate-btn is-active" data-rate="1.0">1.0x</button>
               <button type="button" class="tts-rate-btn" data-rate="1.2">1.2x</button>
               <button type="button" class="tts-rate-btn" data-rate="1.5">1.5x</button>
+              <button type="button" class="tts-rate-btn" data-rate="2.0">2.0x</button>
+              <button type="button" class="tts-rate-btn" data-rate="2.5">2.5x</button>
+              <button type="button" class="tts-rate-btn" data-rate="3.0">3.0x</button>
             </div>
             <select id="tts-voice-select" class="tts-voice-select" aria-label="選擇朗讀語音">
               <option value="">系統預設中文語音</option>
