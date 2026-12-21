@@ -1,0 +1,121 @@
+/* Scoped styles for VPIMP / Depth Anything / Apple Spatial Photo interactive guide */
+.guide-wide {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-block: 1.5rem 4rem;
+}
+
+#vpimp-root {
+  color: var(--ink, #1f1e1b);
+  font-family: var(--font-body, -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+#vpimp-root .vpimp-jumpbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  margin-bottom: 24px;
+  background: color-mix(in srgb, var(--paper-elevated, #ffffff) 94%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--rule, #e2dcd0);
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(20, 18, 14, 0.04);
+}
+
+#vpimp-root .vpimp-jump-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--rule, #e2dcd0);
+  background: var(--paper-subtle, #f3efe7);
+  color: var(--ink-secondary, #4a4740);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+#vpimp-root .vpimp-jump-link:hover,
+#vpimp-root .vpimp-jump-link.active {
+  background: var(--indigo-cloth, #2b4570);
+  border-color: var(--indigo-cloth, #2b4570);
+  color: #ffffff;
+}
+
+#vpimp-root section[id] {
+  scroll-margin-top: 84px;
+}
+
+/* Custom Math & Slider Styling preserved from source */
+#vpimp-root .math-block {
+  font-family: 'Times New Roman', 'STIX Two Math', Georgia, serif;
+  font-size: 1.08rem;
+  line-height: 1.8;
+}
+
+#vpimp-root .math-inline {
+  font-family: 'Times New Roman', 'STIX Two Math', Georgia, serif;
+  font-style: italic;
+  padding: 0 2px;
+}
+
+#vpimp-root .math-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  font-size: 0.92em;
+  line-height: 1.15;
+}
+
+#vpimp-root .math-frac > span:first-child {
+  border-bottom: 1px solid currentColor;
+  padding: 0 4px 2px;
+}
+
+#vpimp-root .math-frac > span:last-child {
+  padding: 2px 4px 0;
+}
+
+#vpimp-root input[type="range"].custom-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+}
+
+#vpimp-root input[type="range"].custom-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #4f46e5;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(79, 70, 229, 0.45);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+#vpimp-root input[type="range"].custom-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+#vpimp-root canvas {
+  max-width: 100%;
+}
+
+@media (max-width: 680px) {
+  #vpimp-root .vpimp-jumpbar {
+    position: static;
+  }
+}

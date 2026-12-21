@@ -1,0 +1,813 @@
+---
+layout: guide
+wide_guide: true
+title: "VPIMP 即時 2D 轉 3D 空間影音架構、Depth Anything 技術演進與 Apple 空間照片演算法深度解析"
+en_title: "VPIMP Real-Time 2D-to-3D Spatial Video, Depth Anything Evolution & Apple Spatial Photos"
+date: 2026-12-21 14:00:00 +0800
+topic: engineering
+topic_label: 工程 Engineering
+stage: evergreen
+summary: "深入解析 Vision Pro 即時 2D 轉 3D 空間影音管線（VPIMP）、Depth Anything 單目深度估計演進、立體視覺三大幾何參數與 Apple 空間照片演算法，保留四大 HTML5 Canvas 互動模擬器。"
+tags: [spatial-computing, visionos, depth-anything, 2d-to-3d, interactive-guide, computer-vision]
+extra_css: /assets/css/vpimp-depthanything-guide.css
+extra_js: /assets/js/vpimp-depthanything-guide.js
+---
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    corePlugins: { preflight: false },
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ["Inter", "Noto Sans TC", "system-ui", "-apple-system", "sans-serif"],
+          mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"]
+        }
+      }
+    }
+  };
+</script>
+
+<div id="vpimp-root">
+  <nav class="vpimp-jumpbar" aria-label="章節導覽">
+    <a class="vpimp-jump-link" href="#summary">執行摘要</a>
+    <a class="vpimp-jump-link" href="#sec1">一、VPIMP 系統架構</a>
+    <a class="vpimp-jump-link" href="#sec2">二、Depth Anything 演進</a>
+    <a class="vpimp-jump-link" href="#sec3">三、2D 轉 3D 三大參數原理</a>
+    <a class="vpimp-jump-link" href="#sec4">四、Apple 空間照片與管線比較</a>
+  </nav>
+      <main class="lg:col-span-9 space-y-12">
+
+        <!-- Hero Section / Executive Summary -->
+        <section id="summary" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="p-6 sm:p-10 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white">
+            <div class="flex flex-wrap items-center gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">visionOS 空間運算</span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/20 text-cyan-200 border border-cyan-400/30">單目深度估計 SOTA</span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">立體電腦視覺</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-4">
+              VPIMP 即時 2D 轉 3D 空間影音架構、Depth Anything 技術演進與 Apple 空間照片演算法深度解析
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              從裝置端 0.4 ms 異質運算管線到 2025–2026 前沿時序深度、軟邊界分解與 3D 高斯潑濺，全面剖析即時 3D 巨幕播放與 Apple「照片」空間化的工程權衡。
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-10 space-y-5 text-slate-700 dark:text-slate-300 leading-relaxed text-[15px] sm:text-base">
+            <p>
+              開源專案 <strong>VPIMP（Vision Pro Immersive Media Player）</strong> 針對 Apple Vision Pro（visionOS 2.0+）建構了一套無需預先轉檔、完全在裝置端執行的即時 2D 轉 3D 空間影音播放管線，其工程核心在於透過<strong>異質運算隔離</strong>——以 <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">libmpv</code> 與 <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">VideoToolbox</code> 處理 4K HDR 藍光串流解碼、將 Apple 官方轉換之 Core ML 模型 <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">DepthAnythingV2SmallF16</code> 鎖定於 Apple Neural Engine（ANE）以 <strong>12 Hz</strong> 非同步推論深度圖，再交由 Metal GPU 在約 <strong>0.4 ms</strong>（據專案文件於 M2 GPU 之實測紀錄）內完成雙核心深度平滑、3 次連續不動點深度圖像渲染（DIBR）與色彩管理，最終透過 RealityKit 的 <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">CameraIndexSwitch</code> 以 <strong>90 Hz</strong> 雙眼獨立材質呈現在平面或弧形巨幕之上。這套設計揭示了當代單目深度基礎模型（如 Depth Anything V1 至 V2）在行動端即時立體化上的典型權衡：以相對逆深度與後處理濾波換取極致低延遲，但須透過<strong>景深強度、焦點平面（出屏／入屏）與防閃爍平滑度</strong>三組參數，精細調控視差幾何、輻輳調節衝突（VAC）與時序抖動之間的邊界。
+            </p>
+            <p>
+              在 VPIMP 所採用的 Depth Anything V2（2024 年 6 月）之後，單目深度估計與 2D 轉 3D 立體合成領域於 2025 至 2026 年經歷了三次結構性躍遷：其一是原班團隊與 ByteDance Seed 推出原生具備時序一致性的 <strong>Video Depth Anything（CVPR 2025）</strong>、線上因果串流版 <strong>oVDA（2025 年 10 月）</strong>，以及以單一標準 Transformer 與「深度—射線（Depth-Ray）」表徵統一單目與多視角幾何的 <strong>Depth Anything 3（2025 年 11 月）</strong>；其二是 Apple 發表主打高解析度、絕對度量尺度與髮絲級銳利邊界的 <strong>Depth Pro（ICLR 2025）</strong> 與原生支援影片串流的 <strong>Depth Pro 2（2026 年 11 月）</strong>；其三則是立體合成典範從單層深度形變，邁向軟邊界分層分解（<strong>Disney Research αDepth，NeurIPS 2026</strong>）、無深度端到端潛在擴散立體生成（<strong>Eye2Eye、Elastic3D，CVPR 2026</strong>）以及單張影像 1 秒內生成 3D 高斯潑濺（3DGS）的前饋重建（<strong>Apple SHARP，ICLR 2026</strong>）。
+            </p>
+            <p>
+              對比 VPIMP 為連續 4K 影片犧牲遮擋補全所打造的輕量即時 DIBR 管線，Apple 在「照片」（Photos）App 中將一般 2D 照片轉換為<strong>空間照片（Spatial Photos，visionOS 2）</strong>乃至<strong>空間場景（Spatial Scenes，visionOS 26／iOS 26）</strong>與<strong>空間重構（Spatial Reframing，visionOS 27／iOS 27）</strong>，並非傳統的平面視差裁切，而是結合高解析度度量深度估計、語意分層表徵、生成式反遮擋補全（Disocclusion Inpainting）與嚴格立體視覺校正（Stereo Rectification）的完整裝置端 AI 與立體電腦視覺管線。
+            </p>
+            <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-sm text-amber-900 dark:text-amber-200">
+              <strong>研究邊界聲明：</strong>Apple 並未公開「照片」App 內部專有神經網路的完整權重與內部計算圖；本報告關於 Apple 管線的剖析，係嚴格綜合 Apple 官方 WWDC24／25／26 開發者文件、ImageIO／RealityKit 規格以及 Apple Machine Learning Research 公開發表之 Depth Pro 與 SHARP 論文進行技術還原，並清楚標示官方已證實規格與研究演進推論之間的界線。
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 1 -->
+        <section id="sec1" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-10 space-y-6">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-mono text-xs font-bold">SECTION 01</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">VPIMP（Vision Pro Immersive Media Player）系統架構與核心工程技術</h2>
+          </div>
+
+          <div class="space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-[15px] sm:text-base">
+            <p>
+              VPIMP（Vision Pro Immersive Media Player）的設計目標是在不依賴外部伺服器轉檔的前提下，於 Apple Vision Pro 上直接流暢播放區域網路 NAS（SMB2／3、WebDAV）或本機的 1080p／4K 藍光 Remux MKV 檔案（支援 Dolby TrueHD 7.1 Atmos、DTS-HD MA、ASS／SRT／HDMV PGS 字幕），並即時合成具備真實雙眼視差的 3D 巨幕影院。由於 Vision Pro 的雙眼 Micro-OLED 顯示系統維持 90 Hz（2025 年 M5 升級版更可達 120 Hz）高更新率渲染，任何 CPU 阻塞、網路 I／O 抖動或 GPU 算力爭搶都會立刻導致掉幀與暈動症。VPIMP 透過<strong>五層解耦架構</strong>（媒體來源層、串流與字幕前置層、播放與解碼核心層、AI 深度與立體合成管線、visionOS 空間呈現層）與嚴格的硬體通道隔離，將網路代理、硬體解碼、非同步 ANE 推論與雙核心 Metal 著色器分別配置於 CPU、VideoToolbox、Apple Neural Engine 與 GPU，系統性地排除算力爭搶與傳輸瓶頸。
+            </p>
+            <p>
+              在<strong>媒體來源與串流前置層</strong>，針對高碼率 4K 藍光 Remux 經由區網 SMB 串流時常見的快轉卡頓問題，VPIMP 內建經過深度修補的靜態 <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">SMBClient</code> 函式庫：強制啟用 <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">SMB2_GLOBAL_CAP_LARGE_MTU</code> 將單次讀取區塊上限由 64 KB 大幅提升至 1 MB，開啟 <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">TCP_NODELAY</code> 消除延遲，擴增 1 MB 接收緩衝區、設定 6 秒斷線自動重連，並強化 <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">Connection</code> 與 <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">ByteReader</code> 的封包邊界防護。在此之上，<code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">LocalSmbStreamProxy</code> 在本機 <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">127.0.0.1</code> 架設 HTTP／1.1 206 Range 串流代理伺服器，維持長駐 SMB 檔案句柄並快取檔案大小與頭尾中繼資料，透過「首發 128 KB 快速響應、後續自動切換至 1 MB 雙管線預讀」機制，大幅縮短 10 分鐘以上跨區快轉的等待時間。同步運作的 <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">SubtitleAutoLoader</code> 則負責掃描同目錄字幕檔，濾除 <code class="font-mono text-xs">1080p</code>、<code class="font-mono text-xs">BluRay</code>、<code class="font-mono text-xs">x264</code>、<code class="font-mono text-xs">TrueHD</code> 等雜訊關鍵字並嚴格核對劇集編號（如 <code class="font-mono text-xs">S01E02</code>）以避免跨集錯配，依「繁體中文 &gt; 雙語 &gt; 簡體中文 &gt; 其他」順序自動選取，並將 Big5-HKSCS、Big5、GB18030、GBK、UTF-16、Shift-JIS、EUC-KR 等非 UTF-8 編碼即時轉碼為 UTF-8 後透過 <code class="font-mono text-xs">sub-add</code> 掛載至 <code class="font-mono text-xs">libmpv</code>。
+            </p>
+            <p>
+              在<strong>播放與解碼核心層</strong>，<code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">MpvPlaybackEngine</code> 整合 <code class="font-mono text-xs">MPVKit</code>（涵蓋 <code class="font-mono text-xs">libmpv 0.42.0</code>、<code class="font-mono text-xs">FFmpeg</code>、<code class="font-mono text-xs">libass</code>、<code class="font-mono text-xs">dav1d</code>、<code class="font-mono text-xs">libdovi</code> 與 <code class="font-mono text-xs">VideoToolbox</code> 硬體解碼），同時保留實驗性的 <code class="font-mono text-xs">Native4KHardwareEngine</code> 原生 4K 硬解管線。為避免影像縮放成為瓶頸，引擎顯式關閉耗時的單執行緒 <code class="font-mono text-xs">zimg</code>（<code class="font-mono text-xs">sws-allow-zimg=no</code>），改以 ARM NEON <code class="font-mono text-xs">fast-bilinear</code> 進行高速縮放；快轉時採用關鍵影格即時定位（<code class="font-mono text-xs">hr-seek=no</code> 搭配 <code class="font-mono text-xs">absolute+keyframes</code>），並透過 <code class="font-mono text-xs">yieldForPlayback</code>（初始 4.0 秒、快轉 2.5 秒）與 <code class="font-mono text-xs">cache-pause-wait=0.15s</code> 控管緩衝讓渡。對於傳統高負擔的 WMV／ASF 格式，系統自動切換至最佳化軟解路徑（<code class="font-mono text-xs">hwdec=no</code>、<code class="font-mono text-xs">vd-lavc-skiploopfilter=all</code>、<code class="font-mono text-xs">framedrop=decoder+vo</code>）；而針對繁簡中文字幕首次出現時常見的 <code class="font-mono text-xs">□□□</code> 缺字與掉幀問題，引擎在進程內直接呼叫 <code class="font-mono text-xs">CTFontManagerRegisterFontsForURL</code> 註冊內嵌的 <code class="font-mono text-xs">NotoSansTC-Medium.otf</code> 字型，讓 <code class="font-mono text-xs">libass</code> 透過 CoreText 查詢時一次命中、零延遲渲染。解碼完成的影像以 5 組 <code class="font-mono text-xs">IOSurface</code> 環形緩衝區配合每幀 <code class="font-mono text-xs">CVMetalTextureCacheFlush</code> 直接送入 Metal GPU。
+            </p>
+            <p>
+              最關鍵的架構設計在於<strong>AI 深度與立體合成管線</strong>與 <strong>visionOS 空間呈現層</strong>的緊密銜接。<code class="font-mono text-xs">AIDepthEstimator</code> 透過將 <code class="font-mono text-xs">MLModelConfiguration.computeUnits</code> 明確設定為 <code class="font-mono text-xs">.cpuAndNeuralEngine</code>，強制 <code class="font-mono text-xs">DepthAnythingV2SmallF16</code> 完全運行於 ANE，徹底釋放 GPU 資源給 RealityKit 的 90 Hz 雙眼繪製。推論端採 <strong>12 Hz 非同步排程</strong>（每 83 ms 觸發一次，若前次推論尚未結束則直接略過重疊請求以防止佇列堆積），將原始 <code class="font-mono text-xs">518 × 392</code> Float16 逆深度圖（超過 20 萬像素）不經 CPU 降採樣直接傳遞給 Metal GPU，並在 CPU 端以不到 0.02 ms 完成 <code class="font-mono text-xs">16 × 12</code> 稀疏網格（192 點）的 5%–95% 分位數統計與切鏡偵測。隨後 <code class="font-mono text-xs">StereoDIBRSynthesizer</code> 在單一 <code class="font-mono text-xs">MTLCommandBuffer</code> 中串接兩個 Metal 運算著色器（專案文件指出於 M2 GPU 上合計僅耗時約 0.4 ms）：Kernel 1（<code class="font-mono text-xs">smoothDepthKernel</code>）完成 5 點十字空間濾波、Smoothstep S 曲線映射與私有 <code class="font-mono text-xs">r16Float</code> 紋理上的 GPU 指數移動平均（EMA）；Kernel 2（<code class="font-mono text-xs">synthesizeStereoDIBR</code>）執行 3 次連續不動點視差合成，並於同一著色器內即時完成 sRGB 轉線性空間、HDR10（SMPTE ST 2084 PQ）與 HLG 軟色調映射以及 BT.2020 廣色域矩陣轉換，輸出高頻寬效率的 32-bit <code class="font-mono text-xs">rgba8Unorm</code> 左右眼 <code class="font-mono text-xs">LowLevelTexture</code>，消除 RealityKit 播放 HDR 內容時畫面發灰泛白的問題。最後，經由 <code class="font-mono text-xs">realitytool</code> 預編譯為 <code class="font-mono text-xs">xros 2.0</code> 二進位檔的 <code class="font-mono text-xs">StereoCinemaMaterial.reality</code> 透過 MaterialX 節點 <code class="font-mono text-xs">ND_realitykit_geometry_switch_cameraindex_color3</code>（<code class="font-mono text-xs">CameraIndexSwitch</code>）搭配無光照表面著色器 <code class="font-mono text-xs">ND_realitykit_unlit_surfaceshader</code>，依據目前渲染攝影機索引分別對左眼與右眼採樣對應材質，結合 <code class="font-mono text-xs">SpatialCinemaMeshBuilder</code> 建立的平面或弧形巨幕，以及 visionOS 原生系統環境（如月球、胡德山）與數位旋鈕（Digital Crown）0%–100% 沉浸度調節，構築完整的空間劇院體驗。
+            </p>
+          </div>
+
+          <!-- Table 1: VPIMP Architecture -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200">
+                  <th class="p-3.5 font-bold whitespace-nowrap">系統層級</th>
+                  <th class="p-3.5 font-bold">核心模組／檔案</th>
+                  <th class="p-3.5 font-bold">關鍵技術規格與專案揭露指標</th>
+                  <th class="p-3.5 font-bold">主要解決的工程痛點</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-600 dark:text-slate-300">
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="p-3.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">串流與字幕前置</td>
+                  <td class="p-3.5 font-mono text-xs">LocalSmbStreamProxy.swift<br/>Packages/SMBClient<br/>SubtitleAutoLoader.swift</td>
+                  <td class="p-3.5"><code class="font-mono text-xs">SMB2_GLOBAL_CAP_LARGE_MTU</code>（64 KB→1 MB）、<code class="font-mono text-xs">TCP_NODELAY</code>、128 KB 首發→1 MB 雙管線預讀、Big5／GB18030／UTF-16 自動轉 UTF-8</td>
+                  <td class="p-3.5">消除 4K 藍光 Remux 區網串流與大跨度快轉停頓、避免外掛字幕亂碼與跨集誤掛</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="p-3.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">解碼與色彩緩衝</td>
+                  <td class="p-3.5 font-mono text-xs">MpvPlaybackEngine.swift<br/>Native4KHardwareEngine.swift</td>
+                  <td class="p-3.5"><code class="font-mono text-xs">libmpv 0.42.0</code> + VideoToolbox、ARM NEON <code class="font-mono text-xs">fast-bilinear</code>（停用 <code class="font-mono text-xs">zimg</code>）、5 組 <code class="font-mono text-xs">IOSurface</code> 環形緩衝、<code class="font-mono text-xs">NotoSansTC</code> 進程內註冊</td>
+                  <td class="p-3.5">避免單執行緒縮放瓶頸、中文字幕缺字（□□□）與初次渲染掉幀</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="p-3.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">AI 深度推論（ANE）</td>
+                  <td class="p-3.5 font-mono text-xs">AIDepthEstimator.swift<br/>DepthAnythingV2SmallF16.mlpackage</td>
+                  <td class="p-3.5"><code class="font-mono text-xs">.cpuAndNeuralEngine</code> 硬體隔離、518×392 FP16 逆深度、12 Hz（83 ms）非同步跳幀、192 點分位數統計 &lt;0.02 ms、切鏡偵測 MAD &gt; 0.16</td>
+                  <td class="p-3.5">隔離 AI 算力不搶佔 90 Hz GPU 渲染、防止極端雜訊壓縮深度動態範圍與切鏡殘影</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="p-3.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">立體與色彩合成（GPU）</td>
+                  <td class="p-3.5 font-mono text-xs">StereoDIBRSynthesizer.swift<br/>(Kernel 1 &amp; Kernel 2)</td>
+                  <td class="p-3.5">單一 <code class="font-mono text-xs">MTLCommandBuffer</code>（M2 GPU 約 0.4 ms）、5 點平滑 + Smoothstep + <code class="font-mono text-xs">r16Float</code> EMA、3 次不動點 DIBR + PQ／HLG／BT.2020→<code class="font-mono text-xs">rgba8Unorm</code></td>
+                  <td class="p-3.5">以極低 GPU 開銷完成抗鋸齒、防閃爍、子像素精度立體視差與 HDR 色彩正確還原</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="p-3.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">空間呈現（visionOS）</td>
+                  <td class="p-3.5 font-mono text-xs">StereoCinemaMaterial.reality<br/>StereoScreenWindowView.swift<br/>PerformanceMonitor.swift</td>
+                  <td class="p-3.5">MaterialX <code class="font-mono text-xs">CameraIndexSwitch</code>、90 Hz 雙眼獨立材質、等比鎖定全透明平面／弧形巨幕、1 Hz 即時效能監控</td>
+                  <td class="p-3.5">確保雙眼獨立立體投影，並與系統環境及 Digital Crown 沉浸控制無縫整合</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 2 -->
+        <section id="sec2" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-10 space-y-8">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-cyan-100 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300 font-mono text-xs font-bold">SECTION 02</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Depth Anything 深度解析與 2025–2026 前沿技術演進</h2>
+          </div>
+
+          <p class="text-slate-700 dark:text-slate-300 leading-relaxed text-[15px] sm:text-base">
+            單目深度估計（Monocular Depth Estimation, MDE）長期面臨「開放世界泛化能力」與「精細幾何邊界」難以兼得的困境。VPIMP 之所以能在僅約 50 MB 的輕量模型體積下實現高穩定度的即時 2D 轉 3D 轉換，直接受惠於 Depth Anything 系列模型在資料引擎、蒸餾架構與損失函數上的突破；然而，該領域在 2025 至 2026 年間已從靜態相對深度快速跨入時序一致影片深度、原生解析度絕對度量深度以及端到端 3D 幾何重建時代。
+          </p>
+
+          <!-- 2.1 -->
+          <div class="space-y-4">
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white border-l-4 border-indigo-500 pl-3">2.1 Depth Anything 核心架構與 V1 至 V2 的典範轉移</h3>
+            <div class="space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-[15px] sm:text-base">
+              <p>
+                Depth Anything V1 與 V2 在網路骨幹上皆延續「<strong>DINOv2 Vision Transformer（ViT）編碼器 + DPT（Dense Prediction Transformer）解碼器</strong>」的簡潔架構。相較傳統卷積神經網路（CNN）因反覆降採樣導致深層空間細節不可逆遺失，ViT 編碼器在每一層 Transformer 區塊皆維持固定且較高的空間 token 解析度，並透過多頭自注意力機制（Multi-Head Self-Attention）從第一層起即擁有全圖感受野（Global Receptive Field），這對於推論單張影像中的全域透視關係至關重要。DPT 解碼器則自 ViT 的四個不同深淺層擷取特徵 token，透過三階段的 <strong>Reassemble</strong> 操作（融合 readout token、依原始影像網格重組空間排列、再經 1×1 卷積與不同步幅之卷積／轉置卷積重採樣為多尺度特徵圖），最終經由漸進式 <strong>Fusion</strong> 殘差模組由粗到細融合並上採樣，回歸出密集的相對逆深度（視差空間）圖。
+              </p>
+              <p>
+                <strong>Depth Anything V1（香港大學與 TikTok 團隊，CVPR 2024，arXiv:2401.10891）</strong> 的核心突破在於打造大規模無標註資料引擎。研究團隊先以 6 個公開標註資料集（BlendedMVS、DIML、HRWSI、IRS、MegaDepth、TartanAir，合計 150 萬張影像；刻意排除 NYUv2 與 KITTI 以確保零樣本評測公正）訓練 ViT-L 教師模型（20 epochs），再以該教師模型對橫跨 8 個公開資料集（BDD100K、Google Landmarks、ImageNet-21K、LSUN、Objects365、Open Images V7、Places365、SA-1B）的 <strong>6,200 萬張無標註真實影像</strong>生成偽標籤（Pseudo-Labels），並以「1:2 標註對無標註」的批次比例重新訓練學生模型。為避免學生模型僅機械式複製教師預測而無法突破上限，V1 在訓練無標註樣本時施加劇烈的色彩擾動（色彩抖動、高斯模糊）與空間 <strong>CutMix</strong> 混合擾動：
+              </p>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center overflow-x-auto math-block text-slate-900 dark:text-slate-100">
+                <i>u</i><sub><i>ab</i></sub> = <i>u</i><sub><i>a</i></sub> ⊙ <i>M</i> + <i>u</i><sub><i>b</i></sub> ⊙ (1 − <i>M</i>)
+              </div>
+              <p>
+                迫使模型必須理解更強健的幾何上下文。在損失函數方面，由於各資料集深度尺度與平移基準不一，模型將深度 <span class="math-inline">t</span> 轉換至視差空間 <span class="math-inline">d = 1/t</span> 並正規化至 0–1，採用承襲自 MiDaS 的<strong>尺度與平移不變損失（Scale- and Shift-Invariant / Affine-Invariant Loss）</strong>：
+              </p>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center overflow-x-auto math-block text-slate-900 dark:text-slate-100">
+                𝓛<sub><i>l</i></sub> = <span class="math-frac"><span>1</span><span><i>HW</i></span></span> ∑<sub><i>i</i>=1</sub><sup><i>HW</i></sup> |<i>d̂</i><sub><i>i</i></sub>* − <i>d̂</i><sub><i>i</i></sub>| , &nbsp;&nbsp; <i>d̂</i><sub><i>i</i></sub> = <span class="math-frac"><span><i>d</i><sub><i>i</i></sub> − <i>t</i>(<i>d</i>)</span><span><i>s</i>(<i>d</i>)</span></span>
+              </div>
+              <p>
+                其中平移因子 <span class="math-inline">t(d) = median(d)</span>，尺度因子 <span class="math-inline">s(d) = (1/HW) ∑ |d<sub>i</sub> − t(d)|</span>。同時，為保留預訓練編碼器的高階語意理解而不需外掛額外語意分割頭，V1 導入<strong>語意特徵對齊損失（Semantic Alignment Loss, 𝓛<sub>feat</sub>）</strong>，以容忍邊界 α = 0.85 將線上學生特徵與凍結的 DINOv2 編碼器進行特徵對齊，並利用預訓練語意分割將天空區域顯式設為視差 0（無窮遠）。憑藉此管線，Depth Anything V1 的 ViT-S（不到 MiDaS ViT-L 十分之一規模）即在 Sintel、DDAD 與 ETH3D 上超越 MiDaS v3.1。
+              </p>
+              <p>
+                然而，<strong>Depth Anything V2（NeurIPS 2024，arXiv:2406.09414）</strong> 揭露了一個關鍵發現：V1 之所以在細微結構（樹枝、椅腳、柵欄）、透明物體（玻璃窗、水瓶）與鏡面反射處表現模糊，根源在於「真實世界標註資料集本身充滿雜訊與粗糙細節」——主動式深度感測器無法正確量測透明與反光材質，立體匹配演算法在無紋理或重複紋理區域失效，運動恢復結構（SfM）則受動態物體與離群點干擾。相對地，圖學引擎渲染的合成資料雖然存在分布偏移，卻能提供像素級精準的細部邊界與透明／反光物體真值。因此，Depth Anything V2 提出三階段<strong>「全合成教師 + 超大規模真實無標註蒸餾」</strong>訓練典範：
+              </p>
+              <ol class="list-decimal list-inside space-y-2 pl-2">
+                <li><strong>全面捨棄真實標註資料：</strong>改以 5 個高精度合成資料集（Hypersim、Virtual KITTI 2、BlendedMVS、IRS、TartanAir，合計約 59.5 萬張影像）單獨訓練參數量高達 <strong>13 億（1.3B）的 DINOv2-Giant 教師模型</strong>；先導實驗顯示，在所測試的多種編碼器（DINOv2、BEiT、SAM、SynCLR）中，僅 DINOv2-G 具備足夠的語意表徵容量以克服合成到真實的域偏移。</li>
+                <li><strong>跨越域鴻溝的預測層級蒸餾：</strong>以 DINOv2-G 教師對前述 6,200 萬張真實無標註影像進行高精細偽標註，再以預測層級蒸餾至輕量學生模型，搭配尺度平移不變損失以及承襲自 MiDaS 的多尺度梯度匹配損失（於 4 個降採樣尺度約束相鄰像素深度梯度以銳化邊界）。</li>
+                <li><strong>建立高難度基準與多尺度開源生態：</strong>提出 <strong>DA-2K</strong> 高解析度精細稀疏深度評測基準。論文實測顯示，僅 2,480 萬參數的 <strong>Depth Anything V2-Small</strong> 在 V100 GPU 上僅需 60 ms 即於 DA-2K 達到 <strong>95.3%</strong> 準確率，V2-Large（3.35 億參數，213 ms）達 <strong>97.1%</strong>，全面領先 V1（86.8%），並以數十倍速度優勢勝過 Marigold LCM（8.91 億參數、2.1 秒、85.8%）與 DepthFM（9.48 億參數、5.2 秒）。在 NTIRE 2024 透明表面深度挑戰賽中，V2 零樣本即達到 δ1 = 0.836（遠勝 V1 的 0.535 與 MiDaS v3.1 的 0.259），簡單微調後更達 0.912，逼近專屬調校冠軍的 0.917。</li>
+              </ol>
+              <p>
+                在部署層面，授權條款與 Apple Core ML 官方整合直接決定了 VPIMP 的選型邏輯：Depth Anything V1 三種尺寸皆採 Apache-2.0，但 V2 僅 <strong>Small（24.8M）採商業友善的 Apache-2.0 授權</strong>，Base（97.5M）、Large（335.3M）與尚未公開權重的 Giant（1.3B）皆為非商業的 CC-BY-NC-4.0。Apple 於 2024 年 6 月官方將 Depth Anything V2-Small 匯出為 Core ML 格式：<code class="font-mono text-xs">DepthAnythingV2SmallF16.mlpackage</code> 體積為 <strong>49.8 MB</strong>（Apple 另提供 6-bit 權重調色盤化版本 <code class="font-mono text-xs">F16P6</code> 僅 19 MB），於 512 張 COCO 風景照縮放至 518×396 的基準測試中，相較 PyTorch CUDA FP32 的絕對相對誤差僅 0.0089，且在 Apple Silicon Neural Engine 上的官方實測單幀推論延遲低至 <strong>24.58 ms（M3 Max）至 32.80 ms（M1 Max）與 31.10–33.90 ms（iPhone 12／15 Pro Max）</strong>——相較第三方技術文件實測同一模型運行於 M2 GPU 上約需 70 ms／幀，這組數據清楚解釋了為何 VPIMP 堅持選用 <code class="font-mono text-xs">DepthAnythingV2SmallF16</code> 並鎖定 ANE 執行。
+              </p>
+            </div>
+          </div>
+
+          <!-- 2.2 -->
+          <div class="space-y-4">
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white border-l-4 border-indigo-500 pl-3">2.2 Depth Anything 家族衍生架構：從影片一致性到任意視角幾何</h3>
+            <div class="space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-[15px] sm:text-base">
+              <p>
+                Depth Anything V2 雖在靜態單張影像表現卓越，但因其完全以靜態圖訓練、每幀獨立預測未知尺度與平移的相對逆深度，直接逐幀應用於影片必然產生劇烈的全域深度呼吸與邊緣閃爍——這正是 VPIMP 必須仰賴後端 GPU EMA 補救的根本原因。2024 年底至 2026 年，原團隊與學界陸續沿著四個方向大幅拓展了 Depth Anything 生態：
+              </p>
+              <ul class="space-y-3 list-disc list-inside pl-2">
+                <li><strong>度量先驗融合（Prompt / Prior Depth Anything）：</strong><strong>Prompt Depth Anything（2024 年 12 月，arXiv:2412.14015）</strong> 利用低解析度 LiDAR 作為提示引導輸出高達 4K 的度量深度；浙江大學與香港大學於 2025 年 5 月提出的 <strong>Prior Depth Anything（arXiv:2505.10565）</strong> 進一步支援任意形式不完整深度先驗（稀疏點雲、低解析度感測網格、VGGT 高置信度像素），經像素級度量對齊與零初始化條件卷積層注入條件化 MDE 網路，在 7 個真實資料集上達成零樣本深度補全、超解析度與降噪修復。</li>
+                <li><strong>超長影片時序一致性（Video Depth Anything &amp; oVDA）：</strong>原團隊發表的 <strong>Video Depth Anything（VDA，CVPR 2025 Highlight，arXiv:2501.12375）</strong> 凍結預訓練 DAv2 編碼器，將 DPT 解碼頭替換為輕量<strong>時空解碼頭（STH）</strong>，於低解析度特徵層插入 4 層時序自注意力，訓練時結合時序梯度匹配損失（以 |g<sub>i+1</sub> − g<sub>i</sub>| &lt; 0.05 濾除動態突變），推論採 32 幀滑動視窗（2 幀歷史關鍵幀 + 8 幀重疊線性混合 + 22 幀新影格）。VDA-Small（28.4M）達 <strong>30 FPS</strong>（單張 A100 FP16 延遲 7.5 ms、VRAM 6.8 GB），並於 2025 年 4 至 9 月追加度量版本與免訓練串流模式（ScanNet TAE 降至 <strong>1.09</strong>，優於 Depth Pro 的 2.73 與 MoGe-2-L 的 2.56）。緊接著發表的 <strong>Online Video Depth Anything（oVDA，2025 年 10 月，arXiv:2510.09182）</strong> 在 A100 達 <strong>42 FPS</strong>，邊緣端 NVIDIA Jetson 裝置亦能以 <strong>20 FPS</strong> 穩定運行。</li>
+                <li><strong>任意視角 3D 幾何統一（Depth Anything 3）：</strong>ByteDance Seed 於 2025 年 11 月發表的 <strong>Depth Anything 3（DA3，arXiv:2511.10647）</strong> 透過單一標準 DINOv2 ViT 骨幹、輸入自適應跨視角自注意力與雙 DPT 解碼頭，同時預測「深度圖與射線圖（Depth-Ray）」，統一處理單圖、無姿態多視角、已知姿態輸入與影片序列，並可微調輸出 3DGS。在視覺幾何基準上，DA3 相機姿態準確率平均超越 VGGT 達 <strong>35.7%–44.3%</strong>、幾何準確率提升 <strong>23.6%–25.1%</strong>（初版報告與後續修訂模型卡更新數據），並推出 1.40B 的嵌套度量版 <code class="font-mono text-xs">DA3Nested-Giant-Large</code> 及低於 12 GB VRAM 的 <code class="font-mono text-xs">DA3-Streaming</code>。商業合規上 Small（0.03B）、Base（0.11B，約 149 MB）、Mono-Large 與 Metric-Large 為 Apache-2.0，Giant（1.10–1.15B，約 4.9 GB）與 Nested 為 CC-BY-NC-4.0（Large-1.1 於 GitHub 與 Hugging Face 間存在授權標示分歧，商轉前須核對）。</li>
+                <li><strong>2026 年學術衍生延伸：</strong>包含測試時重打光優化 <strong>Re-Depth Anything（CVPR 2026）</strong>、全景適配 <strong>DA360（CVPR 2026）</strong>、純深度輸入消除閃爍的 <strong>VDPP（2026 年 4 月）</strong> 與 <strong>AnyDepth（2026）</strong>。另須釐清 2026 年 8 月 arXiv 出現之 <strong>Depth Anything V4（arXiv:2608.18388）</strong> 係由獨立作者群發表、聚焦 4DGS 黎曼流匹配，並非香港大學或 ByteDance Seed 官方的 DA3 續作。</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 2.3 -->
+          <div class="space-y-4">
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white border-l-4 border-indigo-500 pl-3">2.3 超越單層深度的 2025–2026 更新技術浪潮</h3>
+            <div class="space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-[15px] sm:text-base">
+              <p>
+                <strong>第一是原生解析度與銳利邊界度量深度（Apple Depth Pro → Depth Pro 2）。</strong>Apple 於 ICLR 2025 發表的 <strong>Depth Pro（arXiv:2410.02073）</strong> 透過多尺度 ViT（1536×1536 切分為重疊 384×384 影像塊）在無需 EXIF 焦距下輸出 225 萬像素絕對公尺深度 <span class="math-inline">D<sub>m</sub> = (f<sub>px</sub>/w) C</span>，於 V100 GPU 僅需 0.3 秒，在髮絲與樹葉邊界召回率大幅領先基線（零樣本平均排名 2.5，勝過 DAv2 的 5.8）。至 <strong>2026 年 11 月發表的 Depth Pro 2（arXiv:2611.26603）</strong> 換裝 <strong>DINOv3（16×16 patch）</strong> 骨幹與<strong>長邊正規化 2D RoPE</strong>，直接於原生解析度與長寬比提取 token，搭配 2,350 萬參數焦距估計器將零樣本焦距 δ25 由 71.7% 推升至 <strong>88.6%</strong>。其支援雙模式任意長度串流：緩衝串流（N=16、K=4，21.7 FPS、抖動 0.291）與<strong>無緩衝即時串流（因果注意力 + C=16 FIFO KV Cache，單幀延遲 44 ms、抖動 0.300）</strong>；輕量 S 版（24.3M）在 1080p 達 <strong>44.8 FPS</strong>，於單圖邊界 F1（1.6）、影片邊界 F1（1.3）與時序抖動（1.5）三項指標全面刷新帕累托前緣。
+              </p>
+              <p>
+                <strong>第二是前饋式 3D 幾何與單圖 3D 高斯潑濺（VGGT、Pi3 與 Apple SHARP）。</strong>點雲圖陣營涵蓋 VGGT-1B（CVPR 2025）、VGGT-Ω、Pi3／Pi3X（ICLR 2026）與 MoGe 系列；而 <strong>Apple SHARP（arXiv:2512.10685，ICLR 2026）</strong> 透過單次前饋在標準 GPU 上 <strong>1 秒內</strong>直接回歸真實物理尺度的 3D Gaussian Splatting 場景，產生的 <code class="font-mono text-xs">.ply</code> 場景可以 <strong>&gt;100 FPS</strong> 即時渲染鄰近新視角，將 LPIPS 降低 25%–34%、DISTS 降低 21%–43%（社群 Core ML 移植版在 M4 Max 約 1.9 秒完成單圖推論）。2026 年 6 月發表的 <strong>UniSHARP（arXiv:2606.07514）</strong> 更將其推廣至廣角、魚眼與 360° 全景影像。
+              </p>
+              <p>
+                <strong>第三是軟邊界分解與無形變生成範式。</strong>針對髮絲與景深散景的混合像素問題，Disney Research 與 ETHZ 於 <strong>NeurIPS 2026</strong> 發表 <strong>αDepth（arXiv:2606.00386）</strong>，引入圓形透明度表徵（CAR）消除 Alpha 凹谷偽影，在全場景所有軟邊界同步預測雙層前／背景色彩與深度。針對反遮擋補全與透明反光材質，則從 <strong>StereoCrafter（TencentARC，2024）</strong> 的 9 通道 SVD 修復、<strong>Eye2Eye／StereoSpace（2025）</strong> 的無深度多步擴散，演進至 <strong>Elastic3D（CVPR 2026）</strong> 的<strong>單步去噪前饋 SVD</strong>，透過連續純量「中位數視差 δ」直覺調控 3D 強度，並結合對極線注意力引導的 VAE 解碼器將左眼高頻細節注入右眼，緩解雙眼競爭不適。
+              </p>
+              <p>
+                <strong>第四是播放生態與 M5 Vision Pro 硬體躍進（2025–2026）。</strong>離線工具如 <code class="font-mono text-xs">nunif iw3</code> 已整合 DAv2、VDA 與 Depth Pro 及 <code class="font-mono text-xs">mlbw_l2_inpaint</code>（但 24 分鐘影片於 RTX 6000 仍需約 40 分鐘）；Vision Pro 即時播放器如 CineUltra、Screenlit 與 Moon Player 亦在效能與立體強度間取捨。2025 年 10 月發布的 <strong>M5 Apple Vision Pro</strong> 搭載 16 核心 ANE（系統 AI 提速 50%、第三方 App 最高快 2 倍）、10 核心內建 Neural Accelerator GPU、<strong>Metal 4 Tensor API</strong>、153 GB／s 統一記憶體頻寬與最高 120 Hz 更新率，為裝置端串流時序深度模型奠定硬體基礎。
+              </p>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE WIDGET 1: 2024–2026 Model Evolution & Pareto Explorer -->
+          <div id="widget1" class="rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">
+                  <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+                  互動圖譜 Widget 01
+                </div>
+                <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">2024–2026 單目深度與 2D 轉 3D 模型帕累托演進探索器</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400">點擊圖表節點或篩選分類，檢視各代模型在「即時推論速度」與「幾何／時序保真度」間的定位</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5" id="w1Filters">
+                <button data-filter="all" class="w1-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition">全部模型</button>
+                <button data-filter="realtime" class="w1-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">即時影片適配</button>
+                <button data-filter="metric" class="w1-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">絕對度量／3DGS</button>
+                <button data-filter="stereo" class="w1-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">軟邊界／生成式</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+              <!-- Canvas Plot -->
+              <div class="lg:col-span-7 relative rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 min-h-[290px]">
+                <canvas id="w1Canvas" class="w-full h-[270px] cursor-pointer block"></canvas>
+              </div>
+              <!-- Selected Model Detail Card -->
+              <div id="w1DetailCard" class="lg:col-span-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between space-y-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span id="w1Tag" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">2024 • VPIMP 基準</span>
+                    <span id="w1License" class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Apache-2.0</span>
+                  </div>
+                  <h5 id="w1Title" class="text-lg font-extrabold text-slate-900 dark:text-white mb-1">Depth Anything V2-Small</h5>
+                  <p id="w1Desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    DINOv2 ViT-S + DPT，經 1.3B 全合成教師與 6,200 萬真實無標註影像蒸餾。49.8 MB Core ML 模型於 ANE 僅需 24.6–33.9 ms。
+                  </p>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 text-xs">
+                  <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70">
+                    <div class="text-slate-400 mb-0.5">尺度類型</div>
+                    <div id="w1Scale" class="font-semibold text-slate-800 dark:text-slate-100">相對逆深度</div>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70">
+                    <div class="text-slate-400 mb-0.5">時序／多視角</div>
+                    <div id="w1Temporal" class="font-semibold text-slate-800 dark:text-slate-100">單幀（需外部 EMA）</div>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70">
+                    <div class="text-slate-400 mb-0.5">速度與規模</div>
+                    <div id="w1Speed" class="font-semibold text-slate-800 dark:text-slate-100">24.8M / ANE ~30 ms</div>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70">
+                    <div class="text-slate-400 mb-0.5">Vision Pro 即時性</div>
+                    <div id="w1VP" class="font-semibold text-emerald-600 dark:text-emerald-400">極高（現用基準）</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Table 2: Model Comparison -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200">
+                  <th class="p-3.5 font-bold whitespace-nowrap">技術／模型（年份）</th>
+                  <th class="p-3.5 font-bold">核心架構與輸出表徵</th>
+                  <th class="p-3.5 font-bold">尺度類型</th>
+                  <th class="p-3.5 font-bold">時序／多視角一致性</th>
+                  <th class="p-3.5 font-bold">推論速度與規模指標</th>
+                  <th class="p-3.5 font-bold">授權與 Vision Pro 適配度</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-600 dark:text-slate-300">
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="p-3.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Depth Anything V2-S (2024)</td>
+                  <td class="p-3.5">DINOv2 ViT-S + DPT，全合成 1.3B 教師蒸餾</td>
+                  <td class="p-3.5">相對逆深度</td>
+                  <td class="p-3.5">無（需外部 EMA 穩定）</td>
+                  <td class="p-3.5">24.8M／49.8 MB；ANE 24.6–33.9 ms</td>
+                  <td class="p-3.5">Apache-2.0；<strong>極高</strong>（VPIMP 基準）</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="p-3.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Video Depth Anything (2025)</td>
+                  <td class="p-3.5">凍結 DAv2 + 4 層時空注意力頭 + 關鍵幀重疊混合</td>
+                  <td class="p-3.5">相對／度量雙版本</td>
+                  <td class="p-3.5">原生超長影片一致（ScanNet TAE 1.09）</td>
+                  <td class="p-3.5">Small 28.4M 達 30 FPS（A100 FP16 7.5 ms／6.8 GB）</td>
+                  <td class="p-3.5">開源；<strong>高</strong>（oVDA 達 Jetson 20 FPS）</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="p-3.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Depth Anything 3 (2025.11)</td>
+                  <td class="p-3.5">單一 DINOv2 + 跨視角注意力 + Dual-DPT 深度射線</td>
+                  <td class="p-3.5">相對／嵌套度量 (1.40B)</td>
+                  <td class="p-3.5">原生任意視角 + <code class="font-mono text-xs">DA3-Streaming</code> (&lt;12 GB)</td>
+                  <td class="p-3.5">S 0.03B／B 0.11B／G 1.10–1.15B</td>
+                  <td class="p-3.5">S/B/Mono-L Apache-2.0；<strong>中高</strong>（適 S/B 移植）</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="p-3.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Apple Depth Pro 2 (2026.11)</td>
+                  <td class="p-3.5">DINOv3 原生解析度 2D RoPE + 交替跨幀注意力 + 焦距頭</td>
+                  <td class="p-3.5">絕對度量（免 EXIF）</td>
+                  <td class="p-3.5">原生緩衝／無緩衝 KV Cache 串流</td>
+                  <td class="p-3.5">S (24.3M) 44.8 FPS @1080p；Unbuffered 44 ms</td>
+                  <td class="p-3.5">附程式與權重；<strong>極高潛力</strong>（適 M5 升級）</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="p-3.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Apple SHARP (ICLR 2026)</td>
+                  <td class="p-3.5">Depth Pro 骨幹特徵融合 → 前饋回歸 3DGS</td>
+                  <td class="p-3.5">絕對度量 3DGS</td>
+                  <td class="p-3.5">單圖鄰近視角一致</td>
+                  <td class="p-3.5">GPU &lt;1 s（M4 Max Core ML 1.9 s）；渲染 &gt;100 FPS</td>
+                  <td class="p-3.5">研究自訂授權；適<strong>靜態空間場景</strong></td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="p-3.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Disney αDepth (NeurIPS 2026)</td>
+                  <td class="p-3.5">外掛式圓形 Alpha 表徵（CAR）軟邊界雙層分解</td>
+                  <td class="p-3.5">依賴輸入深度圖</td>
+                  <td class="p-3.5">單幀影像級（無顯式時序約束）</td>
+                  <td class="p-3.5">單次前饋（公開節錄未列具體 ms）</td>
+                  <td class="p-3.5">學術發表；<strong>解決髮絲／散景滲色</strong>理想方向</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="p-3.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Elastic3D (CVPR 2026)</td>
+                  <td class="p-3.5">無深度單步 SVD 潛在擴散 + 對極注意力引導 VAE</td>
+                  <td class="p-3.5">連續中位數視差 δ 控制</td>
+                  <td class="p-3.5">影片潛在空間原生時序一致</td>
+                  <td class="p-3.5">單步前饋（遠快於多步 Eye2Eye）</td>
+                  <td class="p-3.5">學術發表；<strong>目前僅適離線／雲端串流</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 3 -->
+        <section id="sec3" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-10 space-y-8">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-bold">SECTION 03</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">即時 2D 轉 3D 三大調整參數之數學、光學與視覺生理原理</h2>
+          </div>
+
+          <p class="text-slate-700 dark:text-slate-300 leading-relaxed text-[15px] sm:text-base">
+            在即時 2D 轉 3D 系統中，使用者介面上的「景深強度」、「焦點平面（出屏／入屏）」與「防閃爍平滑度」分別對應<strong>深度動態範圍與立體視差增益</strong>、<strong>零視差平面與視覺生理舒適區</strong>，以及<strong>低通時序濾波器雜訊與相位延遲權衡</strong>三組關鍵控制變量。
+          </p>
+
+          <!-- 3.1 -->
+          <div class="space-y-4">
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white border-l-4 border-emerald-500 pl-3">3.1 景深強度（Depth Strength）：分位數正規化、Smoothstep 映射與 3 次不動點 DIBR</h3>
+            <div class="space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-[15px] sm:text-base">
+              <p>
+                在平行雙目立體幾何中，實體距離為 <span class="math-inline">Z</span> 的物體投影於寬度 <span class="math-inline">W</span> 像素、水平視角 <span class="math-inline">FOV</span> 的成像平面上，當虛擬雙鏡基線為 <span class="math-inline">B</span> 時，視差 <span class="math-inline">d</span> 與物理深度成反比：
+              </p>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center overflow-x-auto math-block text-slate-900 dark:text-slate-100">
+                <i>d</i> = <span class="math-frac"><span><i>W</i></span><span>2 tan(FOV / 2)</span></span> · <span class="math-frac"><span><i>B</i></span><span><i>Z</i></span></span> = <i>f</i><sub><i>px</i></sub> · <span class="math-frac"><span><i>B</i></span><span><i>Z</i></span></span>
+              </div>
+              <p>
+                Depth Anything V2 輸出的正是與 <span class="math-inline">1/Z</span> 呈仿射線性關係的相對逆深度。然而偶發的邊緣極端雜訊若採傳統 Min-Max 正規化（假設 192 點中僅 3 點約 1.6% 為數值 5.0 的極端雜訊），會將 98% 的有效場景壓扁至總視差範圍的 <strong>12.5%</strong>。因此 VPIMP 在 CPU 耗時不到 0.02 ms 掃描 16×12 稀疏網格（192 點），提取 <strong>5%–95% 分位數</strong>（<code class="font-mono text-xs">p05</code>、<code class="font-mono text-xs">p95</code>）截斷正規化，在相同雜訊情境下完整保留 <strong>100%</strong> 有效動態範圍。進入 GPU Kernel 1 後再套用 <strong>Smoothstep S 曲線映射</strong>：
+              </p>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center overflow-x-auto math-block text-slate-900 dark:text-slate-100">
+                <i>s</i>(<i>t</i>) = <i>t</i><sup>2</sup>(3 − 2<i>t</i>) , &nbsp;&nbsp;&nbsp; <i>s</i>′(<i>t</i>) = 6<i>t</i>(1 − <i>t</i>)
+              </div>
+              <p>
+                其導數在中景主體區（<span class="math-inline">t = 0.5</span>）達峰值 <strong>1.5</strong> 以拉開立體層次，同時在極近景與極遠景平滑收斂至 <strong>0</strong>。在 Kernel 2 中，景深強度 <span class="math-inline">S</span> 控制水平位移 <span class="math-inline">δ(x<sub>s</sub>) = ±½ S · (s(x<sub>s</sub>) − d<sub>0</sub>)</span>，系統以三輪 <strong>Banach 不動點迭代</strong>求解後向扭曲隱式方程：
+              </p>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center overflow-x-auto math-block text-slate-900 dark:text-slate-100">
+                <i>x</i><sub><i>s</i></sub><sup>(<i>k</i>+1)</sup> = <i>x</i><sub><i>t</i></sub> − <i>δ</i>(<i>x</i><sub><i>s</i></sub><sup>(<i>k</i>)</sup>) , &nbsp;&nbsp; <i>k</i> = 0, 1, 2 , &nbsp;&nbsp; <i>x</i><sub><i>s</i></sub><sup>(0)</sup> = <i>x</i><sub><i>t</i></sub>
+              </div>
+              <p>
+                在典型平滑人像曲面（單眼最大位移 A = 20 px、σ = 60 px，最大斜率 |δ′|<sub>max</sub> = 0.202 &lt; 1）下，單步扭曲最大誤差達 <strong>3.11 px</strong>，第 2 步降至 <strong>0.57 px</strong>，至第 3 步收斂至 <strong>0.11 px</strong>（RMSE 0.037 px）子像素精度。但當強度調過高導致陡峭輪廓滿足 <strong>|δ′(x<sub>s</sub>)| ≥ 1</strong>（如 A = 40 px、σ = 15 px，斜率達 1.617）時，Banach 壓縮條件遭到破壞，迭代在反遮擋區產生高達 <strong>38.7 px</strong> 震盪並形成明顯前景邊緣拉扯（Edge Stretching）——這也是 Kernel 1 必先執行 <strong>5 點十字空間濾波</strong>壓低邊緣斜率的深層原因。在生理上限上，Vision Pro 60° FOV 的 4K 巨幕對應 64 px／度，Lambooij <strong>1° 視差舒適上限</strong>僅為 <strong>64 px（1.67% 寬度）</strong>，Shibata 建議的 2%–3% 出屏與 1%–2% 入屏亦僅約 76.8–115.2 px 與 38.4–76.8 px，超過即易突破帕努姆融合區（中央窩約 0.1°、周邊約 0.5°）。
+              </p>
+            </div>
+          </div>
+
+          <!-- 3.2 -->
+          <div class="space-y-4">
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white border-l-4 border-emerald-500 pl-3">3.2 焦點平面（出屏／入屏）：零視差平面、輻輳調節衝突（VAC）與立體視窗違規</h3>
+            <div class="space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-[15px] sm:text-base">
+              <p>
+                <strong>焦點平面（零視差平面 ZPP）</strong>控制基準值 <span class="math-inline">d<sub>0</sub></span>（對應虛擬銀幕深度 <span class="math-inline">Z<sub>0</sub></span>），決定場景點在銀幕上的水平視差：
+              </p>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center overflow-x-auto math-block text-slate-900 dark:text-slate-100">
+                <i>p</i> = <i>x</i><sub><i>R</i></sub> − <i>x</i><sub><i>L</i></sub> = <i>f</i><sub><i>px</i></sub> · <i>B</i> · <big>(</big><span class="math-frac"><span>1</span><span><i>Z</i><sub>0</sub></span></span> − <span class="math-frac"><span>1</span><span><i>Z</i></span></span><big>)</big>
+              </div>
+              <p>
+                偏向<strong>出屏（Pop-out／交叉視差，p &lt; 0）</strong>時雙眼在銀幕前方匯聚，衝擊感強但一旦主體碰觸視窗邊緣即引發<strong>立體視窗違規（SWV）</strong>；偏向<strong>入屏（Sink-in／非交叉視差，p &gt; 0）</strong>時視窗宛如玻璃窗、最舒適，但若遠景正視差超過瞳距（~64 mm）則迫使<strong>眼球外展（Divergence）</strong>。更深層的限制來自 Apple Vision Pro 固定於約 <strong>2.0 公尺（0.50 D）</strong> 的光學鏡組焦距所導致的<strong>輻輳調節衝突（VAC）</strong>：人眼景深允許誤差約 <strong>±0.25 D（1.33–4.00 m）</strong>，Percival 舒適區約 <strong>±0.30 D（1.25–5.00 m）</strong>。當巨幕設於 Z<sub>0</sub> = 3.0 m（0.33 D）時，讓主角適度<strong>出屏</strong>至 2.0 m 反而使 VAC 歸零（0.00 D）呈現極致清晰；拉近至 1.2 m 則 VAC 驟升至 +0.33 D 突破舒適區。Shibata 等人（2011）亦證實近距觀賞忌過度出屏、遠距巨幕忌過度入屏。
+              </p>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE WIDGET 2: Depth Strength, Focus Plane & VAC Optical Simulator -->
+          <div id="widget2" class="rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+            <div>
+              <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                互動模擬 Widget 02
+              </div>
+              <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">景深強度、焦點平面（出屏／入屏）與 Vision Pro VAC 光學模擬器</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400">即時調整參數，觀察 Vision Pro 2.0 m（0.50 D）固定焦面下的輻輳調節衝突（VAC）與 3 次不動點 DIBR 收斂穩定度</p>
+            </div>
+
+            <!-- Sliders -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                  <span class="text-slate-700 dark:text-slate-300">虛擬巨幕距離 Z<sub>0</sub></span>
+                  <span id="w2ScreenVal" class="font-mono text-indigo-600 dark:text-indigo-400">3.0 m (0.33 D)</span>
+                </div>
+                <input id="w2ScreenSlider" type="range" min="1.5" max="5.0" step="0.1" value="3.0" class="w-full custom-slider bg-slate-200 dark:bg-slate-700" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                  <span class="text-slate-700 dark:text-slate-300">焦點偏移（入屏 ↔ 出屏）</span>
+                  <span id="w2FocusVal" class="font-mono text-indigo-600 dark:text-indigo-400">出屏至 2.0 m</span>
+                </div>
+                <input id="w2FocusSlider" type="range" min="1.0" max="5.5" step="0.1" value="2.0" class="w-full custom-slider bg-slate-200 dark:bg-slate-700" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                  <span class="text-slate-700 dark:text-slate-300">景深強度增益 S</span>
+                  <span id="w2StrengthVal" class="font-mono text-indigo-600 dark:text-indigo-400">1.0× (20 px)</span>
+                </div>
+                <input id="w2StrengthSlider" type="range" min="0.2" max="2.5" step="0.1" value="1.0" class="w-full custom-slider bg-slate-200 dark:bg-slate-700" />
+              </div>
+            </div>
+
+            <!-- Optical Diagram Canvas + Metrics -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <div class="lg:col-span-8 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3">
+                <canvas id="w2Canvas" class="w-full h-[220px] block"></canvas>
+              </div>
+              <div class="lg:col-span-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between space-y-3 text-xs">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
+                    <span class="text-slate-500">VAC 衝突量</span>
+                    <span id="w2VacReadout" class="font-mono text-sm font-bold text-emerald-600 dark:text-emerald-400">0.00 D</span>
+                  </div>
+                  <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
+                    <span class="text-slate-500">4K 螢幕視差</span>
+                    <span id="w2DispReadout" class="font-mono font-bold text-slate-800 dark:text-slate-100">-35.3 px (-0.92%)</span>
+                  </div>
+                  <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
+                    <span class="text-slate-500">邊緣最大斜率 |δ′|</span>
+                    <span id="w2SlopeReadout" class="font-mono font-bold text-emerald-600 dark:text-emerald-400">0.40 (&lt; 1 收斂)</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-slate-500">3 步不動點誤差</span>
+                    <span id="w2ErrReadout" class="font-mono font-bold text-slate-800 dark:text-slate-100">~0.11 px</span>
+                  </div>
+                </div>
+                <div id="w2StatusBadge" class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-medium leading-snug">
+                  ✓ 最佳光學甜蜜點：主體輻輳深度恰好貼合 Vision Pro 2.0 m 光學焦面，VAC = 0.00 D。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3.3 -->
+          <div class="space-y-4">
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white border-l-4 border-emerald-500 pl-3">3.3 防閃爍平滑度（Anti-Flicker Smoothing）：GPU EMA 濾波權衡與切鏡偵測機制</h3>
+            <div class="space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-[15px] sm:text-base">
+              <p>
+                將單圖深度模型逐幀套用於影片流會產生全域尺度漂移與局部邊界微震。VPIMP 在 Metal GPU 私有 <code class="font-mono text-xs">r16Float</code> 紋理上執行逐像素一階 IIR 低通濾波——<strong>指數移動平均（GPU EMA）</strong>（在 12 Hz 採樣率下，Δt = 83.33 ms）：
+              </p>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center overflow-x-auto math-block text-slate-900 dark:text-slate-100">
+                <i>D</i><sub>ema</sub><sup>(<i>n</i>)</sup> = <i>α</i> · <i>D</i><sub>curr</sub><sup>(<i>n</i>)</sup> + (1 − <i>α</i>) · <i>D</i><sub>ema</sub><sup>(<i>n</i>−1)</sup> , &nbsp;&nbsp; <i>α</i> ∈ (0, 1]
+              </div>
+              <p>
+                平滑係數 α 愈小代表「防閃爍平滑度」愈高。穩態雜訊標準差降幅為 <span class="math-inline">1 − √(α / (2 − α))</span>，但 90% 響應收斂步數達 <span class="math-inline">N<sub>90</sub> = ln(0.1) / ln(1 − α)</span>，穩態群延遲達 <span class="math-inline">((1 − α) / α) Δt</span>。當防閃爍調至極強（α = 0.10）時，雜訊標準差大幅降低 <strong>77.1%</strong>，但 90% 收斂耗時攀升至 <strong>1,821 ms</strong>（24 fps 電影約 43.7 幀），每秒橫移 384 px 的前景主體將拖曳高達 <strong>304 px</strong> 的深度殘影光暈。中度平滑（α = 0.30–0.50）將雜訊削減 42.3%–58.0%，收斂時間壓回 277–538 ms，是劇情與動作片的平衡甜蜜點。面對鏡頭硬切，VPIMP 在 <code class="font-mono text-xs">AIDepthEstimator</code> 內建 <strong>Scene-Cut Snap（切鏡偵測）</strong>：一旦前後深度特徵平均絕對誤差 <strong>MAD &gt; 0.16</strong>，立即於該幀強制重設 <strong>α = 1.0</strong>，將收斂時間縮至單步 83.3 ms 以根除跨鏡頭 3D 鬼影。根本突破純像素 EMA 缺乏運動補償的天花板，仍須仰賴原生跨幀時序深度模型（如 VDA、oVDA 或 Depth Pro 2）。
+              </p>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE WIDGET 3: 12 Hz GPU EMA & Scene-Cut Snap Simulator -->
+          <div id="widget3" class="rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-1">
+                  <span class="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></span>
+                  互動模擬 Widget 03
+                </div>
+                <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">12 Hz GPU EMA 防閃爍濾波與 Scene-Cut Snap 切鏡偵測模擬器</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400">拖動平滑係數 α 並切換切鏡偵測，觀察雜訊抑制、90% 響應延遲與移動前景拖影光暈之實時消長</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold cursor-pointer select-none">
+                  <input id="w3SceneCutToggle" type="checkbox" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
+                  <span>啟用切鏡偵測 (MAD &gt; 0.16)</span>
+                </label>
+                <button id="w3ReseedBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-semibold transition">
+                  重抽雜訊
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-slate-700 dark:text-slate-300">EMA 係數 α（左：強防閃爍／高延遲 ↔ 右：低平滑／即時響應）</span>
+                <span id="w3AlphaVal" class="font-mono text-indigo-600 dark:text-indigo-400">α = 0.35（中度平衡）</span>
+              </div>
+              <input id="w3AlphaSlider" type="range" min="0.08" max="1.00" step="0.02" value="0.35" class="w-full custom-slider bg-slate-200 dark:bg-slate-700" />
+            </div>
+
+            <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3">
+              <canvas id="w3Canvas" class="w-full h-[230px] block"></canvas>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <div class="text-slate-400 mb-1">雜訊標準差降幅</div>
+                <div id="w3NoiseDrop" class="font-mono text-base font-extrabold text-emerald-600 dark:text-emerald-400">-53.9%</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <div class="text-slate-400 mb-1">90% 響應收斂時間</div>
+                <div id="w3Settling" class="font-mono text-base font-extrabold text-slate-800 dark:text-slate-100">445 ms</div>
+                <div id="w3Frames" class="text-[11px] text-slate-400">約 10.7 幀 (@24fps)</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <div class="text-slate-400 mb-1">前景拖影光暈 (@384px/s)</div>
+                <div id="w3Halo" class="font-mono text-base font-extrabold text-amber-600 dark:text-amber-400">75 px</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <div class="text-slate-400 mb-1">切鏡殘影狀態</div>
+                <div id="w3CutStatus" class="font-bold text-sm text-indigo-600 dark:text-indigo-400">已即時重置 (83 ms)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Table 3: Three Parameters Summary -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200">
+                  <th class="p-3.5 font-bold whitespace-nowrap">調整參數</th>
+                  <th class="p-3.5 font-bold">VPIMP 實作演算法與位置</th>
+                  <th class="p-3.5 font-bold">物理／數學對應機制</th>
+                  <th class="p-3.5 font-bold">正面視覺效益</th>
+                  <th class="p-3.5 font-bold">極端設定之副作用與防護上限</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-600 dark:text-slate-300">
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="p-3.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">景深強度<br/><span class="text-[11px] font-normal text-slate-400">Depth Strength</span></td>
+                  <td class="p-3.5">CPU 5%–95% 分位數（192 點）→ GPU Smoothstep → Kernel 2 3 次不動點 DIBR</td>
+                  <td class="p-3.5">控制視差增益 S 與中景梯度放大（峰值 1.5×），三步迭代收斂至 0.11 px</td>
+                  <td class="p-3.5">拉開前中後景立體層次、避免單點雜訊壓平動態範圍</td>
+                  <td class="p-3.5">過高使 |δ′| ≥ 1 違反 Banach 收斂，導致前景邊緣拉扯並突破 1° 視差（64 px@4K）</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="p-3.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">焦點平面<br/><span class="text-[11px] font-normal text-slate-400">出屏／入屏</span></td>
+                  <td class="p-3.5">Kernel 2 視差基準 d<sub>0</sub> 偏移（零視差平面 ZPP）</td>
+                  <td class="p-3.5">平移視差零點；調控相對 Vision Pro ~2.0 m（0.50 D）光學焦面之 VAC</td>
+                  <td class="p-3.5">微出屏至 2.0 m 反而消除 VAC；入屏消除窗緣裁切衝突</td>
+                  <td class="p-3.5">過度出屏引發立體視窗違規（SWV）與正 VAC（&lt;1.25 m）；過度入屏造成遠景眼球外展</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="p-3.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">防閃爍平滑度<br/><span class="text-[11px] font-normal text-slate-400">Anti-Flicker</span></td>
+                  <td class="p-3.5">Kernel 1 <code class="font-mono text-xs">r16Float</code> 逐像素 GPU EMA + 切鏡偵測</td>
+                  <td class="p-3.5">一階 IIR 低通濾波（變異數比 α/(2−α)）；切鏡 MAD &gt; 0.16 → α = 1.0</td>
+                  <td class="p-3.5">大幅壓制靜態深度模型逐幀尺度漂移與邊緣微震</td>
+                  <td class="p-3.5">平滑過強（α ≤ 0.2）導致 0.86–1.82 秒收斂延遲與快速移動前景深度拖影光暈</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 4 -->
+        <section id="sec4" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-10 space-y-8">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-mono text-xs font-bold">SECTION 04</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Apple「照片」App 空間照片演算法詳解與跨管線深度比較</h2>
+          </div>
+
+          <p class="text-slate-700 dark:text-slate-300 leading-relaxed text-[15px] sm:text-base">
+            使用者在 Apple Vision Pro 的「照片」App 中點選「轉換為空間照片」按鈕，短短數秒內便能讓一般 2D 舊照片躍然眼前，在 iOS 26／visionOS 26 之後更能隨身體前傾或手機傾斜呈現多角度立體透視。這套體驗絕非傳統「單純視差裁切（Parallax Cropping）」，而是結合<strong>裝置端深度學習（On-device Deep Learning）</strong>與<strong>立體電腦視覺（Stereo Computer Vision）</strong>的完整多階段管線。
+          </p>
+
+          <!-- 4.1 -->
+          <div class="space-y-4">
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white border-l-4 border-purple-500 pl-3">4.1 演算法核心管線拆解：五階段裝置端 AI 與立體電腦視覺協同</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-700 dark:text-slate-300">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/70 space-y-1.5">
+                <div class="font-bold text-purple-700 dark:text-purple-300">階段一：高解析度量深度與零樣本焦距估計</div>
+                <p class="leading-relaxed">對齊 Apple ML Research <strong>Depth Pro</strong> 路線，在無需 EXIF 焦距資訊下估計 225 萬像素級絕對公尺深度與有效 FOV，精準追蹤髮絲、毛皮與樹葉邊界以消除視角平移時的「飛點」。</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/70 space-y-1.5">
+                <div class="font-bold text-purple-700 dark:text-purple-300">階段二：前景語意分割與多層幾何表徵</div>
+                <p class="leading-relaxed">結合深度不連續梯度與語意分割，將單張影像拆解為可獨立重投影的多層結構——主流包含分層深度影像（LDI）、多平面影像（MPI）或分層 3D 網格（Layered Mesh）。</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/70 space-y-1.5">
+                <div class="font-bold text-purple-700 dark:text-purple-300">階段三：神經／生成式反遮擋補全</div>
+                <p class="leading-relaxed">前景依約 64 mm 人眼基線位移後，裝置端修復網路同時補全遮擋後方暴露的<strong>缺失色彩與缺失深度</strong>。此步驟在行動端單圖 3D 管線中常佔去近半耗時，是靜態照片能完勝即時 DIBR 的關鍵。</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/70 space-y-1.5">
+                <div class="font-bold text-purple-700 dark:text-purple-300">階段四：WWDC24 四大立體電腦視覺校正</div>
+                <p class="leading-relaxed">嚴格遵守：(1) 直線透視投影（FOV ≤ 90°）、(2) 平行光軸立體極線校正、(3) 光軸中心對齊（禁止破壞中心的物理裁切）、(4) 零垂直視差（容忍上限僅約 15 角分），並依遠近動態調整虛擬基線。</p>
+              </div>
+              <div class="md:col-span-2 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/70 space-y-1.5">
+                <div class="font-bold text-purple-700 dark:text-purple-300">階段五：Stereo HEIC 封裝與物理光線逆向投影</div>
+                <p class="leading-relaxed">將雙眼影像封裝為標準 <strong>Stereo HEIC</strong>，並寫入 ImageIO 空間中繼資料（<code class="font-mono text-xs">kCGImagePropertyGroupTypeStereoPair</code>、左右眼旗標、基線、FOV 與視差調整值 <code class="font-mono text-xs">kCGImagePropertyGroupImageDisparityAdjustment</code>）。Vision Pro 渲染時依中繼資料重建 3D 虛擬相機並<strong>逆向追蹤光線</strong>投射至雙眼，同時向下相容 2D 裝置。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4.2 -->
+          <div class="space-y-4">
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white border-l-4 border-purple-500 pl-3">4.2 技術跨代演進：從空間照片（visionOS 2）到空間場景（visionOS 26）與空間重構（visionOS 27）</h3>
+            <div class="space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-[15px] sm:text-base">
+              <p>
+                <strong>第二代：空間場景（Spatial Scenes，WWDC 2025／visionOS 26 &amp; iOS 26）。</strong>突破空間照片僅為「固定左右眼兩張圖」的限制，改採生成式 AI 結合計算景深，透過 RealityKit 的 <code class="font-mono text-xs">ImagePresentationComponent</code> 與 <code class="font-mono text-xs">Spatial3DImage</code> API 於裝置端重建<strong>連續多視角</strong>三維場景。使用者在 Vision Pro 上可真正「前傾並環顧四周」，在 iPhone／iPad 上則由陀螺儀即時驅動運動視差；M5 Vision Pro 更令空間場景生成提速達 <strong>50%</strong>。該產品能力與 Apple 公開發表之 <strong>SHARP（ICLR 2026，&lt;1 秒前饋生成度量 3DGS、&gt;100 FPS 渲染）</strong> 路線高度對齊（惟 Apple 官方未正式確認系統是否直接部署 SHARP 權重）。
+              </p>
+              <p>
+                <strong>第三代：空間全景場景與空間重構（Spatial Reframing，WWDC 2026／visionOS 27 &amp; iOS 27）。</strong>visionOS 27 將 Spatial Scenes 擴展至<strong>全景照片</strong>並可作為沉浸式系統環境（呼應全景 3DGS 研究 UniSHARP）；iOS 27「照片」App 推出 <strong>Spatial Reframing</strong>，結合 Apple Intelligence 與私密雲端運算（Private Cloud Compute）的生成能力，讓使用者拍攝後可大幅拖曳改變相機構圖角度並合理補全大範圍未見背景。
+              </p>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE WIDGET 4: Cross-Pipeline Viewpoint & Occlusion Comparator -->
+          <div id="widget4" class="rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+            <div>
+              <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 mb-1">
+                <span class="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span>
+                互動比較 Widget 04
+              </div>
+              <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">跨架構 2D 轉 3D 空間化視角與反遮擋渲染比較器</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400">切換四種演算法範式，並拖動「視角偏移」滑桿（或直接在畫面上左右滑動）比較遮擋空洞與立體幾何表現</p>
+            </div>
+
+            <!-- Mode Selector Tabs -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2" id="w4Tabs">
+              <button data-mode="crop" class="w4-tab p-2.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-purple-400 transition text-left">
+                <div>1. 傳統視差裁切</div>
+                <div class="text-[11px] font-normal text-slate-400">2D 剛性平移／無深度</div>
+              </button>
+              <button data-mode="vpimp" class="w4-tab p-2.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-purple-400 transition text-left">
+                <div>2. VPIMP 即時 DIBR</div>
+                <div class="text-[11px] font-normal text-slate-400">0.4 ms／單層不動點</div>
+              </button>
+              <button data-mode="spatial_photo" class="w4-tab p-2.5 rounded-xl text-xs font-bold border-2 border-purple-500 bg-purple-50 dark:bg-purple-950/50 text-purple-800 dark:text-purple-200 transition text-left">
+                <div>3. Apple 空間照片</div>
+                <div class="text-[11px] font-normal text-purple-600/80 dark:text-purple-300/80">visionOS 2／LDI + 補全</div>
+              </button>
+              <button data-mode="spatial_scene" class="w4-tab p-2.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-purple-400 transition text-left">
+                <div>4. 空間場景 / SHARP</div>
+                <div class="text-[11px] font-normal text-slate-400">visionOS 26+／3DGS</div>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+              <!-- Interactive Viewport Canvas -->
+              <div class="lg:col-span-7 space-y-3">
+                <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 relative select-none">
+                  <canvas id="w4Canvas" class="w-full h-[250px] block cursor-ew-resize touch-none"></canvas>
+                  <div class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/60 backdrop-blur text-white text-[11px] font-mono pointer-events-none" id="w4Badge">
+                    Apple 空間照片 (LDI + 反遮擋補全)
+                  </div>
+                </div>
+                <div class="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800">
+                  <div class="flex justify-between text-xs font-semibold mb-1.5">
+                    <span class="text-slate-700 dark:text-slate-300">模擬頭部／雙眼視角水平偏移（左眼 ↔ 右眼／前傾環顧）</span>
+                    <span id="w4AngleVal" class="font-mono text-purple-600 dark:text-purple-400">+35%</span>
+                  </div>
+                  <input id="w4AngleSlider" type="range" min="-100" max="100" step="2" value="35" class="w-full custom-slider bg-slate-200 dark:bg-slate-700" />
+                </div>
+              </div>
+
+              <!-- Pipeline Breakdown Panel -->
+              <div class="lg:col-span-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between space-y-4 text-xs sm:text-sm">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-slate-900 dark:text-white" id="w4PanelTitle">Apple 空間照片（visionOS 2）</span>
+                    <span class="px-2 py-0.5 rounded-md bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-mono text-[11px]" id="w4Latency">1–3 秒 / 靜態</span>
+                  </div>
+                  <p id="w4PanelDesc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    透過高解析度量深度估計與語意分層（LDI/MPI），於裝置端神經補全前景位移後露出的背景色彩與深度，並以 Stereo HEIC 中繼資料嚴守 WWDC24 四大光學準則。
+                  </p>
+                  <div class="space-y-1.5 pt-1">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">管線核心步驟</div>
+                    <div id="w4Steps" class="flex flex-wrap gap-1.5"></div>
+                  </div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs">
+                  <div class="font-bold text-slate-800 dark:text-slate-100 mb-1">遮擋區與幾何觀察重點</div>
+                  <div id="w4ArtifactNote" class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                    前景與背景乾淨分離，遮擋區由神經網路無縫填補背景紋理；但僅支援固定雙眼水平視差，無法大幅上下前傾繞視。
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4.3 -->
+          <div class="space-y-4">
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white border-l-4 border-purple-500 pl-3">4.3 跨架構演算法深度比較與三階段升級路線</h3>
+
+            <!-- Table 4: Cross-Architecture Comparison -->
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200">
+                    <th class="p-3.5 font-bold whitespace-nowrap">比較維度</th>
+                    <th class="p-3.5 font-bold">傳統視差裁切</th>
+                    <th class="p-3.5 font-bold">VPIMP（即時 4K 影片）</th>
+                    <th class="p-3.5 font-bold">Apple 空間照片 (visionOS 2)</th>
+                    <th class="p-3.5 font-bold">Apple 空間場景／SHARP (26–27)</th>
+                    <th class="p-3.5 font-bold">離線／生成式前沿方案</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-600 dark:text-slate-300">
+                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td class="p-3.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">延遲預算</td>
+                    <td class="p-3.5">微秒級</td>
+                    <td class="p-3.5">ANE 12 Hz + GPU <strong>~0.4 ms</strong></td>
+                    <td class="p-3.5">靜態照片按需約 <strong>1–數秒</strong></td>
+                    <td class="p-3.5">M5 提速 50%；SHARP <strong>&lt;1 s</strong>、渲染 &gt;100 FPS</td>
+                    <td class="p-3.5">離線轉檔（iw3 40 分／24 分片）或雲端 GPU</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td class="p-3.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">深度與表徵</td>
+                    <td class="p-3.5">無真實深度／2D 切片</td>
+                    <td class="p-3.5">DAv2-Small 518×392 單層逆深度</td>
+                    <td class="p-3.5">高解析度量深度 + LDI／MPI／Layered Mesh</td>
+                    <td class="p-3.5">計算景深 + 生成式多視角／前饋度量 3DGS</td>
+                    <td class="p-3.5">VDA／Depth Pro 2 或 αDepth 雙層／Elastic3D 潛在特徵</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td class="p-3.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">反遮擋處理</td>
+                    <td class="p-3.5">直接裁切或露黑邊</td>
+                    <td class="p-3.5">無補全；5 點平滑 + 3 次不動點扭曲</td>
+                    <td class="p-3.5"><strong>裝置端神經反遮擋補全</strong>（色彩+深度）</td>
+                    <td class="p-3.5"><strong>生成式新視角補全</strong>（Reframing 大角度補齊）</td>
+                    <td class="p-3.5">mlbw 輕量補洞、StereoCrafter SVD 或 Elastic3D 直出</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td class="p-3.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">軟邊界與材質</td>
+                    <td class="p-3.5">極差</td>
+                    <td class="p-3.5">中等（受 518×392 與單層限制）</td>
+                    <td class="p-3.5">優異（Depth Pro 級髮絲追蹤）</td>
+                    <td class="p-3.5">極佳（3DGS 半透明 α 混合）</td>
+                    <td class="p-3.5">αDepth 專克髮絲散景；Elastic3D 專克反光折射</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td class="p-3.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">光學與時序</td>
+                    <td class="p-3.5">破壞光軸易暈眩</td>
+                    <td class="p-3.5">Smoothstep + GPU EMA + 切鏡偵測</td>
+                    <td class="p-3.5">WWDC24 四大準則 + Stereo HEIC 逆向光線</td>
+                    <td class="p-3.5">連續物理度量空間，支援前傾環顧與陀螺儀</td>
+                    <td class="p-3.5">原生時序注意力（VDA/DP2）或對極注意力解碼</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- 3-Phase Roadmap Cards -->
+            <div class="pt-2 space-y-3">
+              <h4 class="font-bold text-slate-900 dark:text-white text-base">展望 2026–2027：縮小 VPIMP 與 Apple 空間照片差距之三階段工程升級路線</h4>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                <div class="p-5 rounded-2xl bg-gradient-to-b from-indigo-50 to-white dark:from-indigo-950/40 dark:to-slate-900 border border-indigo-200 dark:border-indigo-900/60 space-y-2">
+                  <div class="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400">PHASE 01 • 源頭去閃爍</div>
+                  <div class="font-bold text-slate-900 dark:text-white">升級因果串流時序深度</div>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    善用 M5 Vision Pro 的 GPU Neural Accelerator 與 Metal 4 Tensor API，將靜態 12 Hz DAv2-Small 替換為量化版 <strong>oVDA</strong> 或 <strong>Depth Pro 2-S 無緩衝串流模式</strong>，從源頭消除 EMA 移動拖影並解鎖髮絲銳利邊界與度量尺度。
+                  </p>
+                </div>
+                <div class="p-5 rounded-2xl bg-gradient-to-b from-cyan-50 to-white dark:from-cyan-950/40 dark:to-slate-900 border border-cyan-200 dark:border-cyan-900/60 space-y-2">
+                  <div class="font-mono text-xs font-bold text-cyan-600 dark:text-cyan-400">PHASE 02 • 緩解邊緣拉扯</div>
+                  <div class="font-bold text-slate-900 dark:text-white">導入輕量雙層軟邊界合成</div>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    在 Metal Kernel 2 中借鏡 <code class="font-mono">mlbw</code> 多層後向扭曲或 Disney <strong>αDepth</strong> 軟邊界思想，於高深度梯度輪廓引入前景／背景分離採樣與簡易鄰域背景填補，顯著抑制大景深強度下的 Banach 邊緣拉伸。
+                  </p>
+                </div>
+                <div class="p-5 rounded-2xl bg-gradient-to-b from-emerald-50 to-white dark:from-emerald-950/40 dark:to-slate-900 border border-emerald-200 dark:border-emerald-900/60 space-y-2">
+                  <div class="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400">PHASE 03 • 視覺生理護欄</div>
+                  <div class="font-bold text-slate-900 dark:text-white">動態 VAC 與 SWV 自動防護</div>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    結合 visionOS 視窗距離感測、Vision Pro ~2.0 m（0.50 D）光學焦面與 Shibata 舒適區模型，為景深強度與焦點平面滑桿加上動態 VAC 護欄與自動立體視窗浮動邊框保護。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs text-slate-400 dark:text-slate-500 py-6">
+          VPIMP × Depth Anything × Apple 空間照片 深度技術研究報告 • 單檔可離線互動版本
+        </footer>
+      </main>
+
+</div>
