@@ -1,8 +1,7 @@
-# Supercharge
+# SuperCharge
 
-Supercharge your mind — 個人思維與知識分享數位花園（https://supercharge.leno-1.com/）。
+Supercharge your mind — 個人思維與知識分享數位花園 [supercharge.leno-1.com](https://supercharge.leno-1.com/)
 
-本站使用 [Jekyll](https://jekyllrb.com/) 靜態網站產生器建置，並透過 GitHub Actions 自動部署至 GitHub Pages。
 
 ---
 
