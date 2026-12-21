@@ -133,13 +133,24 @@
       return (clone.textContent || "").replace(/\s+/g, " ").trim();
     }
 
+    _isElementVisible(el) {
+      if (!el || !el.isConnected) return false;
+      if (el.closest("[hidden], .mh-hidden, .hidden, .glossary-modal")) return false;
+      const style = window.getComputedStyle(el);
+      return style.display !== "none" && style.visibility !== "hidden";
+    }
+
     _collectReadableBlocks() {
       const candidates = Array.from(
         this.containerEl.querySelectorAll("h2, h3, h4, h5, p, li, blockquote")
       );
 
       this.blocks = candidates.filter((el) => {
-        if (el.closest(".yt-embed-card, .tts-bar, .tts-webview-banner, table, pre, .mermaid")) {
+        if (
+          el.closest(
+            ".yt-embed-card, .tts-bar, .tts-webview-banner, .glossary-modal, .guide-toast, table, pre, .mermaid, nav, button, [role='tablist'], [hidden], .mh-hidden"
+          )
+        ) {
           return false;
         }
         // Avoid duplicating <p> inside <blockquote> or <li>
@@ -152,6 +163,7 @@
           ownClone.querySelectorAll("ul, ol").forEach((list) => list.remove());
           if (!this._extractCleanText(ownClone)) return false;
         }
+        // Skip dynamic containers whose innerHTML is replaced by tab switches if empty at init
         const text = this._extractCleanText(el);
         return text.length >= 2;
       });
@@ -478,18 +490,22 @@
 
     speakBlock(blockIndex, sentenceIndex = 0, { playSfx = false, scroll = true } = {}) {
       if (!ParagraphSpeechNarrator.isSupported()) return;
-      if (blockIndex < 0 || blockIndex >= this.blocks.length) {
+      let targetIdx = blockIndex;
+      while (targetIdx >= 0 && targetIdx < this.blocks.length && !this._isElementVisible(this.blocks[targetIdx])) {
+        targetIdx += 1;
+      }
+      if (targetIdx < 0 || targetIdx >= this.blocks.length) {
         this.stop();
         return;
       }
 
       window.speechSynthesis.cancel();
 
-      const blockChanged = this.activeBlockEl !== this.blocks[blockIndex];
+      const blockChanged = this.activeBlockEl !== this.blocks[targetIdx];
       if (blockChanged) {
         this._unwrapActiveBlock();
-        this.currentBlockIndex = blockIndex;
-        this.activeBlockEl = this.blocks[blockIndex];
+        this.currentBlockIndex = targetIdx;
+        this.activeBlockEl = this.blocks[targetIdx];
         this.activeBlockEl.classList.add("tts-block-active");
         this.currentSentences = this._wrapSentencesInBlock(this.activeBlockEl);
         if (playSfx) this.sfx.playPageFlip();
