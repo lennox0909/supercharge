@@ -5,7 +5,7 @@ en_title: The Complete Rust Engineering Guide — Philosophy, rustc Internals, F
 date: 2026-12-15 09:00:00 +0800
 topic: engineering
 topic_label: 工程 Engineering
-stage: evergreen
+stage: budding
 summary: 完整整合 13 個核心主題的 Rust 長篇技術指南：涵蓋語言定位、捨棄繼承與函數式哲學、Rust vs Swift／C++／Go 深度比較、rustc 編譯器管線與自舉原理、FFI 跨語言互通、全平台與嵌入式開發，以及 Windows 11 與 macOS 開發環境建置。
 tags: [rust, systems-programming, compiler, ffi, embedded, cross-platform]
 video_group: rust-complete-guide
