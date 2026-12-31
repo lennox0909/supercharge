@@ -5,7 +5,7 @@ en_title: "Computer Networking Study Guide (Bilingual Edition: Traditional Chine
 date: 2026-12-31 22:00:00 +0800
 topic: engineering
 topic_label: 工程 Engineering
-stage: evergreen
+stage: budding
 summary: "以中英對照方式完整串聯電腦網路五層模型與 18 項核心觀念：從單機 HTTP、Sockets/Ports、DNS/TCP/TLS/QUIC 與路由 NAT，一路延伸至 2025–2026 後量子 TLS、ECH、HTTP/3、ZTNA 與 eBPF/XDP，並附 13 張架構圖解與除錯速查表。"
 tags: [networking, tcp-ip, dns, tls, http3, quic, bilingual-guide]
 ---
