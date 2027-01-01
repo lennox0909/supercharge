@@ -262,8 +262,16 @@
 .tts-block-active {
   background-color: rgba(245, 158, 11, 0.1);
   box-shadow: -3px 0 0 0 var(--ochre);
+}
+
+.tts-block-active:not(td):not(th) {
   padding-inline: 0.5rem;
   margin-inline: -0.5rem;
+}
+
+td.tts-block-active,
+th.tts-block-active {
+  box-shadow: inset 3px 0 0 0 var(--ochre);
 }
 
 .tts-para-btn {

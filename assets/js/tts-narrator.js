@@ -142,19 +142,22 @@
 
     _collectReadableBlocks() {
       const candidates = Array.from(
-        this.containerEl.querySelectorAll("h2, h3, h4, h5, p, li, blockquote")
+        this.containerEl.querySelectorAll("h2, h3, h4, h5, p, li, blockquote, td")
       );
 
       this.blocks = candidates.filter((el) => {
         if (
           el.closest(
-            ".yt-embed-card, .tts-bar, .tts-webview-banner, .glossary-modal, .guide-toast, table, pre, .mermaid, nav, button, [role='tablist'], [hidden], .mh-hidden"
+            ".yt-embed-card, .tts-bar, .tts-webview-banner, .glossary-modal, .guide-toast, pre, .mermaid, nav, button, [role='tablist'], [hidden], .mh-hidden"
           )
         ) {
           return false;
         }
-        // Avoid duplicating <p> inside <blockquote> or <li>
-        if (el.tagName === "P" && el.closest("blockquote, li")) {
+        // Avoid duplicating <p> inside <blockquote>, <li>, or <td>, or <li> inside <td>
+        if (el.tagName === "P" && el.closest("blockquote, li, td, th")) {
+          return false;
+        }
+        if (el.tagName === "LI" && el.closest("td, th")) {
           return false;
         }
         // Avoid nested <li> containers that already hold child <li> paragraphs when they have no own text
@@ -402,7 +405,11 @@
           if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
           const parent = node.parentElement;
           if (!parent) return NodeFilter.FILTER_REJECT;
-          if (parent.closest(".tts-para-btn, .katex, svg, ul, ol")) return NodeFilter.FILTER_REJECT;
+          if (parent.closest(".tts-para-btn, .katex, svg")) return NodeFilter.FILTER_REJECT;
+          if (blockEl.tagName === "LI") {
+            const listAncestor = parent.closest("ul, ol");
+            if (listAncestor && blockEl.contains(listAncestor)) return NodeFilter.FILTER_REJECT;
+          }
           return NodeFilter.FILTER_ACCEPT;
         }
       });
